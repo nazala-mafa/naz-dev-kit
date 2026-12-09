@@ -13,7 +13,7 @@ Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyi
 4. **Teks UI bahasa Indonesia**, huruf kapital hanya di awal kata pertama.
 
 ## Fondasi
-- **Warna** (token Tailwind, tanpa hex liar): primer `teal-700` (#0F766E), primer tua/hover `teal-800`, tint hover/menu aktif `teal-50`, aksen `amber-500` (satu sorotan saja; teks di atasnya #14201F), teks `gray-900`, teks redam `gray-500`, garis `--color-line` (#eceff1), latar `gray-50`, bahaya `red-600`.
+- **Warna** (nilai ini adalah profil Selaras dari format-desain-sistem.md; penamaan variabel mengikuti konvensi itu. Repo tetap sumber kebenaran: konvensi baru berlaku untuk proyek/profil baru, dan untuk Selaras setelah repo mengadopsinya). Token Tailwind, tanpa hex liar: primer `teal-700` (#0F766E), primer tua/hover `teal-800`, tint hover/menu aktif `teal-50`, aksen `amber-500` (satu sorotan saja; teks di atasnya #14201F), teks `gray-900`, teks redam `gray-500`, garis `--color-line` (#eceff1), latar `gray-50`, bahaya `red-600`.
 - **Permukaan**: kartu/menu/input pakai `bg-surface`, bukan `bg-white`. Bingkai pakai `border-line` (default border sudah diatur di `@layer base`).
 - **Tipografi**: Instrument Sans. Judul halaman `text-2xl semibold`, judul bagian `text-lg semibold`, isi `text-sm`, label/keterangan `text-xs` abu.
 - **Ikon**: satu set garis lewat `Icon`; warna mengikuti teks.
@@ -22,6 +22,7 @@ Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyi
 - **Lebar konten** lewat prop `width` pada `AuthLayout`: `sm` 576, `md` 768 (detail), `lg` 1024, `xl` 1280 (form tambah/ubah), `2xl` 1536 (default, tabel). Halaman tidak boleh menambah `mx-auto max-w-*` sendiri; rata kiri.
 - **Hover**: satu standar teal-50 + teks teal-800 lewat utilitas `hover-tint` (tombol/link/menu), `control` (tombol/pemilih berbingkai), `hover-row` (baris tabel, latar saja). Dilarang `hover:bg-gray-*` manual.
 - **Fokus input**: cincin teal tipis (sudah di CSS dasar), bukan outline browser.
+- **Kursor**: `@layer base` memuat `cursor: pointer` untuk semua elemen yang bisa diklik.
 
 ## Pola halaman
 - **Judul**: selalu `PageHeader` (`title`, `description` satu baris wajib, `actions` opsional di kanan).
@@ -29,6 +30,7 @@ Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyi
 - **Form tambah/ubah**: dua panel ala WordPress. `FormLayout` (`main` + `aside` lengket), `FormPanel`, `FormActions` selalu pertama di aside, di dalam `AuthLayout width="xl"`.
 - **Detail**: `AuthLayout width="md"`.
 - **Hapus/aksi berbahaya**: `ConfirmDialog`, tombol merah.
+- **Personalisasi tampilan** (Pengaturan > Tampilan): font, palet, ukuran, kepadatan, mode, dengan pratinjau langsung. Komponen `AppearanceSettings`; contohnya wajib ada di halaman Desain Sistem (grup Fondasi). Detail: format-desain-sistem.md.
 - **Setiap mutasi** (simpan, ubah, hapus, login, logout) berakhir dengan toast: handler mengirim flash `status` (sukses) atau `error` (gagal), `Toaster` yang menampilkan. Layout baru wajib memasang `<Toaster />`.
 
 ## Pola input

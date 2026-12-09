@@ -16,6 +16,11 @@ Daftar komponen dan aturan lengkap (khusus Laravel for Rust + Inertia React): de
 - Selalu `DataTable` (cari, urut, pemilih kolom, ekspor, paginasi server)
 - State kosong dengan ajakan aksi ("Belum ada data. Tambah sekarang")
 
+## Interaktivitas
+- Semua elemen yang bisa diklik (tombol, link, baris yang bisa diklik, tab, menu, ikon aksi) memakai `cursor: pointer`; diatur sekali di `@layer base`, bukan per komponen.
+- Nonaktif: `cursor: not-allowed`, tanpa hover.
+- Tidak ada ukuran, jarak, atau warna tetap di komponen; semuanya lewat token (lihat format-desain-sistem.md) agar Personalisasi tampilan berlaku ke semua komponen.
+
 ## Navigasi
 - Web admin: sidebar di desktop (utama); drawer di layar sempit
 - Maksimal 5 menu utama

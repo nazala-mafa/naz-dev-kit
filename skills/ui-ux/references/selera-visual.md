@@ -1,6 +1,6 @@
 # Selera Visual Naz
 
-Nilai konkret (khusus Laravel for Rust + Inertia React) ada di design-system-selaras.md; file ini merangkum arahnya.
+File ini mendeskripsikan profil gaya **Selaras** (lihat format-desain-sistem.md). Nilai konkret (khusus Laravel for Rust + Inertia React) ada di design-system-selaras.md; file ini merangkum arahnya.
 
 ## Kesan yang dicari
 Bersih, tenang, fungsional. Teal sebagai warna merek, banyak ruang putih, bingkai halus.

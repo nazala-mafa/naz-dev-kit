@@ -8,6 +8,8 @@ Stack utama: **Laravel for Rust (`laravel-rust` 0.2) + Inertia v3 + React 19 + T
 - Vite Plus (`npm run build`), sonner untuk toast
 - Pengecekan: `npm run types:check`, `npm run check`
 
+- Preferensi tampilan disimpan per pengguna (kolom JSON `appearance` di tabel pengguna, atau tabel preferensi), dengan bawaan tingkat aplikasi bila pengguna belum mengatur.
+
 ## Bisa, tapi butuh waktu lebih
 - SSR (`npm run build:ssr`)
 - Animasi kustom di luar transisi 120ms bawaan
