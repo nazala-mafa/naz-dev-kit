@@ -1,0 +1,25 @@
+# naz-dev-kit: konteks pengembangan
+
+Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk eksekusi proyek aplikasi.
+
+## Keputusan yang sudah diambil
+- Penamaan: skill dan command TANPA prefix `naz-` (huruf kecil, angka, tanda hubung; tanpa titik). Namespace plugin sudah memberi prefix, jadi dipanggil `/naz-dev-kit:<nama>`, contoh `/naz-dev-kit:ui-ux`, `/naz-dev-kit:catat`. Nama folder = nilai `name` di frontmatter.
+- Tiap skill punya baris kredit di body: `> Skill oleh Naz · naz-dev-kit vX.Y.Z`
+- Arsitektur: skill spesialis per kebutuhan + satu orkestrator tipis. Detail dipecah ke `references/`, bukan ke skill baru.
+- Orkestrator hanya menyebut nama skill lain, tidak menyalin isinya.
+- Improvement lewat INBOX.md → /naz-dev-kit:improve, tidak mengedit skill langsung saat sedang mengerjakan proyek.
+
+## Isi
+- `project-execution`: orkestrator (scoping → UI/UX → backend → QA & rilis)
+- `project-scoping`: brief, estimasi, scope
+- `ui-ux`: selera visual, komponen, stack & kapasitas
+- `laravel-backend`: konvensi Laravel, pola CRUD
+
+## Yang masih harus dikerjakan
+- Isi semua bagian bertanda `TODO Naz`, mulai dari `ui-ux/references/selera-visual.md` dan `stack.md`
+- Uji triggering tiap skill dengan beberapa contoh permintaan
+- Naikkan `version` di `.claude-plugin/plugin.json` dan baris kredit setiap ada perubahan berarti
+
+## Aturan saat mengedit
+- `description` fokus pada *kapan* skill dipakai
+- SKILL.md tetap ringkas; detail ke `references/`
