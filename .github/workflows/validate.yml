@@ -1,0 +1,30 @@
+name: validate
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  struktur:
+    name: Validasi struktur plugin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/validate.py
+
+  checklist:
+    name: Checklist PR terisi
+    runs-on: ubuntu-latest
+    steps:
+      - name: Semua kotak centang harus dicentang
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -qE '^\s*- \[ \]'; then
+            echo "::error::Masih ada kotak checklist yang belum dicentang di deskripsi PR"
+            printf '%s' "$BODY" | grep -E '^\s*- \[ \]'
+            exit 1
+          fi
