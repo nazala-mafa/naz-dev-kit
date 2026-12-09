@@ -1,6 +1,6 @@
 # Standar Desain Sistem (referensi: Selaras POS)
 
-**Cakupan: hanya untuk proyek Laravel for Rust (`laravel-rust`) + Inertia + React + TypeScript + Tailwind.** Untuk stack lain (mis. Laravel PHP + Blade), file ini tidak berlaku; ikuti stack.md dan selera-visual.md saja.
+**Cakupan: hanya untuk proyek Laravel for Rust (`laravel-rust`) + Inertia + React + TypeScript + Tailwind.** Untuk stack lain (mis. Laravel PHP + Blade), file ini tidak berlaku; ikuti stack.md (indeks stack) dan selera-visual.md saja.
 
 Sumber kebenaran: repo `https://github.com/nazala-mafa/laravel-rust-pos` (branch `0.x`): halaman `resources/js/pages/DesignSystem.tsx` (`/app/desain-sistem`), komponen di `resources/js/components/`, token di `resources/css/app.css`, aturan di `AGENTS.md`. Kalau ada konflik antara file ini dan repo itu, repo menang; perbarui file ini lewat `/naz-dev-kit:improve`.
 

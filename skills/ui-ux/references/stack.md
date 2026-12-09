@@ -1,25 +1,10 @@
-# Stack & Kapasitas Naz
+# Stack & Kapasitas
 
-Stack utama: **Laravel for Rust (`laravel-rust` 0.2) + Inertia v3 + React 19 + TypeScript + Tailwind CSS v4**. Standar komponen dan pola halaman: design-system-selaras.md. Kalau proyek memakai stack lain, tanyakan dulu; jangan memaksakan standar ini.
+Pilih file stack sesuai proyek, lalu rancang hanya dengan kemampuan yang tercantum di sana.
 
-## Dikuasai (boleh dipakai bebas)
-- Inertia React: halaman di `resources/js/pages/`, komponen di `resources/js/components/`, layout `AuthLayout`/`GuestLayout`
-- Tailwind v4 (token di `resources/css/app.css`; dark mode lewat kelas `dark` di `<html>`)
-- Vite Plus (`npm run build`), sonner untuk toast
-- Pengecekan: `npm run types:check`, `npm run check`
+| Stack | File | Standar komponen |
+|---|---|---|
+| Laravel for Rust (`laravel-rust`) + Inertia v3 + React 19 + TypeScript + Tailwind v4 (stack utama) | stack-laravel-rust-inertia-react.md | design-system-selaras.md |
 
-- Preferensi tampilan disimpan per pengguna (kolom JSON `appearance` di tabel pengguna, atau tabel preferensi), dengan bawaan tingkat aplikasi bila pengguna belum mengatur.
-
-## Bisa, tapi butuh waktu lebih
-- SSR (`npm run build:ssr`)
-- Animasi kustom di luar transisi 120ms bawaan
-- Grafik/visualisasi data (belum ada komponen standar)
-
-## Hindari (di luar kapasitas saat ini)
-- Animasi 3D / WebGL
-- Blade, Livewire, Alpine (bukan stack ini)
-- Library UI pihak ketiga yang menggantikan komponen standar (tabel, dropdown, modal)
-
-## Format output yang diinginkan
-- Komponen React `.tsx` satu-file di `resources/js/components/` + kelas Tailwind, dan contohnya di `pages/DesignSystem.tsx`
-- Halaman Inertia `.tsx` yang memakai `PageHeader`, `DataTable`, `FormLayout` sesuai pola
+## Stack lain
+Tanyakan dulu ke Naz; jangan memaksakan stack utama. Setelah disepakati, buat file `stack-<nama>.md` dengan bagian yang sama (Dikuasai, Bisa tapi butuh waktu lebih, Hindari, Format output) dan tambahkan ke tabel di atas. Konvensi token di format-desain-sistem.md tetap berlaku di semua stack.

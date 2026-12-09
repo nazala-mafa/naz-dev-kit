@@ -3,7 +3,7 @@ name: project-execution
 description: Menjalankan proyek aplikasi dari brief sampai rilis dengan alur kerja Naz. Gunakan saat memulai, melanjutkan, atau mengecek status proyek aplikasi (klien maupun produk sendiri), atau saat diminta "jalankan proyek", "mulai proyek baru", "lanjut fase berikutnya".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.5.0
+> Skill oleh Naz · naz-dev-kit v0.5.1
 
 # Orkestrator Proyek Naz
 

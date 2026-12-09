@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.5.1 · 2026-12-09
+- `ui-ux`: pisahkan stack. `references/stack.md` jadi indeks stack; isi lama pindah ke `references/stack-laravel-rust-inertia-react.md`. Stack lain mengikuti pola `stack-<nama>.md`.
+
 ## v0.5.0 · 2026-12-09
 - `ui-ux`: tambah `references/format-desain-sistem.md`: konvensi variabel palet CSS tiga lapis, profil gaya per proyek (satu format untuk banyak gaya), dan personalisasi tampilan oleh pengguna (font, palet, ukuran, jarak, mode).
 - `ui-ux`: aturan kursor tangan untuk elemen yang bisa diklik; komponen tanpa nilai tetap (semua lewat token).
