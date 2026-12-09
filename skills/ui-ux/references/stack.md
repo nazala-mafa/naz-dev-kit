@@ -1,19 +1,10 @@
-# Stack & Kapasitas Naz
+# Stack & Kapasitas
 
-<!-- TODO Naz: koreksi daftar ini sesuai kenyataan. Claude akan membatasi desain berdasarkan file ini. -->
+Pilih file stack sesuai proyek, lalu rancang hanya dengan kemampuan yang tercantum di sana.
 
-## Dikuasai (boleh dipakai bebas)
-- Laravel + Blade
-- <contoh: Tailwind CSS>
-- <contoh: Alpine.js untuk interaksi ringan>
+| Stack | File | Standar komponen |
+|---|---|---|
+| Laravel for Rust (`laravel-rust`) + Inertia v3 + React 19 + TypeScript + Tailwind v4 (stack utama) | stack-laravel-rust-inertia-react.md | design-system-selaras.md |
 
-## Bisa, tapi butuh waktu lebih
-- <contoh: Livewire>
-- <contoh: animasi kustom>
-
-## Hindari (di luar kapasitas saat ini)
-- <contoh: animasi 3D / WebGL>
-- <contoh: framework SPA penuh>
-
-## Format output yang diinginkan
-- <contoh: komponen Blade + kelas Tailwind>
+## Stack lain
+Tanyakan dulu ke Naz; jangan memaksakan stack utama. Setelah disepakati, buat file `stack-<nama>.md` dengan bagian yang sama (Dikuasai, Bisa tapi butuh waktu lebih, Hindari, Format output) dan tambahkan ke tabel di atas. Konvensi token di format-desain-sistem.md tetap berlaku di semua stack.
