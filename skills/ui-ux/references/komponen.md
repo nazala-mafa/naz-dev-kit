@@ -1,22 +1,21 @@
 # Pola Komponen
 
-<!-- TODO Naz: ganti contoh dengan pola yang benar-benar kamu pakai -->
+Daftar komponen dan aturan lengkap (khusus Laravel for Rust + Inertia React): design-system-selaras.md. Ringkasan pola umum:
 
 ## Tombol
-- Primer: satu per layar, untuk aksi utama
-- Sekunder: outline/ghost untuk aksi pendamping
-- Destruktif: merah, selalu dengan konfirmasi
+- Primer: `btn-primary`, satu per layar, untuk aksi utama
+- Sekunder: `control` (berbingkai) untuk aksi pendamping
+- Destruktif: merah, selalu lewat `ConfirmDialog`
 
 ## Form
 - Label di atas input, bukan placeholder sebagai label
 - Pesan error di bawah field, spesifik ("Email belum diisi")
-- Tombol simpan nonaktif + indikator saat proses
+- Tombol simpan nonaktif + indikator saat proses; aksi form di `FormActions` (aside), akhiri dengan toast
 
 ## Tabel / daftar
-- Mobile: ubah tabel jadi daftar card
-- Sediakan pencarian dan filter untuk data > 20 baris
+- Selalu `DataTable` (cari, urut, pemilih kolom, ekspor, paginasi server)
 - State kosong dengan ajakan aksi ("Belum ada data. Tambah sekarang")
 
 ## Navigasi
-- Web admin: sidebar di desktop, bottom nav / drawer di mobile
+- Web admin: sidebar di desktop (utama); drawer di layar sempit
 - Maksimal 5 menu utama

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.0 · 2026-12-09
+- `ui-ux`: tambah `references/design-system-selaras.md` (standar desain sistem dari implementasi Selaras POS) sebagai referensi wajib.
+- `ui-ux`: standar dibatasi untuk Laravel for Rust + Inertia React; sumber kebenaran = repo `nazala-mafa/laravel-rust-pos` (bukan path lokal); alur kerja jadi desktop-first untuk admin.
+- `ui-ux`: isi `stack.md`, `selera-visual.md`, `komponen.md` dengan nilai nyata (hapus TODO); SKILL.md mewajibkan memakai komponen standar.
+
 ## v0.3.0 · 2026-12-09
 - BREAKING: konvensi penamaan baru, tanpa prefix `naz-` pada skill dan command. Panggil lewat namespace plugin: `/naz-dev-kit:ui-ux`, `/naz-dev-kit:project-execution`, `/naz-dev-kit:project-scoping`, `/naz-dev-kit:laravel-backend`, `/naz-dev-kit:mulai-proyek`, `/naz-dev-kit:catat`, `/naz-dev-kit:improve`.
 - Referensi nama di README, CLAUDE.md, command, dan orkestrator disesuaikan.
