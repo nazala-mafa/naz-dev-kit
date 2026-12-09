@@ -3,7 +3,7 @@ name: project-scoping
 description: Menyusun brief, scope fitur, dan estimasi waktu/biaya proyek aplikasi ala Naz. Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, atau saat scope perlu direvisi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.4.0
+> Skill oleh Naz · naz-dev-kit v0.5.0
 
 # Scoping Proyek
 

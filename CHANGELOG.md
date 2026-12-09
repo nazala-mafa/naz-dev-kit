@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.0 · 2026-12-09
+- `ui-ux`: tambah `references/format-desain-sistem.md`: konvensi variabel palet CSS tiga lapis, profil gaya per proyek (satu format untuk banyak gaya), dan personalisasi tampilan oleh pengguna (font, palet, ukuran, jarak, mode).
+- `ui-ux`: aturan kursor tangan untuk elemen yang bisa diklik; komponen tanpa nilai tetap (semua lewat token).
+- `ui-ux`: SKILL.md menambah langkah "tentukan profil gaya"; `stack.md` mencatat penyimpanan preferensi tampilan; `selera-visual.md` ditandai sebagai profil Selaras.
+
 ## v0.4.0 · 2026-12-09
 - `ui-ux`: tambah `references/design-system-selaras.md` (standar desain sistem dari implementasi Selaras POS) sebagai referensi wajib.
 - `ui-ux`: standar dibatasi untuk Laravel for Rust + Inertia React; sumber kebenaran = repo `nazala-mafa/laravel-rust-pos` (bukan path lokal); alur kerja jadi desktop-first untuk admin.
