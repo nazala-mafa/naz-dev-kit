@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.0 · 2026-12-20
+- Tambah hook `SessionStart` (`hooks/hooks.json`) yang menyuntikkan `hooks/sikap-kerja.md` ke tiap sesi: jangan sekadar mengiyakan; kritisi permintaan yang lemah, berisiko, atau berlebihan, beri rekomendasi konkret, lalu ikuti keputusan akhir Naz. Satu sumber untuk semua skill, termasuk yang dipanggil langsung.
+- Baris kredit semua skill dinaikkan ke v0.11.0.
+
 ## v0.10.0 · 2026-12-20
 - Tambah skill `git-convention`: konvensi Git dengan lima template di `references/`: `branch.md` (`<tipe>/<slug>`), `commit-title.md` (`tipe(scope): deskripsi`), `commit-message.md` (isi, catatan kaki, cara membagi commit), `pull-request.md`, `issue.md`. Mode memakai penamaan dari daftar pertimbangan Naz (`branch`, `commit-title`, `commit-message`, `pull-request`, `issue`).
 - `git-convention` mode `paket`: memetakan FSD ke issue (satu menu = satu issue; fondasi, WF, dan OQ punya issue sendiri; tiap ID requirement di tepat satu issue), urutan dependensi, tabel `docs/paket-kerja.md`, template issue paket, keterlacakan ke branch/commit/PR, dan penanganan saat FSD direvisi. Detail di `references/issue-dari-fsd.md`.

@@ -7,6 +7,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - Tiap skill punya baris kredit di body: `> Skill oleh Naz · naz-dev-kit vX.Y.Z`
 - Arsitektur: skill spesialis per kebutuhan + satu orkestrator tipis. Detail dipecah ke `references/`, bukan ke skill baru.
 - Orkestrator hanya menyebut nama skill lain, tidak menyalin isinya.
+- Sikap kerja (kritis, bukan yes-man, beri rekomendasi) hanya hidup di `hooks/sikap-kerja.md`, disuntikkan hook SessionStart. Jangan salin ke SKILL.md.
 - Improvement lewat INBOX.md → /naz-dev-kit:improve, tidak mengedit skill langsung saat sedang mengerjakan proyek.
 
 ## Isi
