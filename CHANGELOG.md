@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0 · 2026-12-19
+- BREAKING: skill `prd-fsd` dilebur ke `project-scoping`. Mode `brief`, `prd`, `fsd`, `asbuilt`, `revisi`, `cek` ada di satu skill; referensi PRD/FSD (`template-prd.md`, `template-fsd.md`, `id-dan-keterlacakan.md`, `keluarga-id.md`, `kualitas-requirement.md`) pindah ke `project-scoping/references/`. `/naz-dev-kit:prd-fsd` tidak ada lagi.
+- BREAKING: skill `rtm-test` diganti nama jadi `project-sqa` (isi dan mode tetap). Deskripsi dan judul menyebut SQA. `/naz-dev-kit:rtm-test` tidak ada lagi.
+- Orkestrator: Fase 1 = `project-scoping` (brief, PRD, FSD); Fase 4 = `project-sqa` lalu checklist rilis, dengan gerbang Requirement Critical dan High Covered, UAT ditandatangani, checklist rilis lulus.
+- Entri v0.7.0 di bawah memakai nama lama (`prd-fsd`, `rtm-test`) sebagai riwayat.
+- Baris kredit semua skill dinaikkan ke v0.8.0.
+
 ## v0.7.0 · 2026-12-19
 - Tambah skill `prd-fsd`: menyusun PRD dan FSD dari brief (Fase 1, setelah `project-scoping`), atau mendokumentasikan aplikasi yang sudah jadi (as-built). Mode `prd`, `fsd`, `asbuilt`, `revisi`, `cek`.
 - `prd-fsd/references/`: `template-prd.md`, `template-fsd.md` (tabel requirement empat kolom, per menu), `id-dan-keterlacakan.md` (ID dan pemetaan ke RTM), `kualitas-requirement.md`, `keluarga-id.md`.

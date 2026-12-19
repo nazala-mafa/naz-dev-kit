@@ -3,7 +3,7 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin berbasis Laravel for Rust + Inertia React sesuai selera visual dan kemampuan implementasi Naz. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.7.0
+> Skill oleh Naz · naz-dev-kit v0.8.0
 
 # UI/UX ala Naz
 

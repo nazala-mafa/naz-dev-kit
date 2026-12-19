@@ -3,7 +3,7 @@ name: project-execution
 description: Menjalankan proyek aplikasi dari brief sampai rilis dengan alur kerja Naz. Gunakan saat memulai, melanjutkan, atau mengecek status proyek aplikasi (klien maupun produk sendiri), atau saat diminta "jalankan proyek", "mulai proyek baru", "lanjut fase berikutnya".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.7.0
+> Skill oleh Naz · naz-dev-kit v0.8.0
 
 # Orkestrator Proyek Naz
 
@@ -13,10 +13,10 @@ Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill s
 
 | Fase | Skill | Output | Gerbang lanjut |
 |---|---|---|---|
-| 1. Scoping | `project-scoping`, lalu `prd-fsd` | `docs/brief.md` + estimasi, lalu `docs/prd.md` dan `docs/fsd.md` | Brief disetujui, lalu PRD dan FSD disetujui |
+| 1. Scoping | `project-scoping` | `docs/brief.md` + estimasi, `docs/prd.md`, `docs/fsd.md` | Brief, PRD, dan FSD disetujui |
 | 2. UI/UX | `ui-ux` | Alur layar + mockup/komponen | Layar utama disetujui |
 | 3. Backend | `laravel-backend` | Migrasi, model, API/route | Fitur inti jalan |
-| 4. QA & rilis | (skill ini) | Checklist lulus | Lihat references/checklist-rilis.md |
+| 4. QA & rilis | `project-sqa`, lalu checklist rilis | RTM terisi hasil uji, dokumen UAT | Requirement Critical dan High Covered, UAT ditandatangani, references/checklist-rilis.md lulus |
 
 ## Aturan
 

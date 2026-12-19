@@ -1,6 +1,6 @@
 # ID dan keterlacakan
 
-Satu ID dipakai dari FSD sampai RTM, test, dan UAT. Skema ini sama dengan `rtm-test/references/rtm-schema.md`.
+Satu ID dipakai dari FSD sampai RTM, test, dan UAT. Skema ini sama dengan `project-sqa/references/rtm-schema.md`.
 Kalau skema RTM berubah, ubah keduanya.
 
 ## Format ID
@@ -13,8 +13,8 @@ Kalau skema RTM berubah, ubah keduanya.
 | `REQ-AUTH-nnn` | Requirement autentikasi, otorisasi, keamanan | FSD |
 | `WF-nn` | Alur lintas menu | FSD bagian 3 |
 | `OQ-nn` | Pertanyaan terbuka atau gap | FSD bagian akhir |
-| `TC-<kode>-nnn` | Test case usulan | RTM (`rtm-test`) |
-| `UAT-<kode>-nnn` | Test case penerimaan oleh pengguna bisnis | RTM (`rtm-test`) |
+| `TC-<kode>-nnn` | Test case usulan | RTM (`project-sqa`) |
+| `UAT-<kode>-nnn` | Test case penerimaan oleh pengguna bisnis | RTM (`project-sqa`) |
 
 Cara memilih keluarga ada di **keluarga-id.md**. Nomor tiga digit, berurutan per keluarga, mulai 001, satu
 deret untuk seluruh proyek. Modul tidak ada di ID; ia ada di hierarki FSD. Tidak ada ID di luar tabel ini.
@@ -22,7 +22,7 @@ deret untuk seluruh proyek. Modul tidak ada di ID; ia ada di hierarki FSD. Tidak
 ## Aturan ID
 
 - Tidak dipakai ulang, tidak diberi nomor ulang, tidak ada lubang yang "dirapikan".
-- Requirement gugur: baris tetap ada, kolom Requirement diawali `[Dihapus <tanggal>]` dan alasannya. Test case yang menaut ke ID ini menjadi yatim dan harus ditangani lewat `rtm-test sync`.
+- Requirement gugur: baris tetap ada, kolom Requirement diawali `[Dihapus <tanggal>]` dan alasannya. Test case yang menaut ke ID ini menjadi yatim dan harus ditangani lewat `project-sqa sync`.
 - Makna berubah: tandai ID lama `[Diganti oleh REQ-xx-nnn]`, buat ID baru. Test lama dinilai ulang, bukan dianggap masih berlaku.
 - Pindah keluarga (mis. VAL jadi BR karena salah pilih) termasuk makna berubah: ID lama diganti, bukan diubah awalannya di tempat.
 - Penjelasan atau typo tanpa ubah makna: ubah di tempat.
@@ -57,5 +57,5 @@ menemukan perilaku yang belum ada di FSD, itu `revisi` FSD atau OQ baru.
 | Baris OQ-nn | Tab Open Questions & Gaps |
 | Metrik dan aturan produk PRD | Bahan test case level Acceptance (UAT) |
 
-Kolom Clarity, usulan skenario, teknik, dan level diisi saat membangun RTM (`rtm-test`), bukan di FSD.
+Kolom Clarity, usulan skenario, teknik, dan level diisi saat membangun RTM (`project-sqa`), bukan di FSD.
 Requirement yang masih bergantung OQ akan berstatus Needs Clarification di RTM.

@@ -1,11 +1,11 @@
 ---
-name: rtm-test
-description: Menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
+name: project-sqa
+description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.7.0
+> Skill oleh Naz · naz-dev-kit v0.8.0
 
-# Testing berbasis RTM
+# SQA: testing berbasis RTM
 
 RTM adalah kebenaran. Kalau kode atau test bertentangan dengan RTM, itu sebuah gap. Gap dicatat sebagai
 Open Question (OQ), bukan disembunyikan dengan mengubah test supaya lulus.

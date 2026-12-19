@@ -20,11 +20,10 @@ for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 .claude-plugin/plugin.json
 skills/
   project-execution/   orkestrator
-  project-scoping/
-  prd-fsd/             PRD dan FSD, requirement ber-ID
+  project-scoping/     brief, PRD, FSD (requirement ber-ID)
   ui-ux/
   laravel-backend/
-  rtm-test/            testing berbasis RTM
+  project-sqa/         SQA: testing berbasis RTM, UAT
 commands/
   mulai-proyek.md
   catat.md
