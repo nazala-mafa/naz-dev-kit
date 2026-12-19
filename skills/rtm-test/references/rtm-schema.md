@@ -35,8 +35,8 @@ Hierarki: Modul > Menu Group > Menu > Fitur, mengikuti sidebar aplikasi. `-` ber
 
 | Pola | Arti |
 |------|------|
-| `REQ-KD/GT/GP/CO/AD/AP/SC/INT-nnn` | Requirement hasil pemecahan (Kandang, Gudang Telur, Gudang Pakan, Core, Admin, API Mobile, Scheduler, Integrasi) |
-| `REQ-FUNC/VAL/BR/AUTH-nnn` | Requirement lama, dipertahankan |
+| `REQ-FUNC/VAL/BR/AUTH-nnn` | Requirement; keluarga = Requirement Type (Functional, Data Validation, Business Rule, Authorization). Batas VAL dan BR: `prd-fsd/references/keluarga-id.md` |
+| `REQ-KD/GT/GP/CO/AD/AP/SC/INT-nnn` | Hanya di proyek Peternakan (ID bermodul yang sudah terbit, tetap berlaku). Proyek baru tidak memakainya |
 | `TC-<kode>-nnn` | Test case usulan |
 | `UAT-<kode>-nnn` | Test case dari dokumen UAT lama |
 | `WF-nn` | Workflow lintas fitur |

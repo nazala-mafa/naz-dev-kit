@@ -21,6 +21,7 @@ for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 skills/
   project-execution/   orkestrator
   project-scoping/
+  prd-fsd/             PRD dan FSD, requirement ber-ID
   ui-ux/
   laravel-backend/
   rtm-test/            testing berbasis RTM

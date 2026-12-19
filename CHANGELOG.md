@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.0 · 2026-12-19
+- Tambah skill `prd-fsd`: menyusun PRD dan FSD dari brief (Fase 1, setelah `project-scoping`), atau mendokumentasikan aplikasi yang sudah jadi (as-built). Mode `prd`, `fsd`, `asbuilt`, `revisi`, `cek`.
+- `prd-fsd/references/`: `template-prd.md`, `template-fsd.md` (tabel requirement empat kolom, per menu), `id-dan-keterlacakan.md` (ID dan pemetaan ke RTM), `kualitas-requirement.md`, `keluarga-id.md`.
+- ID requirement memakai empat keluarga penuh: `REQ-FUNC/VAL/BR/AUTH-nnn`, nomor satu deret per proyek, modul tidak di ID. `keluarga-id.md` menetapkan batas VAL vs BR (isian dan master statis = VAL; saldo, status, riwayat = BR; keunikan = VAL; efek antar menu = BR; kalimat campuran dipecah).
+- `rtm-test/references/rtm-schema.md`: tabel format ID diselaraskan; ID bermodul ditandai khusus Peternakan.
+- Sumber pola: PRD, FSD, dan RTM proyek Peternakan (SPMS). ID dan hierarki FSD sengaja sama dengan skema `rtm-test` supaya RTM dan UAT turun langsung dari FSD.
+- Orkestrator: Fase 1 sekarang `project-scoping` lalu `prd-fsd`. `project-scoping` menunjuk ke `prd-fsd` setelah brief disetujui.
+- Baris kredit semua skill dinaikkan ke v0.7.0.
+
 ## v0.6.0 · 2026-12-17
 - Tambah skill `rtm-test`: testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran. Mode `sync`, `plan`, `write`, `run`, `triage`, `report`, `uat`.
 - `rtm-test/references/`: `rtm-schema.md` (tab, kolom, ID, kolom yang boleh ditulis), `level-strategy.md`, `conventions-to-verify.md`, `env-gotchas.md`, `git-flow.md`.

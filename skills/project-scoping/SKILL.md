@@ -3,7 +3,7 @@ name: project-scoping
 description: Menyusun brief, scope fitur, dan estimasi waktu/biaya proyek aplikasi ala Naz. Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, atau saat scope perlu direvisi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.6.0
+> Skill oleh Naz · naz-dev-kit v0.7.0
 
 # Scoping Proyek
 
@@ -22,3 +22,4 @@ description: Menyusun brief, scope fitur, dan estimasi waktu/biaya proyek aplika
 - Pakai bahasa yang dipahami klien non-teknis, hindari istilah teknis di brief.
 - Tandai asumsi dengan jelas ("Asumsi: klien menyediakan konten dan foto").
 - Kalau scope terlalu besar untuk tenggatnya, usulkan pemotongan, jangan memaksakan.
+- Setelah brief disetujui, lanjut ke skill `prd-fsd` untuk PRD dan FSD. Brief tidak berisi requirement ber-ID.

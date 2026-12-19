@@ -3,7 +3,7 @@ name: rtm-test
 description: Menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.6.0
+> Skill oleh Naz · naz-dev-kit v0.7.0
 
 # Testing berbasis RTM
 
