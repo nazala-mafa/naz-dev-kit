@@ -14,6 +14,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - `project-scoping`: brief, estimasi, scope
 - `ui-ux`: selera visual, komponen, stack & kapasitas
 - `laravel-backend`: konvensi Laravel, pola CRUD
+- `rtm-test`: testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran: sync, plan, write, run, triage, report, uat
 
 ## Yang masih harus dikerjakan
 - Isi semua bagian bertanda `TODO Naz`, mulai dari `ui-ux/references/selera-visual.md` dan `stack.md`

@@ -23,6 +23,7 @@ skills/
   project-scoping/
   ui-ux/
   laravel-backend/
+  rtm-test/            testing berbasis RTM
 commands/
   mulai-proyek.md
   catat.md

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0 · 2026-12-17
+- Tambah skill `rtm-test`: testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran. Mode `sync`, `plan`, `write`, `run`, `triage`, `report`, `uat`.
+- `rtm-test/references/`: `rtm-schema.md` (tab, kolom, ID, kolom yang boleh ditulis), `level-strategy.md`, `conventions-to-verify.md`, `env-gotchas.md`, `git-flow.md`.
+- Belum ada: folder `workflows/` dan `templates/` (alur tiap mode masih ringkas di SKILL.md).
+- Baris kredit semua skill dinaikkan ke v0.6.0.
+
 ## v0.5.1 · 2026-12-09
 - `ui-ux`: pisahkan stack. `references/stack.md` jadi indeks stack; isi lama pindah ke `references/stack-laravel-rust-inertia-react.md`. Stack lain mengikuti pola `stack-<nama>.md`.
 
