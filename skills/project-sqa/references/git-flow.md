@@ -1,6 +1,6 @@
 # Alur Git dan pencatatan OQ
 
-Skill hanya melakukan langkah Git bila Naz memintanya.
+Skill hanya melakukan langkah Git bila Naz memintanya. Aturan umum branch, commit, dan PR ada di skill `git-convention`; di bawah ini hanya yang khusus RTM dan OQ.
 
 ## Branch dan commit
 

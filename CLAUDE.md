@@ -14,7 +14,8 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - `project-scoping`: brief, estimasi, scope, PRD, FSD (requirement ber-ID, per menu), mode as-built; ID selaras dengan `project-sqa`
 - `ui-ux`: selera visual, komponen, stack & kapasitas
 - `laravel-backend`: konvensi Laravel, pola CRUD
-- `project-sqa`: SQA, testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran: sync, plan, write, run, triage, report, uat
+- `project-sqa`: SQA, testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran: init, sync, plan, write, run, triage, report, uat
+- `git-convention`: konvensi Git; template per mode di references: branch, commit-title, commit-message, pull-request, issue
 
 ## Yang masih harus dikerjakan
 - Isi semua bagian bertanda `TODO Naz`, mulai dari `ui-ux/references/selera-visual.md` dan `stack.md`

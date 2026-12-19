@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.10.0 · 2026-12-20
+- Tambah skill `git-convention`: konvensi Git dengan lima template di `references/`: `branch.md` (`<tipe>/<slug>`), `commit-title.md` (`tipe(scope): deskripsi`), `commit-message.md` (isi, catatan kaki, cara membagi commit), `pull-request.md`, `issue.md`. Mode memakai penamaan dari daftar pertimbangan Naz (`branch`, `commit-title`, `commit-message`, `pull-request`, `issue`).
+- `git-convention` mode `paket`: memetakan FSD ke issue (satu menu = satu issue; fondasi, WF, dan OQ punya issue sendiri; tiap ID requirement di tepat satu issue), urutan dependensi, tabel `docs/paket-kerja.md`, template issue paket, keterlacakan ke branch/commit/PR, dan penanganan saat FSD direvisi. Detail di `references/issue-dari-fsd.md`.
+- Aturan keras: keluaran berupa teks; commit, push, PR, dan issue dijalankan hanya bila diminta; tidak di branch default; tidak `--no-verify` atau force push ke branch bersama; tidak meng-commit rahasia.
+- `project-sqa/references/git-flow.md` menunjuk ke skill git untuk aturan umum; yang khusus RTM/OQ tetap di sana.
+- Baris kredit semua skill dinaikkan ke v0.10.0.
+
 ## v0.9.0 · 2026-12-20
 - `project-sqa`: tambah mode `init`: membangun RTM dari FSD yang disetujui. Keluaran CSV per tab di `docs/rtm/` (Requirements Inventory, Workflow Coverage, Open Questions, Test Case Inventory usulan); skill tidak menulis ke Sheet. Usulan skenario, teknik, dan level per keluarga ID. Detail di `references/rtm-init.md`, termasuk pemeriksaan jumlah sebelum diserahkan.
 - `project-sqa report`: ditutup dengan tabel gerbang Fase 4.

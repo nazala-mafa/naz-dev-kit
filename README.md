@@ -24,6 +24,7 @@ skills/
   ui-ux/
   laravel-backend/
   project-sqa/         SQA: init RTM dari FSD, testing berbasis RTM, UAT
+  git-convention/      konvensi Git: template branch, commit, PR, issue
 commands/
   mulai-proyek.md
   catat.md
