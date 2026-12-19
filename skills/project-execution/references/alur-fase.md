@@ -4,7 +4,16 @@ Ringkasan visual urutan fase, gerbang, dan jalur perubahan. Aturan tiap gerbang 
 
 ```mermaid
 flowchart TD
-    A([Permintaan proyek]) --> F1
+    A([Permintaan proyek]) --> F0
+
+    subgraph F0["Fase 0 · Ask — project-ask"]
+        direction TB
+        K1["Pertanyaan inti + default<br/>docs/ask/jawaban.json"] --> K2["docs/fondasi.md"]
+    end
+
+    F0 --> G0{{"Gerbang 0<br/>Pertanyaan inti terjawab,<br/>fondasi disetujui dan terkunci"}}
+    G0 -->|belum| F0
+    G0 -->|lulus| F1
 
     subgraph F1["Fase 1 · Scoping — project-scoping"]
         direction TB
@@ -59,5 +68,6 @@ flowchart TD
 
 ## Cara membaca
 
+- Fase 0 (Ask) memutuskan fondasi (surface, tenancy, stack, auth, hosting, uji). Mengubah fondasi yang sudah terkunci lewat `project-ask revisi`, dengan daftar dampak ke gerbang yang terbuka lagi.
 - Garis putus-putus: `init` dijalankan setelah FSD disetujui, bersamaan dengan Fase 2; RTM-nya dipakai di Fase 3.
 - Bug ditangani di dalam Fase 4. Perubahan requirement, improvement, dan fitur baru keluar lewat `revisi`, lalu melewati gerbang lagi.

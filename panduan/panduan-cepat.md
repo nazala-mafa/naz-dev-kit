@@ -12,7 +12,8 @@ Plugin ini kelihatan rumit karena isinya banyak, tetapi pemakaiannya tiga jalur.
 
 | Kebutuhan | Skill | Mode atau berkas |
 |---|---|---|
-| Menjalankan proyek dari brief sampai rilis | `project-execution` | Fase 1 sampai 4, status di `docs/status.md` |
+| Menjalankan proyek dari awal sampai rilis | `project-execution` | Fase 0 sampai 4, status di `docs/status.md` |
+| Memutuskan fondasi proyek (jenis, surface, tenancy, stack, hosting) | `project-ask` | `tanya`, `kunci`, `revisi`; atau isi lewat form di halaman Proyek (`--serve`) |
 | Brief, estimasi, harga | `project-scoping` | `brief` |
 | PRD dan FSD (requirement ber-ID) | `project-scoping` | `prd`, `fsd` |
 | Mendokumentasikan aplikasi yang sudah jadi | `project-scoping` | `asbuilt` |
@@ -35,10 +36,11 @@ Brief → PRD → FSD (ID requirement) → desain layar → kode → RTM → tes
 
 Desain, backend, RTM, test, dan UAT semuanya turun dari ID itu. Kalau bingung harus mulai dari mana, tanyakan: "requirement ID mana yang sedang saya kerjakan?"
 
-## 4. Empat fase dan gerbangnya
+## 4. Lima fase dan gerbangnya
 
 | Fase | Skill utama | Lanjut bila |
 |---|---|---|
+| 0. Ask | `project-ask` | Pertanyaan inti terjawab, fondasi disetujui dan terkunci |
 | 1. Scoping | `project-scoping` | Brief, PRD, FSD disetujui |
 | 2. UI/UX | `ui-ux` | Layar utama disetujui |
 | 3. Implementasi | `laravel-backend`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi |

@@ -3,7 +3,7 @@ name: git-convention
 description: Konvensi dan template Git ala Naz: nama branch, judul commit, pesan commit lengkap, pull request, dan issue. Gunakan saat diminta membuat atau menamai branch, menulis atau memperbaiki pesan commit, menyiapkan PR atau issue, atau merapikan riwayat Git sebelum diserahkan.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.11.0
+> Skill oleh Naz · naz-dev-kit v0.13.0
 
 # Konvensi Git
 

@@ -7,8 +7,15 @@ dan panduan/*.md. Keluaran ada di site/ (tidak di-commit).
   python3 scripts/build-docs.py                bangun saja
   python3 scripts/build-docs.py --serve        bangun, sajikan di http://127.0.0.1:8000 (bangun ulang otomatis)
   python3 scripts/build-docs.py --serve --port 9000
+
+Proyek dan form Ask (hanya jalan lewat --serve):
+  python3 scripts/build-docs.py --tambah-proyek NAMA /jalur/ke/proyek   daftarkan proyek
+  python3 scripts/build-docs.py --daftar-proyek                         lihat proyek terdaftar
+  python3 scripts/build-docs.py --hapus-proyek NAMA                     lepas proyek dari daftar
+Daftar disimpan di ~/.config/naz-dev-kit/proyek.json (di luar repo). Form hanya menulis
+docs/ask/jawaban.json di proyek terdaftar; tidak ada berkas lain yang disentuh.
 """
-import argparse, html, json, re, sys, threading
+import argparse, datetime, hashlib, html, json, os, re, secrets, sys, tempfile, threading, urllib.parse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -21,6 +28,9 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 MD_EXT = ["tables", "fenced_code", "sane_lists", "toc"]
+PERTANYAAN = ROOT / "skills" / "project-ask" / "references" / "pertanyaan.json"
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or (Path.home() / ".config")) / "naz-dev-kit" / "proyek.json"
+TOKEN = secrets.token_urlsafe(24)  # satu per proses; ditanam di proyek.html, wajib di setiap POST
 
 
 # ---------- pengumpulan sumber ----------
@@ -52,6 +62,8 @@ def collect():
     pm = ROOT / "panduan" / "panduan-cepat.md"
     if pm.exists():
         add("panduan-cepat.html", "Panduan cepat", "Mulai", pm, read(pm))
+
+    add("proyek.html", "Daftar proyek", "Proyek", None, None)  # dibuat khusus
 
     for sk in sorted((ROOT / "skills").glob("*/SKILL.md")):
         name = sk.parent.name
@@ -132,8 +144,12 @@ def nav_html(pages, current, version):
     for p in pages:
         groups.setdefault(p["group"], []).append(p)
     out = []
+    skill_head = False
     for g, items in groups.items():
         if g.startswith("Skill: "):
+            if not skill_head:
+                out.append("<h4>Skill</h4>")
+                skill_head = True
             opened = " open" if any(i["url"] == current for i in items) else ""
             head = items[0]
             cls = ' class="cur"' if head["url"] == current else ""
@@ -170,7 +186,18 @@ pre.mermaid{background:var(--soft);border:1px solid var(--line);text-align:cente
 blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--pri);background:var(--tint);color:var(--mut)}
 .desc{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 1.2em}.desc b{color:var(--pri)}
 .src{color:var(--mut);font-size:12px;margin-top:-.4em}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:1em 0}.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);text-decoration:none;color:var(--fg)}.card:hover{border-color:var(--pri)}.card b{color:var(--pri);display:block}.card span{font-size:13px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:1em 0}.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);text-decoration:none;color:var(--fg)}.card:hover{border-color:var(--pri)}.card b{color:var(--pri);display:block}.card span{display:block;font-size:13px;color:var(--mut)}
+.mut{color:var(--mut)}.msg{font-size:13px;margin:6px 0}.msg.ok{color:var(--pri)}.msg.err{color:#dc2626}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--soft)}.q[hidden]{display:none}
+.q h4{margin:0 0 4px;font-size:14.5px}.q small{color:var(--mut)}.q .opt{display:block;padding:2px 0;font-size:14px}
+.q textarea,.q input[type=text],.q select{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+.q table select{min-width:150px}.q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:5px 12px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn:hover{border-color:var(--pri)}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn[disabled]{opacity:.5;cursor:default}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);margin-right:4px;color:var(--mut)}
+.badge.inti{border-color:var(--pri);color:var(--pri)}.badge.st-dijawab,.badge.st-default{background:var(--tint);color:var(--pri);border-color:var(--pri)}.badge.st-ditunda{color:#b45309;border-color:#b45309}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--pri)}
+.lock{border:1px solid var(--pri);background:var(--tint);border-radius:10px;padding:8px 12px;margin:10px 0}
 @media(max-width:800px){body{display:block}aside{position:static;width:auto;height:auto;border:0}main{padding:20px}}
 """
 
@@ -211,6 +238,8 @@ def home(pages, version):
 <p>Plugin Claude Code berisi skill pribadi Naz untuk mengeksekusi proyek aplikasi, dari brief sampai rilis. Versi <b>{version}</b>: {len(cards)} skill, {n_ref} berkas referensi.</p>
 <p>Baru di sini? Mulai dari <a href="panduan-cepat.html">Panduan cepat</a>. Urutan fase ada di <a href="skill/project-execution/alur-fase.html">Alur fase</a>.</p>
 <h2>Skill</h2><div class="cards">{''.join(cards)}</div>
+<h2>Proyek</h2><div class="cards">
+<a class="card" href="proyek.html"><b>Daftar proyek</b><span>Isi pertanyaan Ask dan pantau kemajuan per proyek (butuh --serve)</span></a></div>
 <h2>Perintah</h2><div class="cards">
 <a class="card" href="perintah/mulai-proyek.html"><b>/naz-dev-kit:mulai-proyek</b><span>Mulai proyek baru dengan alur lengkap</span></a>
 <a class="card" href="perintah/catat.html"><b>/naz-dev-kit:catat</b><span>Catat ide perbaikan ke INBOX</span></a>
@@ -231,6 +260,8 @@ def build():
     for p in pages:
         if p["url"] == "index.html":
             body = home(pages, version)
+        elif p["url"] == "proyek.html":
+            body = proyek_page()
         else:
             body = render_md(p["md"], p, by_src, skill_refs)
             if p["meta"].get("description") and p["url"].startswith("skill/"):
@@ -253,12 +284,356 @@ def newest_source():
     return max(p.stat().st_mtime for p in files if p.exists())
 
 
+
+# ---------- proyek dan form Ask ----------
+
+class ApiError(Exception):
+    def __init__(self, code, msg):
+        super().__init__(msg)
+        self.code, self.msg = code, msg
+
+NAMA_OK = re.compile(r"^[\w .-]{1,60}$")
+STATUS_OK = ("dijawab", "default", "ditunda")
+tulis_lock = threading.Lock()
+
+def atomic_write(path, text):
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        try: os.unlink(tmp)
+        except OSError: pass
+        raise
+
+def load_registry():
+    try:
+        d = json.loads(read(CONFIG))
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in d.items() if isinstance(k, str) and isinstance(v, str)} if isinstance(d, dict) else {}
+
+def save_registry(reg):
+    CONFIG.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(CONFIG, json.dumps(reg, ensure_ascii=False, indent=2) + "\n")
+
+def proyek_root(nama):
+    p = load_registry().get(nama)
+    if not p:
+        return None
+    r = Path(p).expanduser().resolve()
+    return r if r.is_dir() else None
+
+def jawaban_file(root):
+    return root / "docs" / "ask" / "jawaban.json"
+
+def pastikan_di_dalam(root, f):
+    if not f.parent.resolve().is_relative_to(root):
+        raise ApiError(403, "Jalur keluar dari folder proyek ditolak")
+
+def baca_jawaban(root, nama):
+    f = jawaban_file(root)
+    pastikan_di_dalam(root, f)
+    try:
+        raw = f.read_bytes()
+    except OSError:
+        return {"versi": 1, "proyek": nama, "jawaban": {}, "terkunci": None}, "kosong"
+    try:
+        d = json.loads(raw)
+    except ValueError:
+        d = None
+    if not isinstance(d, dict) or not isinstance(d.get("jawaban"), dict):
+        raise ApiError(500, "docs/ask/jawaban.json rusak (bukan JSON dengan kunci 'jawaban'); perbaiki manual")
+    return d, hashlib.sha256(raw).hexdigest()[:16]
+
+def berlaku(q, jawaban):
+    k = q.get("kondisi")
+    if not k:
+        return True
+    a = jawaban.get(k["id"]) or {}
+    return a.get("nilai") is not None and a.get("nilai") != k["bukan"]
+
+def cek_nilai(q, nilai):
+    t = q["tipe"]
+    if t == "teks":
+        if not isinstance(nilai, str) or not nilai.strip() or len(nilai) > 2000:
+            raise ApiError(400, "Isi jawaban teks (maksimal 2000 karakter)")
+        return nilai.strip()
+    if t in ("pilih", "ya-tidak"):
+        if nilai not in (q.get("opsi") or ["Ya", "Tidak"]):
+            raise ApiError(400, "Pilih salah satu opsi")
+        return nilai
+    if t == "multi":
+        if (not isinstance(nilai, list) or not nilai or len(set(map(str, nilai))) != len(nilai)
+                or any(v not in q["opsi"] for v in nilai)):
+            raise ApiError(400, "Pilih minimal satu opsi yang tersedia")
+        return nilai
+    if t == "matriks":
+        if not isinstance(nilai, dict):
+            raise ApiError(400, "Isi semua baris")
+        out = {}
+        for b in q["baris"]:
+            row = nilai.get(b["id"])
+            if not isinstance(row, dict):
+                raise ApiError(400, f"Baris '{b['label']}' belum diisi")
+            out[b["id"]] = {}
+            for k in q["kolom"]:
+                if row.get(k) not in b["opsi"]:
+                    raise ApiError(400, f"{b['label']} / {k}: pilih salah satu opsi")
+                out[b["id"]][k] = row[k]
+        return out
+    raise ApiError(500, f"Tipe pertanyaan tidak dikenal: {t}")
+
+def api_proyek():
+    pq = json.loads(read(PERTANYAAN))["pertanyaan"]
+    hasil = []
+    for nama in sorted(load_registry()):
+        root = proyek_root(nama)
+        if not root:
+            hasil.append({"nama": nama, "ada": False})
+            continue
+        try:
+            d, _ = baca_jawaban(root, nama)
+        except ApiError as e:
+            hasil.append({"nama": nama, "ada": True, "galat": e.msg})
+            continue
+        j = d["jawaban"]
+        selesai = lambda q: (j.get(q["id"]) or {}).get("status") in ("dijawab", "ditunda")
+        inti = [q for q in pq if q["inti"]]
+        lain = [q for q in pq if not q["inti"] and berlaku(q, j)]
+        fase = None
+        try:
+            m = re.search(r"Fase aktif:\s*(\S+)", read(root / "docs" / "status.md"))
+            fase = m.group(1) if m else None
+        except OSError:
+            pass
+        hasil.append({"nama": nama, "ada": True, "fase": fase, "terkunci": d.get("terkunci"),
+                      "inti_selesai": sum(map(selesai, inti)), "inti_total": len(inti),
+                      "lain_ditangani": sum(1 for q in lain if (j.get(q["id"]) or {}).get("status") in STATUS_OK),
+                      "lain_total": len(lain)})
+    return {"proyek": hasil}
+
+def api_pertanyaan(nama):
+    root = proyek_root(nama) if nama else None
+    if not root:
+        raise ApiError(404, "Proyek tidak terdaftar atau foldernya tidak ada")
+    d, rev = baca_jawaban(root, nama)
+    pq = json.loads(read(PERTANYAAN))
+    return {"proyek": nama, "bagian": pq["bagian"], "pertanyaan": pq["pertanyaan"],
+            "jawaban": d["jawaban"], "rev": rev, "terkunci": d.get("terkunci")}
+
+def api_simpan(p):
+    nama, qid, status, rev = p.get("proyek"), p.get("id"), p.get("status"), p.get("rev")
+    root = proyek_root(nama) if isinstance(nama, str) else None
+    if not root:
+        raise ApiError(404, "Proyek tidak terdaftar atau foldernya tidak ada")
+    q = {x["id"]: x for x in json.loads(read(PERTANYAAN))["pertanyaan"]}.get(qid)
+    if not q:
+        raise ApiError(400, "ID pertanyaan tidak dikenal")
+    if status not in STATUS_OK:
+        raise ApiError(400, "Status harus dijawab, default, atau ditunda")
+    catatan = p.get("catatan") or ""
+    if not isinstance(catatan, str) or len(catatan) > 500:
+        raise ApiError(400, "Catatan maksimal 500 karakter")
+    with tulis_lock:
+        d, cur = baca_jawaban(root, nama)
+        if rev != cur:
+            raise ApiError(409, "Berkas berubah sejak form dimuat")
+        if d.get("terkunci"):
+            raise ApiError(423, "Fondasi sudah terkunci; ubah lewat /naz-dev-kit:project-ask revisi")
+        if status == "ditunda":
+            nilai = None
+        elif status == "default":
+            if q["inti"] or q.get("default") is None:
+                raise ApiError(400, "Pertanyaan ini tidak boleh memakai default; jawab atau tunda")
+            nilai = q["default"]
+        else:
+            nilai = cek_nilai(q, p.get("nilai"))
+        entri = {"nilai": nilai, "status": status, "tanggal": datetime.date.today().isoformat(), "catatan": catatan.strip()}
+        d["jawaban"][qid] = entri
+        d.setdefault("versi", 1)
+        d["proyek"] = d.get("proyek") or nama
+        d.setdefault("terkunci", None)
+        f = jawaban_file(root)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        pastikan_di_dalam(root, f)
+        teks = json.dumps(d, ensure_ascii=False, indent=2) + "\n"
+        atomic_write(f, teks)
+        return {"rev": hashlib.sha256(teks.encode("utf-8")).hexdigest()[:16], "jawaban": entri}
+
+PROYEK_JS = r'''
+(function(){
+const TOKEN="__TOKEN__";
+const root=document.getElementById('proyek-app');
+function el(tag,attrs,...kids){const e=document.createElement(tag);
+ for(const k in (attrs||{})){const v=attrs[k];
+  if(k==='class')e.className=v;else if(k==='text')e.textContent=v;
+  else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+  else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}
+ for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+async function api(path,opt){let r;try{r=await fetch(path,opt)}catch(e){const x=new Error('Server tidak terjangkau. Halaman ini butuh: python3 scripts/build-docs.py --serve');x.code=0;throw x}
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok){const x=new Error(j.galat||('Galat '+r.status));x.code=r.status;throw x}return j}
+function msg(node,text,kind){node.textContent=text;node.className='msg '+(kind||'')}
+function tampil(v){if(v==null)return '-';if(Array.isArray(v))return v.join(', ');
+ if(typeof v==='object')return Object.keys(v).length+' baris';return String(v)}
+
+async function daftar(){
+ root.replaceChildren(el('p',{class:'mut',text:'Memuat…'}));
+ try{const d=await api('/api/proyek');
+  if(!d.proyek.length){root.replaceChildren(el('p',{text:'Belum ada proyek terdaftar. Daftarkan dari terminal:'}),
+   el('pre',{},el('code',{text:'python3 scripts/build-docs.py --tambah-proyek NAMA /jalur/ke/proyek'})),
+   el('p',{class:'mut',text:'Lalu muat ulang halaman ini.'}));return}
+  root.replaceChildren(el('div',{class:'cards'},d.proyek.map(kartu)))
+ }catch(e){root.replaceChildren(el('p',{class:'msg err',text:e.message}))}}
+
+function kartu(p){
+ if(!p.ada)return el('div',{class:'card'},el('b',{text:p.nama}),el('span',{text:'Folder tidak ditemukan. Perbarui lewat --tambah-proyek.'}));
+ if(p.galat)return el('div',{class:'card'},el('b',{text:p.nama}),el('span',{class:'msg err',text:p.galat}));
+ const pct=Math.round(100*p.inti_selesai/Math.max(1,p.inti_total));
+ return el('a',{class:'card',href:'#'+encodeURIComponent(p.nama)},el('b',{text:p.nama}),
+  el('span',{text:'Fase aktif: '+(p.fase||'belum ada docs/status.md')+(p.terkunci?' · fondasi terkunci '+p.terkunci:'')}),
+  el('span',{text:'Pertanyaan inti '+p.inti_selesai+'/'+p.inti_total+' · lainnya '+p.lain_ditangani+'/'+p.lain_total}),
+  el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})))}
+
+let S=null;
+async function formProyek(nama){
+ root.replaceChildren(el('p',{class:'mut',text:'Memuat…'}));
+ try{S=await api('/api/pertanyaan?proyek='+encodeURIComponent(nama))}
+ catch(e){root.replaceChildren(el('p',{class:'msg err',text:e.message}),el('a',{href:'#',text:'Kembali ke daftar'}));return}
+ const head=el('div',{});const prog=el('div',{});const blok={};
+ const body=el('div',{});
+ for(const b of S.bagian){const qs=S.pertanyaan.filter(q=>q.bagian===b.id);if(!qs.length)continue;
+  body.append(el('details',{open:true},el('summary',{},el('b',{text:b.judul})),qs.map(q=>(blok[q.id]=buat(q)).node)))}
+ root.replaceChildren(el('p',{},el('a',{href:'#',text:'← Daftar proyek'})),el('h2',{text:nama}),head,prog,body);
+ head.append(S.terkunci?el('div',{class:'lock',text:'Fondasi terkunci pada '+S.terkunci+'. Form hanya-baca. Ubah lewat /naz-dev-kit:project-ask revisi.'}):'');
+ S.blok=blok;S.prog=prog;terapkan()}
+
+function berlakuQ(q){const k=q.kondisi;if(!k)return true;const a=S.jawaban[k.id];return !!a&&a.nilai!=null&&a.nilai!==k.bukan}
+function terapkan(){
+ let inti=0,intiOk=0,lain=0,lainOk=0;
+ for(const q of S.pertanyaan){const ok=berlakuQ(q);S.blok[q.id].node.hidden=!ok;if(!ok)continue;
+  const st=(S.jawaban[q.id]||{}).status;
+  if(q.inti){inti++;if(st==='dijawab'||st==='ditunda')intiOk++}else{lain++;if(st)lainOk++}}
+ const pct=Math.round(100*intiOk/Math.max(1,inti));
+ S.prog.replaceChildren(el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})),
+  el('p',{class:'mut',text:'Pertanyaan inti '+intiOk+'/'+inti+' · lainnya ditangani '+lainOk+'/'+lain+' (sisanya memakai default saat dikunci).'}),
+  intiOk===inti?el('p',{class:'msg ok',text:'Semua pertanyaan inti selesai. Langkah berikut di Claude: /naz-dev-kit:project-ask kunci.'}):'')}
+
+function buat(q){
+ const node=el('div',{class:'q',id:'q-'+q.id});
+ const a0=S.jawaban[q.id];const dis=!!S.terkunci;
+ const opsi=q.opsi||['Ya','Tidak'];
+ let ambil,isi;
+ if(q.tipe==='teks'){const t=el('textarea',{rows:2,disabled:dis});ambil=()=>t.value;isi=v=>{t.value=v==null?'':v};node.ctl=t}
+ else if(q.tipe==='pilih'||q.tipe==='ya-tidak'){const g=el('div',{});const rs=opsi.map(o=>{const r=el('input',{type:'radio',name:q.id,value:o,disabled:dis});g.append(el('label',{class:'opt'},r,' '+o));return r});
+  ambil=()=>{const r=rs.find(x=>x.checked);return r?r.value:null};isi=v=>rs.forEach(r=>r.checked=(r.value===v));node.ctl=g}
+ else if(q.tipe==='multi'){const g=el('div',{});const cs=opsi.map(o=>{const c=el('input',{type:'checkbox',value:o,disabled:dis});g.append(el('label',{class:'opt'},c,' '+o));return c});
+  ambil=()=>cs.filter(c=>c.checked).map(c=>c.value);isi=v=>cs.forEach(c=>c.checked=Array.isArray(v)&&v.includes(c.value));node.ctl=g}
+ else if(q.tipe==='matriks'){const sel={};
+  const tb=el('table',{},el('tr',{},el('th',{text:''}),q.kolom.map(k=>el('th',{text:k}))),
+   q.baris.map(b=>el('tr',{},el('td',{text:b.label}),q.kolom.map(k=>{
+    const s=el('select',{disabled:dis},el('option',{value:'',text:'—'}),b.opsi.map(o=>el('option',{value:o,text:o})));sel[b.id+'|'+k]=s;return el('td',{},s)}))));
+  ambil=()=>{const o={};for(const b of q.baris){o[b.id]={};for(const k of q.kolom)o[b.id][k]=sel[b.id+'|'+k].value}return o};
+  isi=v=>{for(const b of q.baris)for(const k of q.kolom)sel[b.id+'|'+k].value=(v&&v[b.id]&&v[b.id][k])||''};node.ctl=el('div',{class:'tbl'},tb)}
+ const cat=el('input',{type:'text',placeholder:'Catatan (opsional)',maxlength:500,disabled:dis});
+ const st=el('span',{});const info=el('div',{class:'msg'});
+ function tandai(a){st.replaceChildren(a?el('span',{class:'badge st-'+a.status,text:a.status+' · '+a.tanggal}):el('span',{class:'badge',text:'belum'}))}
+ function muat(a){if(a&&a.nilai!=null)isi(a.nilai);else if(q.default!=null)isi(q.default);else isi(null);cat.value=(a&&a.catatan)||'';tandai(a)}
+ async function kirim(status){
+  const body={proyek:S.proyek,rev:S.rev,id:q.id,status,catatan:cat.value};if(status==='dijawab')body.nilai=ambil();
+  msg(info,'Menyimpan…');
+  try{const r=await api('/api/jawaban',{method:'POST',headers:{'Content-Type':'application/json','X-Token':TOKEN},body:JSON.stringify(body)});
+   S.rev=r.rev;S.jawaban[q.id]=r.jawaban;muat(r.jawaban);terapkan();msg(info,'Tersimpan','ok')}
+  catch(e){if(e.code===409){msg(info,'Berkas berubah di luar form (mungkin oleh sesi Claude). Memuat ulang…','err');setTimeout(()=>formProyek(S.proyek),1200)}
+   else msg(info,e.message,'err')}}
+ const b1=el('button',{class:'btn pri',type:'button',text:'Simpan jawaban',disabled:dis,onclick:()=>kirim('dijawab')});
+ const b2=(!q.inti&&q.default!=null)?el('button',{class:'btn',type:'button',text:'Pakai default',disabled:dis,onclick:()=>kirim('default')}):null;
+ const b3=el('button',{class:'btn',type:'button',text:'Tunda',disabled:dis,onclick:()=>kirim('ditunda')});
+ node.append(el('h4',{},el('small',{text:q.id+' '}),q.pertanyaan),
+  el('div',{},el('span',{class:'badge'+(q.inti?' inti':''),text:q.inti?'inti':'default tersedia'}),st,
+   el('small',{text:' dibaca oleh: '+q.dibaca_oleh.join(', ')})),
+  q.kondisi?el('small',{class:'mut',text:'Berlaku bila '+q.kondisi.id+' bukan "'+q.kondisi.bukan+'"'}):'',
+  node.ctl,
+  (!q.inti&&q.default!=null)?el('div',{},el('small',{text:'Default: '+tampil(q.default)})):'',
+  q.catatan?el('div',{},el('small',{text:q.catatan})):'',
+  cat,el('div',{class:'row'},b1,b2,b3,info));
+ muat(a0);return {node}}
+
+function route(){const n=decodeURIComponent(location.hash.slice(1));if(n)formProyek(n);else daftar()}
+window.addEventListener('hashchange',route);route();
+})();
+'''
+
+def proyek_page():
+    return ('<h1>Proyek</h1><p class="mut">Isi pertanyaan Ask per proyek. Form hanya menulis '
+            '<code>docs/ask/jawaban.json</code>; fondasi dikunci lewat <code>/naz-dev-kit:project-ask kunci</code> di Claude.</p>'
+            '<div id="proyek-app"></div><script>' + PROYEK_JS.replace("__TOKEN__", TOKEN) + '</script>')
+
 # ---------- server ----------
 
 class Handler(SimpleHTTPRequestHandler):
     lock = threading.Lock()
     built = 0.0
+    port = 0
+
+    def _host_ok(self):
+        h = self.headers.get("Host", "")
+        if h not in (f"127.0.0.1:{self.port}", f"localhost:{self.port}"):
+            return False
+        o = self.headers.get("Origin")
+        return o is None or o == f"http://{h}"
+
+    def _json(self, code, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _api(self, method):
+        try:
+            if not self._host_ok():
+                raise ApiError(403, "Host atau Origin tidak diizinkan")
+            u = urllib.parse.urlparse(self.path)
+            qs = urllib.parse.parse_qs(u.query)
+            if method == "GET" and u.path == "/api/proyek":
+                return self._json(200, api_proyek())
+            if method == "GET" and u.path == "/api/pertanyaan":
+                return self._json(200, api_pertanyaan((qs.get("proyek") or [""])[0]))
+            if method == "POST" and u.path == "/api/jawaban":
+                if not secrets.compare_digest(self.headers.get("X-Token", ""), TOKEN):
+                    raise ApiError(403, "Token tidak valid; muat ulang halaman")
+                if not self.headers.get("Content-Type", "").startswith("application/json"):
+                    raise ApiError(415, "Harus application/json")
+                n = int(self.headers.get("Content-Length") or 0)
+                if n <= 0 or n > 65536:
+                    raise ApiError(413, "Ukuran isi tidak valid")
+                try:
+                    p = json.loads(self.rfile.read(n))
+                except ValueError:
+                    raise ApiError(400, "JSON tidak valid")
+                if not isinstance(p, dict):
+                    raise ApiError(400, "JSON harus objek")
+                return self._json(200, api_simpan(p))
+            raise ApiError(404, "Endpoint tidak ada")
+        except ApiError as e:
+            self._json(e.code, {"galat": e.msg})
+        except Exception as e:
+            print(f"Galat API: {e}", file=sys.stderr)
+            self._json(500, {"galat": "Galat server"})
+
+    def do_POST(self):
+        if self.path.startswith("/api/"):
+            return self._api("POST")
+        self.send_error(405)
+
     def do_GET(self):
+        if self.path.startswith("/api/"):
+            return self._api("GET")
         with Handler.lock:
             m = newest_source()
             if m > Handler.built:
@@ -272,12 +647,39 @@ def main():
     ap = argparse.ArgumentParser(description="Dokumentasi lokal naz-dev-kit")
     ap.add_argument("--serve", action="store_true", help="sajikan di localhost")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--tambah-proyek", nargs=2, metavar=("NAMA", "PATH"), help="daftarkan proyek untuk form Ask")
+    ap.add_argument("--hapus-proyek", metavar="NAMA", help="lepas proyek dari daftar (folder proyek tidak disentuh)")
+    ap.add_argument("--daftar-proyek", action="store_true", help="tampilkan proyek terdaftar")
     a = ap.parse_args()
+    if a.tambah_proyek:
+        nama, path = a.tambah_proyek
+        if not NAMA_OK.match(nama):
+            sys.exit("Nama proyek: 1-60 karakter huruf, angka, spasi, titik, tanda hubung, garis bawah.")
+        r = Path(path).expanduser().resolve()
+        if not r.is_dir():
+            sys.exit(f"Folder tidak ditemukan: {r}")
+        reg = load_registry(); reg[nama] = str(r); save_registry(reg)
+        print(f"Terdaftar: {nama} -> {r}\nDaftar di {CONFIG}")
+        return
+    if a.hapus_proyek:
+        reg = load_registry()
+        if reg.pop(a.hapus_proyek, None) is None:
+            sys.exit("Proyek tidak ada di daftar.")
+        save_registry(reg); print(f"Dilepas dari daftar: {a.hapus_proyek}")
+        return
+    if a.daftar_proyek:
+        reg = load_registry()
+        for k, v in sorted(reg.items()):
+            print(f"{k}\t{v}")
+        if not reg:
+            print(f"Belum ada proyek terdaftar ({CONFIG}).")
+        return
     n = build()
     print(f"{n} halaman dibangun di {OUT.relative_to(ROOT)}/")
     if not a.serve:
         return
     Handler.built = newest_source()
+    Handler.port = a.port
     try:
         srv = ThreadingHTTPServer(("127.0.0.1", a.port), partial(Handler, directory=str(OUT)))
     except OSError as e:

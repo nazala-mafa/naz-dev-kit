@@ -3,7 +3,7 @@ name: project-execution
 description: Menjalankan proyek aplikasi dari brief sampai rilis dengan alur kerja Naz. Gunakan saat memulai, melanjutkan, atau mengecek status proyek aplikasi (klien maupun produk sendiri), atau saat diminta "jalankan proyek", "mulai proyek baru", "lanjut fase berikutnya".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.11.0
+> Skill oleh Naz · naz-dev-kit v0.13.0
 
 # Orkestrator Proyek Naz
 
@@ -13,14 +13,15 @@ Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill s
 
 | Fase | Skill | Output | Gerbang lanjut |
 |---|---|---|---|
-| 1. Scoping | `project-scoping` | `docs/brief.md` + estimasi, `docs/prd.md`, `docs/fsd.md` | Brief, PRD, dan FSD disetujui |
+| 0. Ask | `project-ask` | `docs/ask/jawaban.json`, `docs/fondasi.md` | Semua pertanyaan inti terjawab dan fondasi disetujui (terkunci) |
+| 1. Scoping | `project-scoping` | `docs/brief.md` + estimasi, `docs/prd.md`, `docs/fsd.md` | Brief, PRD, dan FSD disetujui (membaca `docs/fondasi.md`) |
 | 2. UI/UX | `ui-ux` | Alur layar + mockup/komponen | Layar utama disetujui |
 | 3. Implementasi | `laravel-backend` + `ui-ux` per fitur (backend dan halamannya sekaligus), `project-sqa` (`write`, `run`, `report`) tiap fitur selesai | Fitur jalan, test per fitur, RTM terisi bertahap | Semua requirement Critical dan High sudah diimplementasi |
 | 4. QA & rilis | `project-sqa` (`init` bila RTM belum ada), lalu checklist rilis | RTM terisi hasil uji, dokumen UAT | Semua kriteria di references/gerbang-fase-4.md lulus (inti: Critical dan High Covered, UAT ditandatangani, checklist rilis lulus) |
 
 ## Aturan
 
-1. Di awal sesi, cek `docs/status.md` di proyek. Kalau belum ada, buat file itu dan mulai dari Fase 1.
+1. Di awal sesi, cek `docs/status.md` di proyek. Kalau belum ada, buat file itu dan mulai dari Fase 0 (Ask).
 2. Kerjakan satu fase dalam satu waktu. Di akhir fase, tunjukkan output dan minta konfirmasi sebelum lanjut.
 3. Perbarui `docs/status.md` setiap kali fase berubah: fase aktif, keputusan penting, dan pertanyaan terbuka.
 4. Kalau pengguna hanya meminta satu bagian (misalnya "desain halaman login"), langsung pakai skill spesialisnya tanpa menjalankan seluruh alur.
@@ -31,7 +32,7 @@ Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill s
 
 ```markdown
 # Status Proyek: <nama>
-- Fase aktif: <1-4>
+- Fase aktif: <0-4>
 - Terakhir diperbarui: <tanggal>
 
 ## Keputusan

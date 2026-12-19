@@ -11,7 +11,8 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - Improvement lewat INBOX.md → /naz-dev-kit:improve, tidak mengedit skill langsung saat sedang mengerjakan proyek.
 
 ## Isi
-- `project-execution`: orkestrator (scoping + PRD/FSD → UI/UX → implementasi → QA & rilis)
+- `project-execution`: orkestrator (Ask + scoping + PRD/FSD → UI/UX → implementasi → QA & rilis)
+- `project-ask`: Fase 0, pertanyaan fondasi (jenis, surface, tenancy, stack, auth, hosting, uji) → `docs/fondasi.md`; daftar pertanyaan terstruktur di `references/pertanyaan.json`, juga dipakai form di situs lokal (`scripts/build-docs.py --serve`, halaman Proyek)
 - `project-scoping`: brief, estimasi, scope, PRD, FSD (requirement ber-ID, per menu), mode as-built; ID selaras dengan `project-sqa`
 - `ui-ux`: selera visual, komponen, stack & kapasitas
 - `laravel-backend`: konvensi Laravel, pola CRUD

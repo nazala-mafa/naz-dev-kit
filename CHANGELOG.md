@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.13.0 · 2026-12-20
+- Form Ask di situs dokumentasi lokal: halaman **Proyek** (`proyek.html`) berisi daftar proyek dengan kemajuan (pertanyaan inti, fase aktif dari `docs/status.md`, status kunci) dan form 46 pertanyaan per bagian. Per pertanyaan: simpan jawaban, pakai default (hanya non-inti), atau tunda. Pertanyaan bersyarat muncul sesuai jawaban, bentuk pertanyaan mengikuti tipe (teks, pilih, ya-tidak, multi, matriks).
+- `scripts/build-docs.py`: endpoint `GET /api/proyek`, `GET /api/pertanyaan`, `POST /api/jawaban`. Hanya menulis `docs/ask/jawaban.json` di proyek terdaftar. Pengaman: bind 127.0.0.1, cek Host dan Origin, token per sesi, validasi nilai terhadap `pertanyaan.json`, tulis atomik, hash `rev` untuk bentrok dengan sesi Claude (409), berkas terkunci ditolak (423), jalur di luar folder proyek ditolak.
+- Daftar proyek di `~/.config/naz-dev-kit/proyek.json` (di luar repo). Perintah: `--tambah-proyek NAMA PATH`, `--daftar-proyek`, `--hapus-proyek NAMA`.
+- `project-ask`: FND-14 jadi tipe `matriks` (basis data, cache, antrean, sesi, penyimpanan berkas, email untuk dev, test, produksi) dengan default usulan; hasilnya menjadi bagian Lingkungan di `fondasi.md`. FND-38 disederhanakan jadi ya/tidak.
+- Sidebar dokumentasi: judul "Skill" di atas daftar skill.
+- Baris kredit semua skill dinaikkan ke v0.13.0.
+
+## v0.12.0 · 2026-12-20
+- Tambah skill `project-ask`: tahap Ask (Fase 0) sebelum Plan, untuk memutuskan fondasi proyek: jenis aplikasi, surface, tenancy, stack, autentikasi, data, integrasi, hosting, dan pengujian. Mode `tanya`, `kunci`, `revisi`.
+- `project-ask/references/pertanyaan.json`: 46 pertanyaan terstruktur (id `FND-nn`, 12 bagian, 15 pertanyaan inti, default untuk sisanya, pertanyaan bersyarat untuk multi-tenant, daftar skill pembaca). Sumber tunggal untuk skill dan, nanti, form di situs lokal.
+- `project-ask/references/format-fondasi.md`: format `docs/ask/jawaban.json` (status `dijawab`/`default`/`ditunda`) dan `docs/fondasi.md`, serta aturan revisi setelah terkunci.
+- Orkestrator: tambah Fase 0 dan Gerbang 0 (nomor Fase 1 sampai 4 tidak berubah). `docs/status.md` memakai fase 0 sampai 4. Diagram `alur-fase.md`, `mulai-proyek`, dan panduan cepat disesuaikan.
+- `project-scoping brief` membaca `docs/fondasi.md` dan tidak menanyakan ulang yang sudah terjawab.
+- Baris kredit semua skill dinaikkan ke v0.12.0.
+
 ## v0.11.0 · 2026-12-20
 - Tambah hook `SessionStart` (`hooks/hooks.json`) yang menyuntikkan `hooks/sikap-kerja.md` ke tiap sesi: jangan sekadar mengiyakan; kritisi permintaan yang lemah, berisiko, atau berlebihan, beri rekomendasi konkret, lalu ikuti keputusan akhir Naz. Satu sumber untuk semua skill, termasuk yang dipanggil langsung.
 - Baris kredit semua skill dinaikkan ke v0.11.0.
