@@ -40,7 +40,7 @@ Desain, backend, RTM, test, dan UAT semuanya turun dari ID itu. Kalau bingung ha
 
 | Fase | Skill utama | Lanjut bila |
 |---|---|---|
-| 0. Ask | `project-ask` | Pertanyaan inti terjawab, fondasi disetujui dan terkunci |
+| 0. Ask | `project-ask` | Pertanyaan inti non-bisnis terjawab, fondasi disetujui dan terkunci (bisnis dan data ditanya saat brief) |
 | 1. Scoping | `project-scoping` | Brief, PRD, FSD disetujui |
 | 2. UI/UX | `ui-ux` | Layar utama disetujui |
 | 3. Implementasi | `laravel-backend`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi |

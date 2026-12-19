@@ -338,7 +338,7 @@ def baca_jawaban(root, nama):
     try:
         raw = f.read_bytes()
     except OSError:
-        return {"versi": 1, "proyek": nama, "jawaban": {}, "terkunci": None}, "kosong"
+        return {"versi": 1, "proyek": nama, "jawaban": {}, "terkunci": None, "terkunci_bisnis": None}, "kosong"
     try:
         d = json.loads(raw)
     except ValueError:
@@ -400,16 +400,21 @@ def api_proyek():
             continue
         j = d["jawaban"]
         selesai = lambda q: (j.get(q["id"]) or {}).get("status") in ("dijawab", "ditunda")
-        inti = [q for q in pq if q["inti"]]
-        lain = [q for q in pq if not q["inti"] and berlaku(q, j)]
+        inti = [q for q in pq if q["inti"] and q["ranah"] == "non-bisnis"]
+        lain = [q for q in pq if not q["inti"] and q["ranah"] == "non-bisnis" and berlaku(q, j)]
+        inti_b = [q for q in pq if q["inti"] and q["ranah"] == "bisnis"]
+        lain_b = [q for q in pq if not q["inti"] and q["ranah"] == "bisnis" and berlaku(q, j)]
         fase = None
         try:
             m = re.search(r"Fase aktif:\s*(\S+)", read(root / "docs" / "status.md"))
             fase = m.group(1) if m else None
         except OSError:
             pass
-        hasil.append({"nama": nama, "ada": True, "fase": fase, "terkunci": d.get("terkunci"),
+        hasil.append({"nama": nama, "ada": True, "fase": fase, "terkunci": d.get("terkunci"), "terkunci_bisnis": d.get("terkunci_bisnis"),
                       "inti_selesai": sum(map(selesai, inti)), "inti_total": len(inti),
+                      "bisnis_inti_selesai": sum(map(selesai, inti_b)), "bisnis_inti_total": len(inti_b),
+                      "bisnis_lain_ditangani": sum(1 for q in lain_b if (j.get(q["id"]) or {}).get("status") in STATUS_OK),
+                      "bisnis_lain_total": len(lain_b),
                       "lain_ditangani": sum(1 for q in lain if (j.get(q["id"]) or {}).get("status") in STATUS_OK),
                       "lain_total": len(lain)})
     return {"proyek": hasil}
@@ -421,7 +426,8 @@ def api_pertanyaan(nama):
     d, rev = baca_jawaban(root, nama)
     pq = json.loads(read(PERTANYAAN))
     return {"proyek": nama, "bagian": pq["bagian"], "pertanyaan": pq["pertanyaan"],
-            "jawaban": d["jawaban"], "rev": rev, "terkunci": d.get("terkunci")}
+            "jawaban": d["jawaban"], "rev": rev, "terkunci": d.get("terkunci"),
+            "terkunci_bisnis": d.get("terkunci_bisnis")}
 
 def api_simpan(p):
     nama, qid, status, rev = p.get("proyek"), p.get("id"), p.get("status"), p.get("rev")
@@ -440,8 +446,8 @@ def api_simpan(p):
         d, cur = baca_jawaban(root, nama)
         if rev != cur:
             raise ApiError(409, "Berkas berubah sejak form dimuat")
-        if d.get("terkunci"):
-            raise ApiError(423, "Fondasi sudah terkunci; ubah lewat /naz-dev-kit:project-ask revisi")
+        if d.get("terkunci" if q["ranah"] == "non-bisnis" else "terkunci_bisnis"):
+            raise ApiError(423, "Bagian ini sudah terkunci; ubah lewat /naz-dev-kit:project-ask revisi")
         if status == "ditunda":
             nilai = None
         elif status == "default":
@@ -455,6 +461,7 @@ def api_simpan(p):
         d.setdefault("versi", 1)
         d["proyek"] = d.get("proyek") or nama
         d.setdefault("terkunci", None)
+        d.setdefault("terkunci_bisnis", None)
         f = jawaban_file(root)
         f.parent.mkdir(parents=True, exist_ok=True)
         pastikan_di_dalam(root, f)
@@ -494,7 +501,8 @@ function kartu(p){
  const pct=Math.round(100*p.inti_selesai/Math.max(1,p.inti_total));
  return el('a',{class:'card',href:'#'+encodeURIComponent(p.nama)},el('b',{text:p.nama}),
   el('span',{text:'Fase aktif: '+(p.fase||'belum ada docs/status.md')+(p.terkunci?' · fondasi terkunci '+p.terkunci:'')}),
-  el('span',{text:'Pertanyaan inti '+p.inti_selesai+'/'+p.inti_total+' · lainnya '+p.lain_ditangani+'/'+p.lain_total}),
+  el('span',{text:'Non-bisnis: inti '+p.inti_selesai+'/'+p.inti_total+' · lainnya '+p.lain_ditangani+'/'+p.lain_total}),
+  el('span',{text:'Bisnis (saat brief): inti '+p.bisnis_inti_selesai+'/'+p.bisnis_inti_total+' · lainnya '+p.bisnis_lain_ditangani+'/'+p.bisnis_lain_total+(p.terkunci_bisnis?' · terkunci '+p.terkunci_bisnis:'')}),
   el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})))}
 
 let S=null;
@@ -504,26 +512,32 @@ async function formProyek(nama){
  catch(e){root.replaceChildren(el('p',{class:'msg err',text:e.message}),el('a',{href:'#',text:'Kembali ke daftar'}));return}
  const head=el('div',{});const prog=el('div',{});const blok={};
  const body=el('div',{});
- for(const b of S.bagian){const qs=S.pertanyaan.filter(q=>q.bagian===b.id);if(!qs.length)continue;
-  body.append(el('details',{open:true},el('summary',{},el('b',{text:b.judul})),qs.map(q=>(blok[q.id]=buat(q)).node)))}
+ const RANAH=[['non-bisnis','Teknis dan proses (ditanyakan di awal, Fase 0)'],['bisnis','Bisnis dan data (ditanyakan setelah fondasi terkunci, saat brief)']];
+ for(const [rn,jr] of RANAH){
+  body.append(el('h3',{class:'ranah',text:jr}));
+  for(const b of S.bagian){const qs=S.pertanyaan.filter(q=>q.bagian===b.id&&q.ranah===rn);if(!qs.length)continue;
+   body.append(el('details',{open:rn==='non-bisnis'},el('summary',{},el('b',{text:b.judul})),qs.map(q=>(blok[q.id]=buat(q)).node)))}}
  root.replaceChildren(el('p',{},el('a',{href:'#',text:'← Daftar proyek'})),el('h2',{text:nama}),head,prog,body);
- head.append(S.terkunci?el('div',{class:'lock',text:'Fondasi terkunci pada '+S.terkunci+'. Form hanya-baca. Ubah lewat /naz-dev-kit:project-ask revisi.'}):'');
+ head.append(S.terkunci?el('div',{class:'lock',text:'Fondasi non-bisnis terkunci pada '+S.terkunci+'. Bagian itu hanya-baca. Ubah lewat /naz-dev-kit:project-ask revisi.'}):'',
+  S.terkunci_bisnis?el('div',{class:'lock',text:'Bagian bisnis terkunci pada '+S.terkunci_bisnis+'. Ubah lewat /naz-dev-kit:project-ask revisi.'}):'');
  S.blok=blok;S.prog=prog;terapkan()}
 
 function berlakuQ(q){const k=q.kondisi;if(!k)return true;const a=S.jawaban[k.id];return !!a&&a.nilai!=null&&a.nilai!==k.bukan}
 function terapkan(){
- let inti=0,intiOk=0,lain=0,lainOk=0;
+ const T={'non-bisnis':[0,0,0,0],'bisnis':[0,0,0,0]};
  for(const q of S.pertanyaan){const ok=berlakuQ(q);S.blok[q.id].node.hidden=!ok;if(!ok)continue;
-  const st=(S.jawaban[q.id]||{}).status;
-  if(q.inti){inti++;if(st==='dijawab'||st==='ditunda')intiOk++}else{lain++;if(st)lainOk++}}
- const pct=Math.round(100*intiOk/Math.max(1,inti));
- S.prog.replaceChildren(el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})),
-  el('p',{class:'mut',text:'Pertanyaan inti '+intiOk+'/'+inti+' · lainnya ditangani '+lainOk+'/'+lain+' (sisanya memakai default saat dikunci).'}),
-  intiOk===inti?el('p',{class:'msg ok',text:'Semua pertanyaan inti selesai. Langkah berikut di Claude: /naz-dev-kit:project-ask kunci.'}):'')}
+  const st=(S.jawaban[q.id]||{}).status;const t=T[q.ranah];
+  if(q.inti){t[0]++;if(st==='dijawab'||st==='ditunda')t[1]++}else{t[2]++;if(st)t[3]++}}
+ const unit=(rn,judul,aksi)=>{const [inti,intiOk,lain,lainOk]=T[rn];const pct=Math.round(100*intiOk/Math.max(1,inti));
+  return el('div',{},el('b',{text:judul}),el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})),
+   el('p',{class:'mut',text:'Pertanyaan inti '+intiOk+'/'+inti+' · lainnya ditangani '+lainOk+'/'+lain+' (sisanya memakai default saat dikunci).'}),
+   intiOk===inti?el('p',{class:'msg ok',text:'Semua pertanyaan inti selesai. Langkah berikut di Claude: '+aksi}):'')};
+ S.prog.replaceChildren(unit('non-bisnis','Non-bisnis (Fase 0)','/naz-dev-kit:project-ask kunci.'),
+  unit('bisnis','Bisnis (saat brief)','/naz-dev-kit:project-ask kunci bisnis.'))}
 
 function buat(q){
  const node=el('div',{class:'q',id:'q-'+q.id});
- const a0=S.jawaban[q.id];const dis=!!S.terkunci;
+ const a0=S.jawaban[q.id];const dis=!!(q.ranah==='bisnis'?S.terkunci_bisnis:S.terkunci);
  const opsi=q.opsi||['Ya','Tidak'];
  let ambil,isi;
  if(q.tipe==='teks'){const t=el('textarea',{rows:2,disabled:dis});ambil=()=>t.value;isi=v=>{t.value=v==null?'':v};node.ctl=t}
@@ -552,7 +566,7 @@ function buat(q){
  const b2=(!q.inti&&q.default!=null)?el('button',{class:'btn',type:'button',text:'Pakai default',disabled:dis,onclick:()=>kirim('default')}):null;
  const b3=el('button',{class:'btn',type:'button',text:'Tunda',disabled:dis,onclick:()=>kirim('ditunda')});
  node.append(el('h4',{},el('small',{text:q.id+' '}),q.pertanyaan),
-  el('div',{},el('span',{class:'badge'+(q.inti?' inti':''),text:q.inti?'inti':'default tersedia'}),st,
+  el('div',{},el('span',{class:'badge'+(q.inti?' inti':''),text:q.inti?'inti':'default tersedia'}),el('span',{class:'badge',text:q.ranah}),st,
    el('small',{text:' dibaca oleh: '+q.dibaca_oleh.join(', ')})),
   q.kondisi?el('small',{class:'mut',text:'Berlaku bila '+q.kondisi.id+' bukan "'+q.kondisi.bukan+'"'}):'',
   node.ctl,

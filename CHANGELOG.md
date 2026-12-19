@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.14.0 · 2026-12-20
+- `project-ask`: pertanyaan dipisah dua ranah lewat field `ranah` di `pertanyaan.json`. **non-bisnis** (26 pertanyaan: stack, lingkungan, login, hosting, uji, tampilan, proses) ditanyakan di awal dan menjadi syarat Gerbang 0. **bisnis** (21 pertanyaan: jenis, skala, surface, tenancy, peran, integrasi, UAT, batas, dan semua soal data: data sensitif, audit, migrasi, impor-ekspor, data kritis, aturan hapus, unggah berkas) ditanyakan setelah Gerbang 0 lewat mode baru `bisnis`, dipanggil di awal `project-scoping brief`.
+- FND-01 dipersempit jadi nama proyek; masalah bisnis pindah ke FND-47 (bisnis).
+- `jawaban.json`: tambah `terkunci_bisnis`. `fondasi.md`: bagian Keputusan non-bisnis dan Keputusan bisnis.
+- Form situs lokal: dua kelompok (teknis dan proses, bisnis dan data), kemajuan dan kunci per ranah.
+- Orkestrator, alur fase, dan panduan cepat menyesuaikan Gerbang 0.
+- Baris kredit semua skill dinaikkan ke v0.14.0.
+
 ## v0.13.0 · 2026-12-20
 - Form Ask di situs dokumentasi lokal: halaman **Proyek** (`proyek.html`) berisi daftar proyek dengan kemajuan (pertanyaan inti, fase aktif dari `docs/status.md`, status kunci) dan form 46 pertanyaan per bagian. Per pertanyaan: simpan jawaban, pakai default (hanya non-inti), atau tunda. Pertanyaan bersyarat muncul sesuai jawaban, bentuk pertanyaan mengikuti tipe (teks, pilih, ya-tidak, multi, matriks).
 - `scripts/build-docs.py`: endpoint `GET /api/proyek`, `GET /api/pertanyaan`, `POST /api/jawaban`. Hanya menulis `docs/ask/jawaban.json` di proyek terdaftar. Pengaman: bind 127.0.0.1, cek Host dan Origin, token per sesi, validasi nilai terhadap `pertanyaan.json`, tulis atomik, hash `rev` untuk bentrok dengan sesi Claude (409), berkas terkunci ditolak (423), jalur di luar folder proyek ditolak.
