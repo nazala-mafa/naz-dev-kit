@@ -1,0 +1,52 @@
+# Panduan cepat
+
+Plugin ini kelihatan rumit karena isinya banyak, tetapi pemakaiannya tiga jalur. Halaman ini memetakan "mau apa" ke "pakai apa".
+
+## 1. Tiga jalur pakai
+
+1. **Proyek baru atau lanjut proyek:** `/naz-dev-kit:mulai-proyek <ringkasan>`. Orkestrator `project-execution` mengatur urutan fase dan memanggil skill lain.
+2. **Satu pekerjaan saja:** panggil skill spesialisnya langsung, tanpa menjalankan seluruh alur (misalnya "desain halaman login" langsung ke `ui-ux`).
+3. **Ada ide perbaikan kit saat sedang mengerjakan proyek:** `/naz-dev-kit:catat "ide"`. Jangan edit skill di tengah proyek; olah nanti lewat `/naz-dev-kit:improve`.
+
+## 2. Mau apa, pakai apa
+
+| Kebutuhan | Skill | Mode atau berkas |
+|---|---|---|
+| Menjalankan proyek dari brief sampai rilis | `project-execution` | Fase 1 sampai 4, status di `docs/status.md` |
+| Brief, estimasi, harga | `project-scoping` | `brief` |
+| PRD dan FSD (requirement ber-ID) | `project-scoping` | `prd`, `fsd` |
+| Mendokumentasikan aplikasi yang sudah jadi | `project-scoping` | `asbuilt` |
+| Requirement berubah | `project-scoping` | `revisi`, lalu `cek` |
+| Desain layar, alur, komponen | `ui-ux` | Alur kerja di SKILL.md |
+| Fitur backend Laravel | `laravel-backend` | `references/konvensi.md` |
+| RTM dari FSD | `project-sqa` | `init` |
+| Test per requirement | `project-sqa` | `sync`, `plan`, `write`, `run` |
+| Test gagal | `project-sqa` | `triage`, lalu `report` |
+| Dokumen UAT | `project-sqa` | `uat` |
+| Nama branch, judul dan pesan commit, PR, issue | `git-convention` | `branch`, `commit-title`, `commit-message`, `pull-request`, `issue`, `paket` |
+
+## 3. Benang merahnya: ID requirement
+
+Semua skill berpegang pada satu hal: **ID requirement di FSD** (`REQ-FUNC`, `REQ-VAL`, `REQ-BR`, `REQ-AUTH`).
+
+```
+Brief → PRD → FSD (ID requirement) → desain layar → kode → RTM → test → UAT
+```
+
+Desain, backend, RTM, test, dan UAT semuanya turun dari ID itu. Kalau bingung harus mulai dari mana, tanyakan: "requirement ID mana yang sedang saya kerjakan?"
+
+## 4. Empat fase dan gerbangnya
+
+| Fase | Skill utama | Lanjut bila |
+|---|---|---|
+| 1. Scoping | `project-scoping` | Brief, PRD, FSD disetujui |
+| 2. UI/UX | `ui-ux` | Layar utama disetujui |
+| 3. Implementasi | `laravel-backend`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi |
+| 4. QA dan rilis | `project-sqa` | 11 kriteria gerbang lulus |
+
+Diagram lengkap ada di halaman Alur fase.
+
+## 5. Dua hal yang berlaku di semua tempat
+
+- **Sikap kerja** (kritis, bukan yes-man, beri rekomendasi) disuntikkan otomatis oleh hook `SessionStart` ke tiap sesi. Tidak perlu dipanggil.
+- **Gaya komunikasi**: inti di awal, ringkas, satu rekomendasi, jujur soal kesalahan.
