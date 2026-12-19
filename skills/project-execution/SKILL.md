@@ -3,11 +3,11 @@ name: project-execution
 description: Menjalankan proyek aplikasi dari brief sampai rilis dengan alur kerja Naz. Gunakan saat memulai, melanjutkan, atau mengecek status proyek aplikasi (klien maupun produk sendiri), atau saat diminta "jalankan proyek", "mulai proyek baru", "lanjut fase berikutnya".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.8.0
+> Skill oleh Naz · naz-dev-kit v0.9.0
 
 # Orkestrator Proyek Naz
 
-Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill spesialis. Jangan menyalin isinya ke sini.
+Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill spesialis. Jangan menyalin isinya ke sini. Diagram alur ada di references/alur-fase.md.
 
 ## Alur
 
@@ -15,8 +15,8 @@ Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill s
 |---|---|---|---|
 | 1. Scoping | `project-scoping` | `docs/brief.md` + estimasi, `docs/prd.md`, `docs/fsd.md` | Brief, PRD, dan FSD disetujui |
 | 2. UI/UX | `ui-ux` | Alur layar + mockup/komponen | Layar utama disetujui |
-| 3. Backend | `laravel-backend` | Migrasi, model, API/route | Fitur inti jalan |
-| 4. QA & rilis | `project-sqa`, lalu checklist rilis | RTM terisi hasil uji, dokumen UAT | Requirement Critical dan High Covered, UAT ditandatangani, references/checklist-rilis.md lulus |
+| 3. Implementasi | `laravel-backend` + `ui-ux` per fitur (backend dan halamannya sekaligus), `project-sqa` (`write`, `run`, `report`) tiap fitur selesai | Fitur jalan, test per fitur, RTM terisi bertahap | Semua requirement Critical dan High sudah diimplementasi |
+| 4. QA & rilis | `project-sqa` (`init` bila RTM belum ada), lalu checklist rilis | RTM terisi hasil uji, dokumen UAT | Semua kriteria di references/gerbang-fase-4.md lulus (inti: Critical dan High Covered, UAT ditandatangani, checklist rilis lulus) |
 
 ## Aturan
 

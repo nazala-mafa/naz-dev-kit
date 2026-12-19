@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 · 2026-12-20
+- `project-sqa`: tambah mode `init`: membangun RTM dari FSD yang disetujui. Keluaran CSV per tab di `docs/rtm/` (Requirements Inventory, Workflow Coverage, Open Questions, Test Case Inventory usulan); skill tidak menulis ke Sheet. Usulan skenario, teknik, dan level per keluarga ID. Detail di `references/rtm-init.md`, termasuk pemeriksaan jumlah sebelum diserahkan.
+- `project-sqa report`: ditutup dengan tabel gerbang Fase 4.
+- `project-execution`: tambah `references/gerbang-fase-4.md`: 11 kriteria terukur (sinkron, cakupan Critical/High, kegagalan, kejelasan, OQ, alur, regresi, UAT, checklist rilis), aturan waiver (hanya Naz; Critical tidak boleh di-waiver untuk cakupan), dan langkah setelah lulus. Gerbang di tabel orkestrator menunjuk ke berkas ini.
+- `project-execution`: Fase 3 "Backend" jadi "Implementasi" (backend dan halaman per fitur, test per fitur lewat `project-sqa`); gerbang Fase 3 = semua requirement Critical dan High sudah diimplementasi. Tambah `references/alur-fase.md` berisi diagram mermaid semua fase.
+- Baris kredit semua skill dinaikkan ke v0.9.0.
+
 ## v0.8.0 · 2026-12-19
 - BREAKING: skill `prd-fsd` dilebur ke `project-scoping`. Mode `brief`, `prd`, `fsd`, `asbuilt`, `revisi`, `cek` ada di satu skill; referensi PRD/FSD (`template-prd.md`, `template-fsd.md`, `id-dan-keterlacakan.md`, `keluarga-id.md`, `kualitas-requirement.md`) pindah ke `project-scoping/references/`. `/naz-dev-kit:prd-fsd` tidak ada lagi.
 - BREAKING: skill `rtm-test` diganti nama jadi `project-sqa` (isi dan mode tetap). Deskripsi dan judul menyebut SQA. `/naz-dev-kit:rtm-test` tidak ada lagi.

@@ -23,7 +23,7 @@ skills/
   project-scoping/     brief, PRD, FSD (requirement ber-ID)
   ui-ux/
   laravel-backend/
-  project-sqa/         SQA: testing berbasis RTM, UAT
+  project-sqa/         SQA: init RTM dari FSD, testing berbasis RTM, UAT
 commands/
   mulai-proyek.md
   catat.md

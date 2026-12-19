@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.8.0
+> Skill oleh Naz · naz-dev-kit v0.9.0
 
 # SQA: testing berbasis RTM
 
@@ -24,10 +24,11 @@ Baca **references/rtm-schema.md** dan **references/level-strategy.md** sebelum m
 
 ## Mode
 
-Tanpa argumen, jalankan `sync` lalu tawarkan langkah berikutnya.
+Tanpa argumen, jalankan `sync` lalu tawarkan langkah berikutnya. Proyek yang belum punya RTM mulai dari `init`.
 
 | Mode | Tujuan | Keluaran |
 |------|--------|----------|
+| `init` | Bangun RTM dari FSD (sekali per proyek) | CSV per tab di `docs/rtm/`, usulan test case |
 | `sync` | Baca RTM, bandingkan dengan test di repo | Tabel test case per level dan status; daftar yang belum punya test |
 | `plan` | Tentukan test yang perlu ditulis | Rencana: test case, level, target file. Tunggu persetujuan |
 | `write` | Tulis test dari test case | File test dengan group REQ/TC |
@@ -35,6 +36,11 @@ Tanpa argumen, jalankan `sync` lalu tawarkan langkah berikutnya.
 | `triage` | Analisis kegagalan | Klasifikasi tiap kegagalan, usulan OQ |
 | `report` | Tulis hasil ke RTM | Pembaruan di Test Case Inventory dan dokumen pemetaan |
 | `uat` | Susun dokumen UAT | Dokumen dari test case level Acceptance (UAT) |
+
+### init
+Hanya bila RTM belum ada dan FSD sudah disetujui. Detail langkah, pemetaan kolom, dan pemeriksaan di
+**references/rtm-init.md**. Skill menulis CSV, tidak menyentuh Sheet; Naz mengimpornya. Semua usulan
+skenario, teknik, dan level ditandai `usulan init` sampai Naz menyetujui.
 
 ### sync
 1. Baca tab Test Case Inventory dan Requirements Inventory (Google Sheets MCP; kalau tidak tersedia, minta ekspor CSV).
@@ -67,6 +73,7 @@ Tiap kegagalan masuk satu dari tiga kelas, dengan bukti:
 2. Tab RTM, Coverage Status, dan Coverage Summary mengikuti lewat rumus. Setelah menulis, baca ulang Coverage Summary untuk memastikan angkanya masuk akal.
 3. Perbarui `documentation/testing/rtm-mapping-tc.md` (di proyek yang memilikinya) dengan status Penuh atau Parsial dan buktinya.
 4. Perbaikan OQ dicatat di kolom Status perbaikan tab Open Questions & Gaps, lengkap dengan tanggal dan commit.
+5. Tutup dengan tabel gerbang Fase 4 (kriteria, nilai, lulus atau tidak) sesuai berkas gerbang-fase-4.md milik skill project-execution. Angka dibaca dari Sheet, tidak dihitung dari ingatan.
 
 ### uat
 Hanya test case dengan level Acceptance (UAT) yang masuk dokumen UAT. Format tiap butir: ID, prasyarat,
@@ -79,6 +86,7 @@ Lihat **references/git-flow.md**: satu branch per paket pekerjaan, satu commit p
 
 ## Referensi
 
+- `references/rtm-init.md`: membangun RTM dari FSD (mode `init`)
 - `references/rtm-schema.md`: tab dan kolom RTM, format ID, nilai status, kolom yang boleh ditulis
 - `references/level-strategy.md`: level test, tool, lokasi file, perintah
 - `references/conventions-to-verify.md`: konvensi aplikasi yang ikut diuji
