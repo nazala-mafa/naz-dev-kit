@@ -1,8 +1,7 @@
 # Mode init: membangun RTM dari FSD
 
 Dipakai sekali per proyek, setelah FSD disetujui dan sebelum test pertama ditulis. FSD yang menjadi
-sumber; RTM tidak boleh punya requirement yang tidak ada di FSD. Untuk proyek yang RTM-nya sudah ada
-(mis. Peternakan), jangan `init`: pakai `sync`.
+sumber; RTM tidak boleh punya requirement yang tidak ada di FSD. Untuk proyek yang RTM-nya sudah ada, jangan `init`: pakai `sync`.
 
 ## Prasyarat
 

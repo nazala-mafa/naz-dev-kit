@@ -1,50 +1,67 @@
 # Konvensi yang ikut diuji
 
-Daftar ini dari proyek SPMS (Laravel 12 + AdminLTE). Di proyek lain, ganti dengan konvensi proyek itu
-(baca CLAUDE.md-nya). Saat menulis test untuk sebuah layar, pilih butir yang relevan dan tambahkan sebagai
-assertion. Konvensi yang dilanggar adalah temuan: catat sebagai gap, jangan diluluskan.
+Berkas ini menentukan **apa** yang diperiksa. **Nilainya** (format, komponen, nama permission, peran) dibaca
+dari proyek, berurutan: `docs/konvensi-proyek.md`, `CLAUDE.md`/`AGENTS.md`, `docs/fondasi.md`, lalu pola di
+fitur serupa. Kalau dua sumber bertentangan, yang lebih dulu di urutan ini menang. Nilai yang tidak
+ditemukan ditanyakan, jangan dikarang.
+
+Saat menulis test untuk sebuah layar, pilih butir yang relevan dan tambahkan sebagai assertion. Butir yang
+fiturnya tidak ada di proyek dilewati. Konvensi yang dilanggar adalah temuan: catat sebagai gap, jangan
+diluluskan. Kolom Contoh hanya ilustrasi, bukan nilai bawaan.
 
 ## Angka dan format
 
-- Angka memakai helper `format_angka($n, $dec)` (titik ribuan, koma desimal), dengan **2 angka di belakang koma** untuk nilai desimal. Cek e2e yang ada memakai konvensi ini, bukan format lain.
-- Uang `format_uang`, satuan `format_satuan`, tanggal `format_tanggal`. Tidak ada `number_format` atau `->format()` inline di view.
+| Periksa | Contoh |
+|---|---|
+| Angka, uang, satuan, dan tanggal tampil sesuai format proyek, sama di semua layar dan ekspor | `1.250,50`; `Rp 15.000`; `23/12/2026` |
 
-## Datatable (tiap halaman daftar)
+## Halaman daftar
 
-- Kolom rata kiri, kolom angka rata kanan.
-- Ada filter rentang tanggal bila data bertanggal: `date_start` dan `date_end`, inklusif. Label "Range Tanggal".
-- Export membawa filter aktif (search, rentang tanggal, dll.).
-- Footer `<x-table-footer>`: pilihan `perPage` (10/25/50/100) di kiri, pagination di kanan. Ganti `perPage` memuat ulang di halaman 1.
-- Kolom nomor urut mengikuti halaman dan `perPage`.
+| Periksa | Contoh |
+|---|---|
+| Perataan kolom sesuai konvensi | Teks rata kiri, angka rata kanan |
+| Filter benar, termasuk batas rentang tanggal | Data di tanggal awal dan akhir ikut tampil |
+| Paginasi, jumlah per halaman, dan nomor urut benar | Ganti jumlah per halaman kembali ke halaman 1; halaman 2 tidak mulai dari nomor 1 |
+| Ekspor membawa filter aktif | Hasil pencarian "andi" diekspor hanya berisi baris itu |
 
-## Form filter
+## Form dan UI
 
-- Kartu filter terpisah dari kartu tabel, tanpa judul "Filter".
-- Tiap input punya label yang terlihat.
-- Tombol filter tidak melebar; di layar mobile input memenuhi lebar.
-
-## UI
-
-- Tombol baru tanpa icon, teks saja. Pengecualian: aksi hapus baris di repeater memakai icon tempat sampah.
+| Periksa | Contoh |
+|---|---|
+| Tiap input punya label yang terlihat | Placeholder bukan pengganti label |
+| Layar tetap bisa dipakai di lebar mobile | Di 360px input memenuhi lebar, tombol terjangkau |
+| Komponen dan tata letak mengikuti pola proyek | Posisi filter, gaya tombol, penggunaan ikon |
 
 ## Akses dan data
 
-- Tiap rute menu memeriksa permission. Uji URL langsung tanpa permission → ditolak (403 atau redirect), untuk daftar dan untuk aksi tulis.
-- Nama permission berformat `<modul>.<grup>.<aksi>-<subjek>`; permission baru ada di PermissionSeeder.
-- Isolasi tenant: pengguna peternakan A tidak melihat atau mengubah data peternakan B (daftar, detail, ubah, hapus, export).
-- Superadmin lewat `Gate::before`; area `/admin` hanya untuk `is_superadmin`.
+| Periksa | Contoh |
+|---|---|
+| URL atau endpoint langsung tanpa izin ditolak, untuk baca dan tulis | Staf membuka alamat menu admin: 403 atau redirect |
+| Nama dan pendaftaran permission mengikuti pola proyek | Permission baru ada di seeder |
+| Bila multi-tenant: tenant A tidak bisa melihat atau mengubah data tenant B | Daftar, detail, ubah, hapus, ekspor |
+| Jalur khusus admin hanya untuk peran yang berhak | Pengguna biasa ditolak di area admin |
 
 ## Pesan dan galat
 
-- Flash sukses/gagal berbahasa Indonesia dan diakhiri titik.
-- Galat validasi tampil ke pengguna lewat `<x-form-alert>`; pesan exception mentah tidak boleh bocor ke layar.
-- Aksi yang membuat stok minus ditolak dengan pesan yang jelas.
-- Data yang masih dipakai tidak bisa dihapus (kemasan, supplier, formulasi, silo) dan pesannya menjelaskan alasannya.
+| Periksa | Contoh |
+|---|---|
+| Pesan sukses dan gagal sesuai bahasa dan gaya proyek | "Data berhasil disimpan." |
+| Galat validasi tampil ke pengguna; pesan exception mentah tidak bocor | Tidak ada teks SQL atau stack trace di layar |
+| Aksi yang melanggar aturan bisnis ditolak dengan pesan jelas | Stok atau saldo menjadi minus |
+| Data yang masih dipakai tidak bisa dihapus, pesannya menjelaskan alasan | Kategori yang masih punya produk |
 
-## API mobile
+## API
 
-- Perubahan endpoint mobile disertai pembaruan `documentation/mobile/openapi-mobile.json`. Cek kontrak respons di test API.
+Hanya bila proyek punya API untuk klien lain (mobile, integrasi).
+
+| Periksa | Contoh |
+|---|---|
+| Kontrak respons sesuai dokumentasi API, dan dokumentasinya ikut berubah saat endpoint berubah | Berkas OpenAPI |
 
 ## Sinkron struktur data
 
-- Perubahan tabel atau kolom pada data yang punya import/export harus tercermin di workbook, seeder, importer, dan exporter. Test round-trip import → export → import → export harus sama.
+Hanya bila data punya impor/ekspor.
+
+| Periksa | Contoh |
+|---|---|
+| Perubahan tabel atau kolom tercermin di templat, seeder, importer, dan exporter | Import, export, import, export menghasilkan data sama |

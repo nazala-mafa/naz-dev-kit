@@ -5,7 +5,7 @@ diminta.
 ## Langkah
 
 1. Baca seluruh riwayat branch terhadap branch dasar (`git log` dan `git diff <dasar>...HEAD`), bukan hanya commit terakhir.
-2. Tentukan target branch dari instruksi Naz atau konvensi repo (SPMS: `dev`; deployment dari `master`). Tidak jelas: tanya.
+2. Tentukan target branch dari instruksi Naz atau konvensi repo. Tidak jelas: tanya.
 3. Judul sama gayanya dengan judul commit (berkas commit-title.md), merangkum seluruh branch.
 4. Isi deskripsi sesuai template. Jalankan test yang relevan sebelum menulis bagian "Cara menguji".
 
@@ -47,8 +47,8 @@ Hasil: <apa adanya, termasuk yang gagal atau dilewati>
 
 ```
 ## RTM / OQ
-- Ditutup: OQ-27 (Covered), TC-GT-024 (Pass)
-- Parsial: TC-GP-012, yang belum diuji: <bagian>
+- Ditutup: OQ-27 (Covered), TC-PRD-024 (Pass)
+- Parsial: TC-PRD-012, yang belum diuji: <bagian>
 - Belum: <requirement yang menunggu keputusan>
 ```
 

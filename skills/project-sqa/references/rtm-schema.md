@@ -1,8 +1,8 @@
 # Skema RTM
 
-Contoh nyata: Google Sheet "RTM - Peternakan" (SPMS). Struktur ini dibaca langsung dari Sheet pada
-2026-12-17. Di proyek lain, minta Naz mengonfirmasi tab dan kolom sebelum `sync`. Selalu baca baris
-header (baris 1) saat `sync` dan cocokkan nama kolom, jangan mengandalkan huruf kolom.
+Susunan tab dan kolom bawaan. Sheet proyek bisa berbeda: minta Naz mengonfirmasi tab dan kolom sebelum
+`sync` pertama. Selalu baca baris header (baris 1) saat `sync` dan cocokkan nama kolom, jangan
+mengandalkan huruf kolom.
 
 ## Tab
 
@@ -36,7 +36,7 @@ Hierarki: Modul > Menu Group > Menu > Fitur, mengikuti sidebar aplikasi. `-` ber
 | Pola | Arti |
 |------|------|
 | `REQ-FUNC/VAL/BR/AUTH-nnn` | Requirement; keluarga = Requirement Type (Functional, Data Validation, Business Rule, Authorization). Batas VAL dan BR: `project-scoping/references/keluarga-id.md` |
-| `REQ-KD/GT/GP/CO/AD/AP/SC/INT-nnn` | Hanya di proyek Peternakan (ID bermodul yang sudah terbit, tetap berlaku). Proyek baru tidak memakainya |
+| `REQ-<kode modul>-nnn` | Hanya untuk ID bermodul yang sudah terbit di proyek lama (tetap berlaku). Proyek baru tidak memakainya |
 | `TC-<kode>-nnn` | Test case usulan |
 | `UAT-<kode>-nnn` | Test case dari dokumen UAT lama |
 | `WF-nn` | Workflow lintas fitur |

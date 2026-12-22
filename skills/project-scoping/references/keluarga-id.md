@@ -25,50 +25,49 @@ Uji pengganti: kirim isian yang sama persis. Kalau hasilnya bisa lulus hari ini 
 
 | | VAL | BR |
 |---|---|---|
-| Pembanding | Field lain di form yang sama, nilai tetap, master statis | Nilai tersimpan: saldo, batch, populasi terakhir, tanggal terakhir |
+| Pembanding | Field lain di form yang sama, nilai tetap, master statis | Nilai tersimpan: saldo, batch, stok terakhir, tanggal terakhir |
 | Pesan gagal | Menempel di field, bisa diperbaiki dengan mengoreksi isian | Menolak tindakan, perbaikannya ada di data lain |
-| Contoh | Wajib diisi, maksimal 100 karakter, jumlah minimal 1, total persentase 100, berkas maksimal 2 MB, sakit + mati tidak melebihi ayam datang (satu form) | Keluar tidak melebihi stok, hapus ditolak bila sudah dipakai, tanggal tidak boleh lebih lama dari catatan terakhir, mixing ditolak bila bahan kurang |
+| Contoh | Wajib diisi, maksimal 100 karakter, jumlah minimal 1, total persentase 100, berkas maksimal 2 MB, rusak + hilang tidak melebihi jumlah diterima (satu form) | Keluar tidak melebihi stok, hapus ditolak bila sudah dipakai, tanggal tidak boleh lebih lama dari catatan terakhir, perakitan ditolak bila komponen kurang |
 
 Kasus perbatasan, sudah diputuskan:
 
 | Kasus | Keluarga | Alasan |
 |---|---|---|
-| Keunikan nilai atau kombinasi kunci ("nama unik", "satu data per kandang per tanggal") | VAL | Pengecekan unik masuk Q2; pesannya menempel di field |
+| Keunikan nilai atau kombinasi kunci ("nama unik", "satu data per cabang per tanggal") | VAL | Pengecekan unik masuk Q2; pesannya menempel di field |
 | Nilai melebihi stok atau saldo | BR | Pembandingnya saldo tersimpan |
-| Nilai melebihi kapasitas tetap di master (mis. kapasitas kandang) | VAL | Master statis |
-| Nilai melebihi total transaksi sebelumnya (mis. hasil grading vs jumlah batch) | BR | Pembandingnya data transaksi |
+| Nilai melebihi kapasitas tetap di master (mis. kapasitas rak) | VAL | Master statis |
+| Nilai melebihi total transaksi sebelumnya (mis. jumlah retur vs jumlah terjual) | BR | Pembandingnya data transaksi |
 | Tanggal sebelum tanggal field lain di form yang sama | VAL | Satu form |
 | Tanggal sebelum tanggal catatan tersimpan | BR | Pembandingnya riwayat |
 | Hapus atau ubah ditolak karena sudah dipakai atau punya turunan | BR | Bergantung relasi dan status |
 | Persentase total harus 100 | VAL | Isian saja |
-| Hitungan domain (rata-rata bergerak, FIFO, uniformity, HPP) | BR | Rumus dan efek ke data lain |
+| Hitungan domain (rata-rata bergerak, FIFO, HPP) | BR | Rumus dan efek ke data lain |
 | Hasil sederhana di jalur normal (total = jumlah baris) | FUNC | Bukan aturan, hanya perilaku fitur |
 
 ## Batas lain
 
 - **FUNC vs BR.** FUNC menyatakan kemampuan di jalur normal ("dapat menambah, mengubah, menghapus, mencari"). BR menyatakan kondisi yang membatasi atau mengubah hasilnya. Kalimat "dapat X, kecuali Y" dipecah: X = FUNC, Y = BR.
 - **FUNC vs VAL.** Validasi yang punya pesan error atau skenario uji sendiri ditulis sebagai VAL terpisah. Jangan dilipat ke requirement CRUD ("nama wajib, maksimal 100, unik" berarti satu FUNC + satu VAL).
-- **AUTH.** Putusannya pada identitas, peran, permission, kepemilikan data (isolasi antar peternakan atau tenant), kredensial, token, atau pembatasan percobaan login. Bukan AUTH: aturan yang hanya kebetulan menyebut user ("hanya tanggal terakhir yang dapat diubah" = BR).
-- **Efek antar menu atau modul** ("simpan populasi otomatis membuat data afkir", "tidak otomatis menambah stok") adalah **BR**. Tulis menu terkait di kalimatnya dan, bila alurnya melewati banyak menu, buat WF-nn. Tidak ada keluarga Integrasi.
+- **AUTH.** Putusannya pada identitas, peran, permission, kepemilikan data (isolasi antar tenant atau cabang), kredensial, token, atau pembatasan percobaan login. Bukan AUTH: aturan yang hanya kebetulan menyebut user ("hanya tanggal terakhir yang dapat diubah" = BR).
+- **Efek antar menu atau modul** ("simpan penerimaan otomatis membuat tagihan", "tidak otomatis menambah stok") adalah **BR**. Tulis menu terkait di kalimatnya dan, bila alurnya melewati banyak menu, buat WF-nn. Tidak ada keluarga Integrasi.
 - **Campuran.** Satu kalimat dengan dua keluarga dipecah jadi dua requirement. Kalau benar-benar tidak terpisah, pakai keluarga klausa yang gagalnya paling berisiko dan jangan sembunyikan klausa lain dalam daftar.
 - **Prioritas bukan keluarga.** VAL boleh Critical (validasi kapasitas), FUNC boleh Low (halaman terbuka). Prioritas mengikuti akibat kegagalan.
 
-## Contoh dari RTM Peternakan
+## Contoh klasifikasi ulang
 
-Contoh klasifikasi ulang memakai aturan di atas. Kolom "Sekarang" adalah Requirement Type di RTM; saya tidak mengubah Sheet.
+Untuk RTM lama yang belum memakai empat keluarga.
 
-| Requirement | Sekarang | Seharusnya | Alasan |
+| Requirement | Tertulis | Seharusnya | Alasan |
 |---|---|---|---|
-| REQ-VAL-006 Kandang tanpa nama tidak dapat disimpan | Data Validation | VAL | Isian saja |
-| REQ-VAL-008 Proporsi pagi + sore harus 100 | Data Validation | VAL | Dua field satu form |
-| REQ-KD-014 Sakit + mati tidak melebihi ayam datang; distribusi tidak melebihi kapasitas | Data Validation | VAL | Satu form dan master kapasitas |
-| REQ-KD-020 Mati, afkir tidak melebihi ayam sehat sebelumnya | Data Validation | **BR** | Pembandingnya populasi tersimpan |
-| REQ-GT-013 Output kemasan melebihi stok ditolak | Data Validation | **BR** | Saldo tersimpan; sama jenisnya dengan REQ-BR-005 |
-| REQ-GP-012 Output atau hapus yang membuat stok kemasan minus ditolak | Data Validation | **BR** | Saldo tersimpan |
-| REQ-KD-013 Hanya satu pengadaan per kandang per tanggal | Business Rule | **VAL** | Keunikan kunci |
-| REQ-KD-021 Tanggal baru tidak boleh ganda atau lebih lama dari catatan terakhir | Business Rule | **Pecah**: "ganda" VAL, "lebih lama" BR | Dua klausa, dua keluarga |
-| REQ-KD-025 Pindah ayam hanya untuk user dengan permission dan jumlah total tetap | Business Rule | **Pecah**: permission AUTH, jumlah tetap BR | Dua klausa, dua keluarga |
-| REQ-INT-003 Produksi telur tidak menambah stok gudang | Integration | **BR** | Efek antar modul |
+| Produk tanpa nama tidak dapat disimpan | Data Validation | VAL | Isian saja |
+| Porsi tunai + transfer harus 100 | Data Validation | VAL | Dua field satu form |
+| Jumlah per rak tidak melebihi kapasitas rak | Data Validation | VAL | Master statis |
+| Jumlah retur tidak melebihi jumlah terjual | Data Validation | **BR** | Pembandingnya data transaksi |
+| Barang keluar melebihi stok ditolak | Data Validation | **BR** | Saldo tersimpan |
+| Hanya satu setoran per kasir per tanggal | Business Rule | **VAL** | Keunikan kunci |
+| Tanggal baru tidak boleh ganda atau lebih lama dari catatan terakhir | Business Rule | **Pecah**: "ganda" VAL, "lebih lama" BR | Dua klausa, dua keluarga |
+| Pindah stok hanya untuk user dengan permission dan jumlah total tetap | Business Rule | **Pecah**: permission AUTH, jumlah tetap BR | Dua klausa, dua keluarga |
+| Pesanan baru tidak mengurangi stok gudang | Integration | **BR** | Efek antar modul |
 
 Saat RTM lama diselaraskan, tinjau seluruh baris Data Validation dan Business Rule dengan dua pertanyaan di atas. Ini
 perubahan requirement, jadi keputusan ada pada Naz.

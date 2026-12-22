@@ -3,37 +3,33 @@
 Level diambil dari kolom Test Level di RTM. Skill tidak mengubah level; kalau levelnya terasa keliru,
 catat sebagai usulan dan tanyakan.
 
-| Level | Isi | Tool (SPMS) | Lokasi | Perintah |
-|-------|-----|-------------|--------|----------|
-| Unit / Feature | Logika, validasi, permission, tenant, query, aturan stok. Request HTTP tanpa browser | Pest | `tests/Unit`, `tests/Feature` | `composer test`, `vendor/bin/pest tests/Feature/Xyz.php` |
-| API | Endpoint mobile dan JSON: auth, upload, kontrak respons | Pest Feature | `tests/Feature/Mobile` | `vendor/bin/pest tests/Feature/Mobile` |
-| System / E2E | Layar dan alur dengan browser sungguhan: klik, form, JavaScript | Pest Browser (`pestphp/pest-plugin-browser`, Playwright Chromium headless) | `tests/Browser` | `composer test:e2e`, `vendor/bin/pest tests/Browser/XyzTest.php` |
-| Acceptance (UAT) | Penerimaan oleh pengguna bisnis, manual | Manusia | Dokumen UAT | tidak otomatis |
+| Level | Isi |
+|-------|-----|
+| Unit / Feature | Logika, validasi, permission, tenant, query, aturan stok. Request HTTP tanpa browser |
+| API | Endpoint untuk klien lain: auth, upload, kontrak respons |
+| System / E2E | Layar dan alur dengan browser sungguhan: klik, form, JavaScript |
+| Acceptance (UAT) | Penerimaan oleh pengguna bisnis, manual, lewat dokumen UAT |
 
-Di proyek lain, pakai tool yang sudah dipakai proyek itu. Tanyakan sebelum memperkenalkan tool baru.
+Tool, lokasi file, dan perintah tiap level dibaca dari proyek (`CLAUDE.md`, konfigurasi test, test yang
+sudah ada). Pakai tool yang sudah dipakai proyek. Tanyakan sebelum memperkenalkan tool baru.
 
 ## Memilih tempat
 
 - Aturan yang bisa dibuktikan tanpa browser (validasi, permission, stok minus, tenant) ditulis di Feature walau requirement bertema layar. Pakai E2E hanya bila test case-nya level System / E2E atau yang diuji memang interaksi browser.
-- Test case level System / E2E: satu file per kelompok modul, mengikuti pola `Rtm<Kelompok>Test.php`.
-- Bukti (Evidence) di Sheet berupa path file test tanpa ekstensi, mis. `tests/Feature/PermissionGuardTest`.
+- Test case level System / E2E: satu file per kelompok modul, mengikuti pola nama test proyek.
+- Bukti (Evidence) di Sheet berupa path file test tanpa ekstensi.
 
 ## Group dan penamaan
 
-Tiap test diberi group berisi ID requirement dan test case, supaya bisa dijalankan terarah:
+Tiap test diberi group atau tag berisi ID requirement dan test case, dengan cara yang didukung test runner
+proyek, supaya bisa dijalankan terarah (mis. `REQ-VAL-012`, `TC-PRD-024`).
 
-```bash
-vendor/bin/pest --group=REQ-KD-045
-vendor/bin/pest --testsuite=Browser --group=REQ-KD-045
-vendor/bin/pest --group=TC-GT-024
-```
-
-Nama test memuat ID test case di depannya, mis. `TC-GT-024: hapus telur keluar ikut menghapus output kemasan`.
+Nama test memuat ID test case di depannya, mis. `TC-PRD-024: hapus barang keluar mengembalikan stok`.
 
 ## Alur utuh (workflow)
 
 Baris di tab Workflow Coverage (WF-nn) diuji sebagai satu test berurutan di level System / E2E, dengan
-angka antara yang diverifikasi di tiap langkah (mis. WF-01: 650/285 → 350/205 → opname 345/205/98).
+angka antara yang diverifikasi di tiap langkah (mis. WF-01: stok 100 → terjual 30, sisa 70 → opname 68).
 Test per fitur tidak menggantikan test alur, dan sebaliknya.
 
 ## Urutan kerja yang disarankan
@@ -46,7 +42,7 @@ Test per fitur tidak menggantikan test alur, dan sebaliknya.
 ## Memeriksa tooling (hanya bila diminta atau test browser belum jalan)
 
 Audit dulu, jangan ubah apa pun. Laporkan dalam tabel (Item | ada/tidak/sebagian | versi | bukti):
-- `@playwright/test` dan/atau `pestphp/pest-plugin-browser` di dependency, versi Playwright, browser terpasang.
+- Tool browser test di dependency, versinya, dan browser terpasang.
 - Skill dan MCP terkait (Playwright MCP, Claude in Chrome); kalau tidak bisa dipastikan dari CLI, tulis "perlu cek manual" dan jelaskan caranya.
 - Stack, package manager, versi Node, ada CI atau tidak.
 

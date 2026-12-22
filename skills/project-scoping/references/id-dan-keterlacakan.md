@@ -27,7 +27,7 @@ deret untuk seluruh proyek. Modul tidak ada di ID; ia ada di hierarki FSD. Tidak
 - Pindah keluarga (mis. VAL jadi BR karena salah pilih) termasuk makna berubah: ID lama diganti, bukan diubah awalannya di tempat.
 - Penjelasan atau typo tanpa ubah makna: ubah di tempat.
 - OQ yang sudah diputuskan: tulis keputusannya di PRD 9.2, ubah requirement terkait, jangan hapus barisnya.
-- Proyek yang sudah punya ID bermodul (mis. `REQ-KD-001` di Peternakan): ID yang sudah terbit tidak diubah. Requirement baru memakai empat keluarga.
+- Proyek yang sudah punya ID bermodul (mis. `REQ-PO-001`): ID yang sudah terbit tidak diubah. Requirement baru memakai empat keluarga.
 
 ## Rantai keterlacakan
 

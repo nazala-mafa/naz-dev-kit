@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.17.1 · 2026-12-23
+- `project-sqa`: `conventions-to-verify.md` dibuat umum. Berisi butir yang diperiksa dengan contoh netral; nilainya dibaca dari proyek.
+- `project-sqa`: `env-gotchas.md` dibuat umum; detail lingkungan dibaca dari dokumentasi proyek.
+- `project-sqa`, `project-scoping`, `git-convention`: sisa konteks SPMS dilepas. Contoh memakai domain netral; tool dan perintah test dibaca dari proyek.
+- Baris kredit semua skill dinaikkan ke v0.17.1.
+
 ## v0.17.0 · 2026-12-23
 - `project-scoping`: `estimasi.md` disusun ulang menjadi tiga lapis (per proyek, per fitur, pemicu tambahan), dengan daftar periksa aktivitas, design system, jenis uji, pihak ketiga, dan pemisahan waktu tunggu. Estimasi memakai effort point, bukan satuan waktu, dengan CRUD dasar (5,5 poin) sebagai acuan dan daftar jenis pekerjaan A1–E6. `estimasi.md` hanya memuat metode hitung (acuan, pengali, buffer menggantikan 20% rata, pekerjaan per proyek). Nilai bawaan sementara ada di `estimasi-nilai-awal.md`; Google Sheet hanya alat hitung opsional.
 - `project-scoping`: langkah estimasi dan template brief disesuaikan.

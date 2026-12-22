@@ -6,8 +6,8 @@
 
 | Lemah | Kuat |
 |---|---|
-| Stok harus akurat | Stok telur tidak boleh menjadi negatif lewat input, koreksi, atau penghapusan; penghapusan yang membuat stok minus ditolak. |
-| Pencarian bagus | Daftar kandang dapat dicari berdasarkan nama, difilter tipe dan strain, diurutkan per kolom, dan dipaginasi. |
+| Stok harus akurat | Stok produk tidak boleh menjadi negatif lewat input, koreksi, atau penghapusan; penghapusan yang membuat stok minus ditolak. |
+| Pencarian bagus | Daftar produk dapat dicari berdasarkan nama, difilter kategori dan status, diurutkan per kolom, dan dipaginasi. |
 | Aman | Login API dibatasi 5 percobaan per menit; token mobile berlaku 30 hari. |
 | Mudah dipakai | (bukan requirement: pindahkan ke desain, atau beri ukuran yang bisa diuji) |
 
