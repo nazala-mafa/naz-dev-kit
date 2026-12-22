@@ -22,11 +22,12 @@
 - ...
 
 ## Estimasi
-| Fitur | Hari kerja |
+| Fitur atau pekerjaan | Poin |
 |---|---|
 | ... | ... |
-| Buffer 20% | ... |
+| Pekerjaan proyek (discovery, dokumen, design system, UAT, rilis) | ... |
 | **Total** | ... |
 
 ## Jadwal & tenggat
 - ...
+- Waktu tunggu di luar poin: <verifikasi pihak ketiga, jawaban atau data dari klien>

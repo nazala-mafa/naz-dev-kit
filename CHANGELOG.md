@@ -1,5 +1,87 @@
 # Changelog
 
+## v0.17.0 · 2026-12-23
+- `project-scoping`: `estimasi.md` disusun ulang menjadi tiga lapis (per proyek, per fitur, pemicu tambahan), dengan daftar periksa aktivitas, design system, jenis uji, pihak ketiga, dan pemisahan waktu tunggu. Estimasi memakai effort point, bukan satuan waktu, dengan CRUD dasar (5,5 poin) sebagai acuan dan daftar jenis pekerjaan A1–E6. `estimasi.md` hanya memuat metode hitung (acuan, pengali, buffer menggantikan 20% rata, pekerjaan per proyek). Nilai bawaan sementara ada di `estimasi-nilai-awal.md`; Google Sheet hanya alat hitung opsional.
+- `project-scoping`: langkah estimasi dan template brief disesuaikan.
+- Dasar plugin ada di dalam plugin: `design-system-selaras.md` menjadi sumber kebenaran, repo `laravel-rust-pos` hanya contoh penerapan. Aturan dicatat di `CLAUDE.md`.
+- Baris kredit semua skill dinaikkan ke v0.17.0.
+
+## v0.16.0 · 2026-12-22
+- `laravel-backend`: `konvensi.md` dibuat agnostik bahasa/framework. Penerapan dan cek sebelum selesai dipisah ke `stack-laravel-php.md` dan `stack-laravel-rust.md`.
+- Uang menjadi `decimal(15,2)` (sebelumnya integer rupiah di konvensi, `decimal(12,2)` di design system). Transaksi tidak dihapus, pakai status batal/void.
+- Konvensi plugin: pola proyek yang bertentangan harus dikonfirmasi, tidak diikuti atau ditimpa otomatis. Keputusan dicatat di `docs/konvensi-proyek.md` proyek.
+- `laravel-backend`: panduan baru `references/cek-gap.md`, dengan ukuran dampak migrasi (kecil/sedang/besar) dan pilihan proyek, plugin untuk kode baru, atau plugin beserta migrasi.
+- Baris kredit semua skill dinaikkan ke v0.16.0.
+
+## v0.15.0 · 2026-12-22
+- Form Ask di situs lokal: bagian pertanyaan kini berupa tab (bukan collapsible). Tiap tombol tab menampilkan indikator `terjawab/total` (status dijawab atau default, pertanyaan bersyarat yang tersembunyi tidak dihitung) dan berubah hijau saat lengkap.
+- Daftar proyek dan detail proyek menampilkan full path folder proyek (`path` di `/api/proyek` dan `/api/pertanyaan`).
+- Baris kredit semua skill dinaikkan ke v0.15.0.
+
+## v0.14.0 · 2026-12-20
+- `project-ask`: pertanyaan dipisah dua ranah lewat field `ranah` di `pertanyaan.json`. **non-bisnis** (26 pertanyaan: stack, lingkungan, login, hosting, uji, tampilan, proses) ditanyakan di awal dan menjadi syarat Gerbang 0. **bisnis** (21 pertanyaan: jenis, skala, surface, tenancy, peran, integrasi, UAT, batas, dan semua soal data: data sensitif, audit, migrasi, impor-ekspor, data kritis, aturan hapus, unggah berkas) ditanyakan setelah Gerbang 0 lewat mode baru `bisnis`, dipanggil di awal `project-scoping brief`.
+- FND-01 dipersempit jadi nama proyek; masalah bisnis pindah ke FND-47 (bisnis).
+- `jawaban.json`: tambah `terkunci_bisnis`. `fondasi.md`: bagian Keputusan non-bisnis dan Keputusan bisnis.
+- Form situs lokal: dua kelompok (teknis dan proses, bisnis dan data), kemajuan dan kunci per ranah.
+- Orkestrator, alur fase, dan panduan cepat menyesuaikan Gerbang 0.
+- Baris kredit semua skill dinaikkan ke v0.14.0.
+
+## v0.13.0 · 2026-12-20
+- Form Ask di situs dokumentasi lokal: halaman **Proyek** (`proyek.html`) berisi daftar proyek dengan kemajuan (pertanyaan inti, fase aktif dari `docs/status.md`, status kunci) dan form 46 pertanyaan per bagian. Per pertanyaan: simpan jawaban, pakai default (hanya non-inti), atau tunda. Pertanyaan bersyarat muncul sesuai jawaban, bentuk pertanyaan mengikuti tipe (teks, pilih, ya-tidak, multi, matriks).
+- `scripts/build-docs.py`: endpoint `GET /api/proyek`, `GET /api/pertanyaan`, `POST /api/jawaban`. Hanya menulis `docs/ask/jawaban.json` di proyek terdaftar. Pengaman: bind 127.0.0.1, cek Host dan Origin, token per sesi, validasi nilai terhadap `pertanyaan.json`, tulis atomik, hash `rev` untuk bentrok dengan sesi Claude (409), berkas terkunci ditolak (423), jalur di luar folder proyek ditolak.
+- Daftar proyek di `~/.config/naz-dev-kit/proyek.json` (di luar repo). Perintah: `--tambah-proyek NAMA PATH`, `--daftar-proyek`, `--hapus-proyek NAMA`.
+- `project-ask`: FND-14 jadi tipe `matriks` (basis data, cache, antrean, sesi, penyimpanan berkas, email untuk dev, test, produksi) dengan default usulan; hasilnya menjadi bagian Lingkungan di `fondasi.md`. FND-38 disederhanakan jadi ya/tidak.
+- Sidebar dokumentasi: judul "Skill" di atas daftar skill.
+- Baris kredit semua skill dinaikkan ke v0.13.0.
+
+## v0.12.0 · 2026-12-20
+- Tambah skill `project-ask`: tahap Ask (Fase 0) sebelum Plan, untuk memutuskan fondasi proyek: jenis aplikasi, surface, tenancy, stack, autentikasi, data, integrasi, hosting, dan pengujian. Mode `tanya`, `kunci`, `revisi`.
+- `project-ask/references/pertanyaan.json`: 46 pertanyaan terstruktur (id `FND-nn`, 12 bagian, 15 pertanyaan inti, default untuk sisanya, pertanyaan bersyarat untuk multi-tenant, daftar skill pembaca). Sumber tunggal untuk skill dan, nanti, form di situs lokal.
+- `project-ask/references/format-fondasi.md`: format `docs/ask/jawaban.json` (status `dijawab`/`default`/`ditunda`) dan `docs/fondasi.md`, serta aturan revisi setelah terkunci.
+- Orkestrator: tambah Fase 0 dan Gerbang 0 (nomor Fase 1 sampai 4 tidak berubah). `docs/status.md` memakai fase 0 sampai 4. Diagram `alur-fase.md`, `mulai-proyek`, dan panduan cepat disesuaikan.
+- `project-scoping brief` membaca `docs/fondasi.md` dan tidak menanyakan ulang yang sudah terjawab.
+- Baris kredit semua skill dinaikkan ke v0.12.0.
+
+## v0.11.0 · 2026-12-20
+- Tambah hook `SessionStart` (`hooks/hooks.json`) yang menyuntikkan `hooks/sikap-kerja.md` ke tiap sesi: jangan sekadar mengiyakan; kritisi permintaan yang lemah, berisiko, atau berlebihan, beri rekomendasi konkret, lalu ikuti keputusan akhir Naz. Satu sumber untuk semua skill, termasuk yang dipanggil langsung.
+- Baris kredit semua skill dinaikkan ke v0.11.0.
+
+## v0.10.0 · 2026-12-20
+- Tambah skill `git-convention`: konvensi Git dengan lima template di `references/`: `branch.md` (`<tipe>/<slug>`), `commit-title.md` (`tipe(scope): deskripsi`), `commit-message.md` (isi, catatan kaki, cara membagi commit), `pull-request.md`, `issue.md`. Mode memakai penamaan dari daftar pertimbangan Naz (`branch`, `commit-title`, `commit-message`, `pull-request`, `issue`).
+- `git-convention` mode `paket`: memetakan FSD ke issue (satu menu = satu issue; fondasi, WF, dan OQ punya issue sendiri; tiap ID requirement di tepat satu issue), urutan dependensi, tabel `docs/paket-kerja.md`, template issue paket, keterlacakan ke branch/commit/PR, dan penanganan saat FSD direvisi. Detail di `references/issue-dari-fsd.md`.
+- Aturan keras: keluaran berupa teks; commit, push, PR, dan issue dijalankan hanya bila diminta; tidak di branch default; tidak `--no-verify` atau force push ke branch bersama; tidak meng-commit rahasia.
+- `project-sqa/references/git-flow.md` menunjuk ke skill git untuk aturan umum; yang khusus RTM/OQ tetap di sana.
+- Baris kredit semua skill dinaikkan ke v0.10.0.
+
+## v0.9.0 · 2026-12-20
+- `project-sqa`: tambah mode `init`: membangun RTM dari FSD yang disetujui. Keluaran CSV per tab di `docs/rtm/` (Requirements Inventory, Workflow Coverage, Open Questions, Test Case Inventory usulan); skill tidak menulis ke Sheet. Usulan skenario, teknik, dan level per keluarga ID. Detail di `references/rtm-init.md`, termasuk pemeriksaan jumlah sebelum diserahkan.
+- `project-sqa report`: ditutup dengan tabel gerbang Fase 4.
+- `project-execution`: tambah `references/gerbang-fase-4.md`: 11 kriteria terukur (sinkron, cakupan Critical/High, kegagalan, kejelasan, OQ, alur, regresi, UAT, checklist rilis), aturan waiver (hanya Naz; Critical tidak boleh di-waiver untuk cakupan), dan langkah setelah lulus. Gerbang di tabel orkestrator menunjuk ke berkas ini.
+- `project-execution`: Fase 3 "Backend" jadi "Implementasi" (backend dan halaman per fitur, test per fitur lewat `project-sqa`); gerbang Fase 3 = semua requirement Critical dan High sudah diimplementasi. Tambah `references/alur-fase.md` berisi diagram mermaid semua fase.
+- Baris kredit semua skill dinaikkan ke v0.9.0.
+
+## v0.8.0 · 2026-12-19
+- BREAKING: skill `prd-fsd` dilebur ke `project-scoping`. Mode `brief`, `prd`, `fsd`, `asbuilt`, `revisi`, `cek` ada di satu skill; referensi PRD/FSD (`template-prd.md`, `template-fsd.md`, `id-dan-keterlacakan.md`, `keluarga-id.md`, `kualitas-requirement.md`) pindah ke `project-scoping/references/`. `/naz-dev-kit:prd-fsd` tidak ada lagi.
+- BREAKING: skill `rtm-test` diganti nama jadi `project-sqa` (isi dan mode tetap). Deskripsi dan judul menyebut SQA. `/naz-dev-kit:rtm-test` tidak ada lagi.
+- Orkestrator: Fase 1 = `project-scoping` (brief, PRD, FSD); Fase 4 = `project-sqa` lalu checklist rilis, dengan gerbang Requirement Critical dan High Covered, UAT ditandatangani, checklist rilis lulus.
+- Entri v0.7.0 di bawah memakai nama lama (`prd-fsd`, `rtm-test`) sebagai riwayat.
+- Baris kredit semua skill dinaikkan ke v0.8.0.
+
+## v0.7.0 · 2026-12-19
+- Tambah skill `prd-fsd`: menyusun PRD dan FSD dari brief (Fase 1, setelah `project-scoping`), atau mendokumentasikan aplikasi yang sudah jadi (as-built). Mode `prd`, `fsd`, `asbuilt`, `revisi`, `cek`.
+- `prd-fsd/references/`: `template-prd.md`, `template-fsd.md` (tabel requirement empat kolom, per menu), `id-dan-keterlacakan.md` (ID dan pemetaan ke RTM), `kualitas-requirement.md`, `keluarga-id.md`.
+- ID requirement memakai empat keluarga penuh: `REQ-FUNC/VAL/BR/AUTH-nnn`, nomor satu deret per proyek, modul tidak di ID. `keluarga-id.md` menetapkan batas VAL vs BR (isian dan master statis = VAL; saldo, status, riwayat = BR; keunikan = VAL; efek antar menu = BR; kalimat campuran dipecah).
+- `rtm-test/references/rtm-schema.md`: tabel format ID diselaraskan; ID bermodul ditandai khusus Peternakan.
+- Sumber pola: PRD, FSD, dan RTM proyek Peternakan (SPMS). ID dan hierarki FSD sengaja sama dengan skema `rtm-test` supaya RTM dan UAT turun langsung dari FSD.
+- Orkestrator: Fase 1 sekarang `project-scoping` lalu `prd-fsd`. `project-scoping` menunjuk ke `prd-fsd` setelah brief disetujui.
+- Baris kredit semua skill dinaikkan ke v0.7.0.
+
+## v0.6.0 · 2026-12-17
+- Tambah skill `rtm-test`: testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran. Mode `sync`, `plan`, `write`, `run`, `triage`, `report`, `uat`.
+- `rtm-test/references/`: `rtm-schema.md` (tab, kolom, ID, kolom yang boleh ditulis), `level-strategy.md`, `conventions-to-verify.md`, `env-gotchas.md`, `git-flow.md`.
+- Belum ada: folder `workflows/` dan `templates/` (alur tiap mode masih ringkas di SKILL.md).
+- Baris kredit semua skill dinaikkan ke v0.6.0.
+
 ## v0.5.1 · 2026-12-09
 - `ui-ux`: pisahkan stack. `references/stack.md` jadi indeks stack; isi lama pindah ke `references/stack-laravel-rust-inertia-react.md`. Stack lain mengikuti pola `stack-<nama>.md`.
 

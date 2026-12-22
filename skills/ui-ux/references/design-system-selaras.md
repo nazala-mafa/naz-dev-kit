@@ -2,7 +2,7 @@
 
 **Cakupan: hanya untuk proyek Laravel for Rust (`laravel-rust`) + Inertia + React + TypeScript + Tailwind.** Untuk stack lain (mis. Laravel PHP + Blade), file ini tidak berlaku; ikuti stack.md (indeks stack) dan selera-visual.md saja.
 
-Sumber kebenaran: repo `https://github.com/nazala-mafa/laravel-rust-pos` (branch `0.x`): halaman `resources/js/pages/DesignSystem.tsx` (`/app/desain-sistem`), komponen di `resources/js/components/`, token di `resources/css/app.css`, aturan di `AGENTS.md`. Kalau ada konflik antara file ini dan repo itu, repo menang; perbarui file ini lewat `/naz-dev-kit:improve`.
+Sumber kebenaran: file ini (bersama format-desain-sistem.md). Contoh penerapannya ada di repo `https://github.com/nazala-mafa/laravel-rust-pos` (branch `0.x`): halaman `resources/js/pages/DesignSystem.tsx` (`/app/desain-sistem`), komponen di `resources/js/components/`, token di `resources/css/app.css`. Bila contoh berbeda dari file ini, file ini yang berlaku; perbaikan yang lahir di contoh dibawa ke sini lewat `/naz-dev-kit:improve`. Path komponen di bawah adalah path di dalam proyek yang memakai standar ini.
 
 Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyimpang hanya atas permintaan Naz.
 
@@ -13,12 +13,12 @@ Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyi
 4. **Teks UI bahasa Indonesia**, huruf kapital hanya di awal kata pertama.
 
 ## Fondasi
-- **Warna** (nilai ini adalah profil Selaras dari format-desain-sistem.md; penamaan variabel mengikuti konvensi itu. Repo tetap sumber kebenaran: konvensi baru berlaku untuk proyek/profil baru, dan untuk Selaras setelah repo mengadopsinya). Token Tailwind, tanpa hex liar: primer `teal-700` (#0F766E), primer tua/hover `teal-800`, tint hover/menu aktif `teal-50`, aksen `amber-500` (satu sorotan saja; teks di atasnya #14201F), teks `gray-900`, teks redam `gray-500`, garis `--color-line` (#eceff1), latar `gray-50`, bahaya `red-600`.
+- **Warna** (nilai ini adalah profil Selaras dari format-desain-sistem.md; penamaan variabel mengikuti konvensi itu.). Token Tailwind, tanpa hex liar: primer `teal-700` (#0F766E), primer tua/hover `teal-800`, tint hover/menu aktif `teal-50`, aksen `amber-500` (satu sorotan saja; teks di atasnya #14201F), teks `gray-900`, teks redam `gray-500`, garis `--color-line` (#eceff1), latar `gray-50`, bahaya `red-600`.
 - **Permukaan**: kartu/menu/input pakai `bg-surface`, bukan `bg-white`. Bingkai pakai `border-line` (default border sudah diatur di `@layer base`).
 - **Tipografi**: Instrument Sans. Judul halaman `text-2xl semibold`, judul bagian `text-lg semibold`, isi `text-sm`, label/keterangan `text-xs` abu.
 - **Ikon**: satu set garis lewat `Icon`; warna mengikuti teks.
 - **Mode gelap**: kelas `dark` di `<html>`; palet gray/teal dibalik lewat variabel di `.dark`. Karena itu pakai kelas gray/teal polos, jangan `dark:` per elemen. Komponen baru wajib dicek di kedua mode.
-- **Angka uang**: lewat `formatDecimal` (`lib/number.ts`); dua desimal hanya bila pecahan bukan nol (`1.500` bukan `1.500,00`; `1.500,50` tetap). Simpan/validasi `decimal(12,2)`. Jangan `toLocaleString()` polos.
+- **Angka uang**: lewat `formatDecimal` (`lib/number.ts`); dua desimal hanya bila pecahan bukan nol (`1.500` bukan `1.500,00`; `1.500,50` tetap). Simpan/validasi `decimal(15,2)`. Jangan `toLocaleString()` polos.
 - **Lebar konten** lewat prop `width` pada `AuthLayout`: `sm` 576, `md` 768 (detail), `lg` 1024, `xl` 1280 (form tambah/ubah), `2xl` 1536 (default, tabel). Halaman tidak boleh menambah `mx-auto max-w-*` sendiri; rata kiri.
 - **Hover**: satu standar teal-50 + teks teal-800 lewat utilitas `hover-tint` (tombol/link/menu), `control` (tombol/pemilih berbingkai), `hover-row` (baris tabel, latar saja). Dilarang `hover:bg-gray-*` manual.
 - **Fokus input**: cincin teal tipis (sudah di CSS dasar), bukan outline browser.

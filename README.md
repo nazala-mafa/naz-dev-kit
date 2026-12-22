@@ -20,9 +20,12 @@ for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 .claude-plugin/plugin.json
 skills/
   project-execution/   orkestrator
-  project-scoping/
+  project-ask/         Ask: keputusan fondasi sebelum scoping (docs/fondasi.md)
+  project-scoping/     brief, PRD, FSD (requirement ber-ID)
   ui-ux/
   laravel-backend/
+  project-sqa/         SQA: init RTM dari FSD, testing berbasis RTM, UAT
+  git-convention/      konvensi Git: template branch, commit, PR, issue
 commands/
   mulai-proyek.md
   catat.md
@@ -31,6 +34,13 @@ INBOX.md                   antrean ide perbaikan
 CHANGELOG.md
 CLAUDE.md                  konteks untuk melanjutkan pengembangan
 ```
+
+## Form Ask di situs lokal
+```bash
+python3 scripts/build-docs.py --tambah-proyek NAMA /jalur/ke/proyek   # sekali per proyek
+python3 scripts/build-docs.py --serve                                  # buka http://127.0.0.1:8000/proyek.html
+```
+Form menulis hanya `docs/ask/jawaban.json` di proyek terdaftar. Fondasi dikunci lewat `/naz-dev-kit:project-ask kunci`.
 
 ## Alur improve
 Tangkap dulu, olah belakangan. Jangan edit skill saat sedang mengerjakan proyek.

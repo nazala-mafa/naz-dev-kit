@@ -3,12 +3,12 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin berbasis Laravel for Rust + Inertia React sesuai selera visual dan kemampuan implementasi Naz. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.5.1
+> Skill oleh Naz · naz-dev-kit v0.17.0
 
 # UI/UX ala Naz
 
 ## Sebelum mendesain, baca:
-- **references/design-system-selaras.md**: wajib untuk proyek Laravel for Rust + Inertia React (stack lain: abaikan). Standar desain sistem (token, komponen, pola halaman); sumbernya repo `nazala-mafa/laravel-rust-pos`. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
+- **references/design-system-selaras.md**: wajib untuk proyek Laravel for Rust + Inertia React (stack lain: abaikan). Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran, repo `nazala-mafa/laravel-rust-pos` hanya contoh penerapan. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
 - **references/stack.md**: wajib. Indeks stack; buka file stack proyek (mis. `stack-laravel-rust-inertia-react.md`). Desain harus bisa dibangun dengan kemampuan yang tercantum di sana.
 - **references/format-desain-sistem.md**: wajib. Konvensi variabel palet, profil gaya per proyek, dan personalisasi tampilan oleh pengguna.
 - **references/selera-visual.md**: warna, tipografi, gaya yang disukai dan dihindari.
