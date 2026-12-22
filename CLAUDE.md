@@ -3,6 +3,7 @@
 Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk eksekusi proyek aplikasi.
 
 ## Keputusan yang sudah diambil
+- Dasar plugin (metode, konvensi, nilai bawaan) ada di dalam plugin, tidak bersumber dari luar (repo lain, Drive). Sheet yang dibuat saat mengerjakan proyek boleh.
 - Penamaan: skill dan command TANPA prefix `naz-` (huruf kecil, angka, tanda hubung; tanpa titik). Namespace plugin sudah memberi prefix, jadi dipanggil `/naz-dev-kit:<nama>`, contoh `/naz-dev-kit:ui-ux`, `/naz-dev-kit:catat`. Nama folder = nilai `name` di frontmatter.
 - Tiap skill punya baris kredit di body: `> Skill oleh Naz · naz-dev-kit vX.Y.Z`
 - Arsitektur: skill spesialis per kebutuhan + satu orkestrator tipis. Detail dipecah ke `references/`, bukan ke skill baru.

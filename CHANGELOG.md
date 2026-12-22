@@ -3,6 +3,7 @@
 ## v0.17.0 · 2026-12-23
 - `project-scoping`: `estimasi.md` disusun ulang menjadi tiga lapis (per proyek, per fitur, pemicu tambahan), dengan daftar periksa aktivitas, design system, jenis uji, pihak ketiga, dan pemisahan waktu tunggu. Estimasi memakai effort point, bukan satuan waktu, dengan CRUD dasar (5,5 poin) sebagai acuan dan daftar jenis pekerjaan A1–E6. `estimasi.md` hanya memuat metode hitung (acuan, pengali, buffer menggantikan 20% rata, pekerjaan per proyek). Nilai bawaan sementara ada di `estimasi-nilai-awal.md`; Google Sheet hanya alat hitung opsional.
 - `project-scoping`: langkah estimasi dan template brief disesuaikan.
+- Dasar plugin ada di dalam plugin: `design-system-selaras.md` menjadi sumber kebenaran, repo `laravel-rust-pos` hanya contoh penerapan. Aturan dicatat di `CLAUDE.md`.
 - Baris kredit semua skill dinaikkan ke v0.17.0.
 
 ## v0.16.0 · 2026-12-22
