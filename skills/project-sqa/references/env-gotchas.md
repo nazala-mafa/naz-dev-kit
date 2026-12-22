@@ -1,41 +1,33 @@
-# Jebakan lingkungan test (SPMS: Pest Browser)
+# Jebakan lingkungan test
 
-Berlaku untuk proyek SPMS. Cek dokumentasi test proyek (`documentation/testing/e2e-browser.md`) untuk versi terbaru.
+Berkas ini memuat jebakan yang umum. Yang khusus proyek (setup, versi terkunci, helper, batas server test,
+daftar yang belum dicakup) dibaca dari `CLAUDE.md`/`AGENTS.md` dan dokumentasi test proyek. Jebakan baru yang
+ditemukan diusulkan untuk dicatat di sana, bukan di berkas ini.
 
-## Setup
+## Sebelum menulis test browser
 
-```bash
-composer install
-npm ci
-npx playwright install chromium
-npm run build
-```
-
-- Ubuntu 26.04: `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 npx playwright install chromium`.
-- Versi Playwright dikunci di 1.58.2. Versi 1.60 ke atas keluar sendiri saat dijalankan plugin, jangan dinaikkan tanpa menguji.
-- Database test SQLite `:memory:` (`phpunit.xml`); data disiapkan per test lewat helper di `tests/Pest.php`.
-- Test browser butuh internet: Alpine, Select2, dan SweetAlert2 dimuat dari CDN.
-- Screenshot test gagal ada di `tests/Browser/Screenshots/` (tidak di-commit).
+| Periksa | Contoh |
+|---|---|
+| Cara menyiapkan dan menjalankan test, dari proyek | Install dependency, browser test, build aset |
+| Versi tool yang dikunci tidak dinaikkan tanpa diuji | Versi driver browser |
+| Database test dan cara data disiapkan; tiap test membuat datanya sendiri | Helper atau factory proyek |
+| Ketergantungan jaringan | Aset dari CDN membuat test gagal saat offline |
+| Batasan server test | Batas ukuran body, form `multipart` tidak terbaca |
+| Elemen yang hanya muncul di lingkungan tertentu | Menu tidak dirender saat test, jadi navigasi memakai URL |
 
 ## Menulis test browser
 
-- Tunggu Alpine sebelum mengklik tombol `x-on`: `->assertScript(ALPINE_SIAP)`.
-- Pilih elemen lewat `name`: `byName('items[0][jumlah]')`.
-- Server test plugin tidak membaca form `multipart`. Panggil `e2eUpload()` (middleware `Tests\Support\ParseMultipart`) untuk form multipart, termasuk yang tanpa berkas (mis. edit user).
-- Server test browser membatasi body 128 KB. Uji batas upload (mis. 2 MB) di Feature, bukan browser.
-- Menu sidebar modul tidak muncul saat test (`adminlteConfig()` dilewati di console), jadi navigasi memakai URL.
+- Tunggu aplikasi siap (JavaScript sudah jalan) sebelum mengklik; jangan memakai `sleep` tetap.
+- Pilih elemen lewat atribut yang stabil (`name`, label, `data-testid`), bukan urutan atau kelas CSS.
+- Batas yang tidak bisa ditembus server test diuji di level lebih rendah, mis. batas ukuran unggah.
 
-## Batasan angka
+## Batasan lingkungan
 
-- Di SQLite pembagian bilangan bulat membuat HDP/HHP tampil 0, jadi angkanya tidak bisa diverifikasi di sini. Catat sebagai batasan di Notes, jangan ditandai lulus; verifikasi di MySQL atau manual.
-
-## Yang belum dicakup (per 2026-12-17)
-
-Telur negeri, pindah grading, grinding, karantina, afkir, export/import, dan panel `/admin` (hanya smoke).
-Periksa `documentation/testing/e2e-browser.md` apakah daftar ini masih berlaku sebelum mengandalkannya.
+- Database test bisa berperilaku beda dari produksi, mis. pembagian bilangan bulat di SQLite.
+- Hasil yang tidak bisa diverifikasi di lingkungan test dicatat sebagai batasan di Notes, jangan ditandai lulus; verifikasi di database produksi-setara atau manual.
 
 ## Saat test gagal
 
 1. Baca screenshot dan pesan galat dulu; jangan langsung menambah `sleep`.
-2. Bedakan flaky (CDN, Alpine belum siap) dari gagal sungguhan dengan menjalankan ulang satu test.
+2. Bedakan flaky (jaringan, aplikasi belum siap) dari gagal sungguhan dengan menjalankan ulang satu test.
 3. Jangan mengubah assertion supaya lulus sebelum `triage` mengklasifikasikan penyebabnya.

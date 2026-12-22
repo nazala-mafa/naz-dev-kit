@@ -51,11 +51,11 @@ Urutan nomor mengikuti sidebar aplikasi. Hierarki: Modul (bab) > Menu Group (bil
 (baris requirement).
 
 ```markdown
-### 5.2 Populasi Ayam
+### 5.2 Stok Barang
 <Satu kalimat: menu ini untuk apa.>
 
-- **Alamat:** /kandang/populasi (route kandang.populasi.index)
-- **Hak akses:** kandang.populasi.menu-populasi; aksi: tambah-populasi, edit-populasi, hapus-populasi
+- **Alamat:** /gudang/stok (route gudang.stok.index)
+- **Hak akses:** gudang.stok.menu-stok; aksi: tambah-stok, edit-stok, hapus-stok
 
 **Aturan dan perilaku**
 - <Filter, urutan, pagination bila menyimpang dari Konvensi 2.3>
@@ -67,8 +67,8 @@ Urutan nomor mengikuti sidebar aplikasi. Hierarki: Modul (bab) > Menu Group (bil
 **Requirement**
 | ID | Fitur | Requirement | Prioritas |
 |---|---|---|---|
-| REQ-FUNC-010 | Tambah populasi | Petugas dapat mencatat populasi harian per pipa. | High |
-| REQ-VAL-010 | Satu data per tanggal | Populasi untuk pipa dan tanggal yang sama ditolak dengan pesan di field tanggal. | High |
+| REQ-FUNC-010 | Tambah stok | Petugas dapat mencatat stok harian per rak. | High |
+| REQ-VAL-010 | Satu data per tanggal | Stok untuk rak dan tanggal yang sama ditolak dengan pesan di field tanggal. | High |
 ```
 
 ## Aturan isi

@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.0
+> Skill oleh Naz · naz-dev-kit v0.17.1
 
 # SQA: testing berbasis RTM
 
@@ -56,7 +56,7 @@ skenario, teknik, dan level ditandai `usulan init` sampai Naz menyetujui.
 1. Satu test case, satu test. Beri group `REQ-…` dan `TC-…`.
 2. Assertion harus menutup kolom Test Scenario dan Requirement Description, termasuk konvensi di **conventions-to-verify.md** yang relevan dengan layarnya.
 3. Cek **env-gotchas.md** sebelum menulis test browser.
-4. Test yang butuh data menyiapkannya sendiri lewat helper di `tests/Pest.php`.
+4. Test yang butuh data menyiapkannya sendiri lewat helper atau factory milik proyek.
 
 ### run
 1. Jalankan per group, bukan seluruh suite, kecuali diminta. Feature dan Browser dijalankan terpisah.
@@ -71,7 +71,7 @@ Tiap kegagalan masuk satu dari tiga kelas, dengan bukti:
 ### report
 1. Perbarui Test Case Inventory: Automation Status, Execution Status, Defect ID, Evidence (spec), Cakupan Parsial, Notes.
 2. Tab RTM, Coverage Status, dan Coverage Summary mengikuti lewat rumus. Setelah menulis, baca ulang Coverage Summary untuk memastikan angkanya masuk akal.
-3. Perbarui `documentation/testing/rtm-mapping-tc.md` (di proyek yang memilikinya) dengan status Penuh atau Parsial dan buktinya.
+3. Perbarui dokumen pemetaan RTM ke test (bila proyek memilikinya) dengan status Penuh atau Parsial dan buktinya.
 4. Perbaikan OQ dicatat di kolom Status perbaikan tab Open Questions & Gaps, lengkap dengan tanggal dan commit.
 5. Tutup dengan tabel gerbang Fase 4 (kriteria, nilai, lulus atau tidak) sesuai berkas gerbang-fase-4.md milik skill project-execution. Angka dibaca dari Sheet, tidak dihitung dari ingatan.
 
@@ -89,6 +89,6 @@ Lihat **references/git-flow.md**: satu branch per paket pekerjaan, satu commit p
 - `references/rtm-init.md`: membangun RTM dari FSD (mode `init`)
 - `references/rtm-schema.md`: tab dan kolom RTM, format ID, nilai status, kolom yang boleh ditulis
 - `references/level-strategy.md`: level test, tool, lokasi file, perintah
-- `references/conventions-to-verify.md`: konvensi aplikasi yang ikut diuji
-- `references/env-gotchas.md`: jebakan lingkungan test (SPMS: Pest Browser)
+- `references/conventions-to-verify.md`: butir konvensi yang ikut diuji (nilainya dari proyek)
+- `references/env-gotchas.md`: jebakan umum lingkungan test (yang khusus proyek dari dokumentasi proyek)
 - `references/git-flow.md`: branch, commit, PR, template OQ

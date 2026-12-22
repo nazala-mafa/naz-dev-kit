@@ -7,7 +7,7 @@ Skill hanya melakukan langkah Git bila Naz memintanya. Aturan umum branch, commi
 - Satu branch baru per paket pekerjaan (mis. `test/rtm-tc-feature`, `fix/rtm-open-questions`). Jangan bekerja di `master`.
 - **Satu item, satu commit**: satu OQ atau satu test case per commit, supaya bisa ditinjau dan dibatalkan sendiri.
 - Format pesan, Bahasa Indonesia, huruf kecil setelah tipe:
-  - `fix(OQ-27): validasi isian dan berkas logo di Setting General`
+  - `fix(OQ-27): validasi ukuran dan tipe berkas unggahan`
   - `test(RTM): test Feature untuk test case level Unit / Feature dan API`
   - `test(e2e): lengkapi assertion RTM yang masih parsial`
   - `docs: sinkronkan pemetaan RTM dengan test terbaru`
@@ -17,7 +17,7 @@ Skill hanya melakukan langkah Git bila Naz memintanya. Aturan umum branch, commi
 
 ## Pull request
 
-- Target branch sesuai instruksi Naz (di SPMS: `dev`; deployment berjalan dari `master`).
+- Target branch sesuai instruksi Naz atau konvensi repo. Tidak jelas: tanya.
 - Siapkan **dua versi ringkasan**:
   1. Versi RTM/OQ: daftar OQ atau TC yang ditutup, status, dan yang masih parsial.
   2. Versi changelog singkat: perubahan yang terlihat pengguna.
