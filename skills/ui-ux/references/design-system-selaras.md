@@ -18,7 +18,7 @@ Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyi
 - **Tipografi**: Instrument Sans. Judul halaman `text-2xl semibold`, judul bagian `text-lg semibold`, isi `text-sm`, label/keterangan `text-xs` abu.
 - **Ikon**: satu set garis lewat `Icon`; warna mengikuti teks.
 - **Mode gelap**: kelas `dark` di `<html>`; palet gray/teal dibalik lewat variabel di `.dark`. Karena itu pakai kelas gray/teal polos, jangan `dark:` per elemen. Komponen baru wajib dicek di kedua mode.
-- **Angka uang**: lewat `formatDecimal` (`lib/number.ts`); dua desimal hanya bila pecahan bukan nol (`1.500` bukan `1.500,00`; `1.500,50` tetap). Simpan/validasi `decimal(12,2)`. Jangan `toLocaleString()` polos.
+- **Angka uang**: lewat `formatDecimal` (`lib/number.ts`); dua desimal hanya bila pecahan bukan nol (`1.500` bukan `1.500,00`; `1.500,50` tetap). Simpan/validasi `decimal(15,2)`. Jangan `toLocaleString()` polos.
 - **Lebar konten** lewat prop `width` pada `AuthLayout`: `sm` 576, `md` 768 (detail), `lg` 1024, `xl` 1280 (form tambah/ubah), `2xl` 1536 (default, tabel). Halaman tidak boleh menambah `mx-auto max-w-*` sendiri; rata kiri.
 - **Hover**: satu standar teal-50 + teks teal-800 lewat utilitas `hover-tint` (tombol/link/menu), `control` (tombol/pemilih berbingkai), `hover-row` (baris tabel, latar saja). Dilarang `hover:bg-gray-*` manual.
 - **Fokus input**: cincin teal tipis (sudah di CSS dasar), bukan outline browser.

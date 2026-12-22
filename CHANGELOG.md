@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.0 · 2026-12-22
+- `laravel-backend`: `konvensi.md` dibuat agnostik bahasa/framework. Penerapan dan cek sebelum selesai dipisah ke `stack-laravel-php.md` dan `stack-laravel-rust.md`.
+- Uang menjadi `decimal(15,2)` (sebelumnya integer rupiah di konvensi, `decimal(12,2)` di design system). Transaksi tidak dihapus, pakai status batal/void.
+- Konvensi plugin: pola proyek yang bertentangan harus dikonfirmasi, tidak diikuti atau ditimpa otomatis. Keputusan dicatat di `docs/konvensi-proyek.md` proyek.
+- `laravel-backend`: panduan baru `references/cek-gap.md`, dengan ukuran dampak migrasi (kecil/sedang/besar) dan pilihan proyek, plugin untuk kode baru, atau plugin beserta migrasi.
+- Baris kredit semua skill dinaikkan ke v0.16.0.
+
 ## v0.15.0 · 2026-12-22
 - Form Ask di situs lokal: bagian pertanyaan kini berupa tab (bukan collapsible). Tiap tombol tab menampilkan indikator `terjawab/total` (status dijawab atau default, pertanyaan bersyarat yang tersembunyi tidak dihitung) dan berubah hijau saat lengkap.
 - Daftar proyek dan detail proyek menampilkan full path folder proyek (`path` di `/api/proyek` dan `/api/pertanyaan`).

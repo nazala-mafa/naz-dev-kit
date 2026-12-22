@@ -19,7 +19,7 @@ Plugin ini kelihatan rumit karena isinya banyak, tetapi pemakaiannya tiga jalur.
 | Mendokumentasikan aplikasi yang sudah jadi | `project-scoping` | `asbuilt` |
 | Requirement berubah | `project-scoping` | `revisi`, lalu `cek` |
 | Desain layar, alur, komponen | `ui-ux` | Alur kerja di SKILL.md |
-| Fitur backend Laravel | `laravel-backend` | `references/konvensi.md` |
+| Fitur backend Laravel | `laravel-backend` | `references/konvensi.md`, `references/stack-*.md` |
 | RTM dari FSD | `project-sqa` | `init` |
 | Test per requirement | `project-sqa` | `sync`, `plan`, `write`, `run` |
 | Test gagal | `project-sqa` | `triage`, lalu `report` |

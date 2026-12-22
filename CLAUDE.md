@@ -8,6 +8,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - Arsitektur: skill spesialis per kebutuhan + satu orkestrator tipis. Detail dipecah ke `references/`, bukan ke skill baru.
 - Orkestrator hanya menyebut nama skill lain, tidak menyalin isinya.
 - Sikap kerja (kritis, bukan yes-man, beri rekomendasi) hanya hidup di `hooks/sikap-kerja.md`, disuntikkan hook SessionStart. Jangan salin ke SKILL.md.
+- Konflik konvensi proyek vs plugin: konfirmasi dulu, catat di `docs/konvensi-proyek.md` proyek. Aturannya di `hooks/sikap-kerja.md`; panduan cek gap backend di `laravel-backend/references/cek-gap.md`.
 - Improvement lewat INBOX.md → /naz-dev-kit:improve, tidak mengedit skill langsung saat sedang mengerjakan proyek.
 
 ## Isi

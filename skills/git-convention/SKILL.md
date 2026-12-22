@@ -3,13 +3,14 @@ name: git-convention
 description: Konvensi dan template Git ala Naz: nama branch, judul commit, pesan commit lengkap, pull request, dan issue. Gunakan saat diminta membuat atau menamai branch, menulis atau memperbaiki pesan commit, menyiapkan PR atau issue, atau merapikan riwayat Git sebelum diserahkan.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.15.0
+> Skill oleh Naz · naz-dev-kit v0.16.0
 
 # Konvensi Git
 
 Satu pola untuk semua proyek supaya riwayat terbaca tanpa konteks. Keluaran utama tiap mode adalah
 **teks** (nama, judul, pesan, deskripsi). Perintah Git atau `gh` dijalankan hanya bila diminta. Repo yang
-sudah punya pola sendiri yang konsisten: ikuti, dan sebut perbedaannya.
+punya pola berbeda: konfirmasi dulu, lalu catat di `docs/konvensi-proyek.md` (keputusan yang sudah
+tercatat langsung dipakai).
 
 ## Aturan keras
 
