@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.15.0 · 2026-12-22
+- Form Ask di situs lokal: bagian pertanyaan kini berupa tab (bukan collapsible). Tiap tombol tab menampilkan indikator `terjawab/total` (status dijawab atau default, pertanyaan bersyarat yang tersembunyi tidak dihitung) dan berubah hijau saat lengkap.
+- Daftar proyek dan detail proyek menampilkan full path folder proyek (`path` di `/api/proyek` dan `/api/pertanyaan`).
+- Baris kredit semua skill dinaikkan ke v0.15.0.
+
 ## v0.14.0 · 2026-12-20
 - `project-ask`: pertanyaan dipisah dua ranah lewat field `ranah` di `pertanyaan.json`. **non-bisnis** (26 pertanyaan: stack, lingkungan, login, hosting, uji, tampilan, proses) ditanyakan di awal dan menjadi syarat Gerbang 0. **bisnis** (21 pertanyaan: jenis, skala, surface, tenancy, peran, integrasi, UAT, batas, dan semua soal data: data sensitif, audit, migrasi, impor-ekspor, data kritis, aturan hapus, unggah berkas) ditanyakan setelah Gerbang 0 lewat mode baru `bisnis`, dipanggil di awal `project-scoping brief`.
 - FND-01 dipersempit jadi nama proyek; masalah bisnis pindah ke FND-47 (bisnis).

@@ -196,6 +196,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--pri);backgr
 .btn:hover{border-color:var(--pri)}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn[disabled]{opacity:.5;cursor:default}
 .badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);margin-right:4px;color:var(--mut)}
 .badge.inti{border-color:var(--pri);color:var(--pri)}.badge.st-dijawab,.badge.st-default{background:var(--tint);color:var(--pri);border-color:var(--pri)}.badge.st-ditunda{color:#b45309;border-color:#b45309}
+.path{display:block;font-size:12px;color:var(--mut);word-break:break-all;background:none;padding:0}p>.path{display:inline}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tab{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:6px 12px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer}.tab:hover{border-color:var(--pri)}.tab.on{background:var(--pri);border-color:var(--pri);color:#fff}.tab .cnt{font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--line);color:var(--mut)}.tab.done .cnt{background:var(--tint);color:var(--pri)}.tab.on .cnt{background:rgba(255,255,255,.25);color:#fff}.tabpanel[hidden]{display:none}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--pri)}
 .lock{border:1px solid var(--pri);background:var(--tint);border-radius:10px;padding:8px 12px;margin:10px 0}
 @media(max-width:800px){body{display:block}aside{position:static;width:auto;height:auto;border:0}main{padding:20px}}
@@ -388,7 +390,8 @@ def cek_nilai(q, nilai):
 def api_proyek():
     pq = json.loads(read(PERTANYAAN))["pertanyaan"]
     hasil = []
-    for nama in sorted(load_registry()):
+    reg = load_registry()
+    for nama in sorted(reg):
         root = proyek_root(nama)
         if not root:
             hasil.append({"nama": nama, "ada": False})
@@ -417,6 +420,8 @@ def api_proyek():
                       "bisnis_lain_total": len(lain_b),
                       "lain_ditangani": sum(1 for q in lain if (j.get(q["id"]) or {}).get("status") in STATUS_OK),
                       "lain_total": len(lain)})
+    for h in hasil:
+        h["path"] = str(reg[h["nama"]])
     return {"proyek": hasil}
 
 def api_pertanyaan(nama):
@@ -425,7 +430,7 @@ def api_pertanyaan(nama):
         raise ApiError(404, "Proyek tidak terdaftar atau foldernya tidak ada")
     d, rev = baca_jawaban(root, nama)
     pq = json.loads(read(PERTANYAAN))
-    return {"proyek": nama, "bagian": pq["bagian"], "pertanyaan": pq["pertanyaan"],
+    return {"proyek": nama, "path": str(root), "bagian": pq["bagian"], "pertanyaan": pq["pertanyaan"],
             "jawaban": d["jawaban"], "rev": rev, "terkunci": d.get("terkunci"),
             "terkunci_bisnis": d.get("terkunci_bisnis")}
 
@@ -496,10 +501,10 @@ async function daftar(){
  }catch(e){root.replaceChildren(el('p',{class:'msg err',text:e.message}))}}
 
 function kartu(p){
- if(!p.ada)return el('div',{class:'card'},el('b',{text:p.nama}),el('span',{text:'Folder tidak ditemukan. Perbarui lewat --tambah-proyek.'}));
- if(p.galat)return el('div',{class:'card'},el('b',{text:p.nama}),el('span',{class:'msg err',text:p.galat}));
+ if(!p.ada)return el('div',{class:'card'},el('b',{text:p.nama}),el('code',{class:'path',text:p.path}),el('span',{text:'Folder tidak ditemukan. Perbarui lewat --tambah-proyek.'}));
+ if(p.galat)return el('div',{class:'card'},el('b',{text:p.nama}),el('code',{class:'path',text:p.path}),el('span',{class:'msg err',text:p.galat}));
  const pct=Math.round(100*p.inti_selesai/Math.max(1,p.inti_total));
- return el('a',{class:'card',href:'#'+encodeURIComponent(p.nama)},el('b',{text:p.nama}),
+ return el('a',{class:'card',href:'#'+encodeURIComponent(p.nama)},el('b',{text:p.nama}),el('code',{class:'path',text:p.path}),
   el('span',{text:'Fase aktif: '+(p.fase||'belum ada docs/status.md')+(p.terkunci?' · fondasi terkunci '+p.terkunci:'')}),
   el('span',{text:'Non-bisnis: inti '+p.inti_selesai+'/'+p.inti_total+' · lainnya '+p.lain_ditangani+'/'+p.lain_total}),
   el('span',{text:'Bisnis (saat brief): inti '+p.bisnis_inti_selesai+'/'+p.bisnis_inti_total+' · lainnya '+p.bisnis_lain_ditangani+'/'+p.bisnis_lain_total+(p.terkunci_bisnis?' · terkunci '+p.terkunci_bisnis:'')}),
@@ -513,14 +518,20 @@ async function formProyek(nama){
  const head=el('div',{});const prog=el('div',{});const blok={};
  const body=el('div',{});
  const RANAH=[['non-bisnis','Teknis dan proses (ditanyakan di awal, Fase 0)'],['bisnis','Bisnis dan data (ditanyakan setelah fondasi terkunci, saat brief)']];
+ S.tabs=[];let aktif=null;
+ const pilih=t=>{aktif=t.kunci;for(const x of S.tabs){const on=x.kunci===aktif;x.btn.classList.toggle('on',on);x.btn.setAttribute('aria-selected',on);x.panel.hidden=!on}};
  for(const [rn,jr] of RANAH){
-  body.append(el('h3',{class:'ranah',text:jr}));
+  const bar=el('div',{class:'tabs',role:'tablist'});const panels=el('div',{});
   for(const b of S.bagian){const qs=S.pertanyaan.filter(q=>q.bagian===b.id&&q.ranah===rn);if(!qs.length)continue;
-   body.append(el('details',{open:rn==='non-bisnis'},el('summary',{},el('b',{text:b.judul})),qs.map(q=>(blok[q.id]=buat(q)).node)))}}
- root.replaceChildren(el('p',{},el('a',{href:'#',text:'← Daftar proyek'})),el('h2',{text:nama}),head,prog,body);
+   const t={kunci:rn+'/'+b.id,qs,judul:b.judul};
+   t.cnt=el('span',{class:'cnt'});t.btn=el('button',{type:'button',class:'tab',role:'tab',onclick:()=>pilih(t)},el('span',{text:b.judul}),t.cnt);
+   t.panel=el('div',{class:'tabpanel',role:'tabpanel',hidden:true},qs.map(q=>(blok[q.id]=buat(q)).node));
+   bar.append(t.btn);panels.append(t.panel);S.tabs.push(t);if(!aktif)aktif=t.kunci}
+  body.append(el('h3',{class:'ranah',text:jr}),bar,panels)}
+ root.replaceChildren(el('p',{},el('a',{href:'#',text:'← Daftar proyek'})),el('h2',{text:nama}),el('p',{},el('code',{class:'path',text:S.path})),head,prog,body);
  head.append(S.terkunci?el('div',{class:'lock',text:'Fondasi non-bisnis terkunci pada '+S.terkunci+'. Bagian itu hanya-baca. Ubah lewat /naz-dev-kit:project-ask revisi.'}):'',
   S.terkunci_bisnis?el('div',{class:'lock',text:'Bagian bisnis terkunci pada '+S.terkunci_bisnis+'. Ubah lewat /naz-dev-kit:project-ask revisi.'}):'');
- S.blok=blok;S.prog=prog;terapkan()}
+ S.blok=blok;S.prog=prog;terapkan();pilih(S.tabs.find(x=>x.kunci===aktif)||S.tabs[0])}
 
 function berlakuQ(q){const k=q.kondisi;if(!k)return true;const a=S.jawaban[k.id];return !!a&&a.nilai!=null&&a.nilai!==k.bukan}
 function terapkan(){
@@ -528,6 +539,8 @@ function terapkan(){
  for(const q of S.pertanyaan){const ok=berlakuQ(q);S.blok[q.id].node.hidden=!ok;if(!ok)continue;
   const st=(S.jawaban[q.id]||{}).status;const t=T[q.ranah];
   if(q.inti){t[0]++;if(st==='dijawab'||st==='ditunda')t[1]++}else{t[2]++;if(st)t[3]++}}
+ for(const t of S.tabs){let n=0,ok=0;for(const q of t.qs){if(!berlakuQ(q))continue;n++;const st=(S.jawaban[q.id]||{}).status;if(st==='dijawab'||st==='default')ok++}
+  t.cnt.textContent=ok+'/'+n;t.btn.classList.toggle('done',n>0&&ok===n)}
  const unit=(rn,judul,aksi)=>{const [inti,intiOk,lain,lainOk]=T[rn];const pct=Math.round(100*intiOk/Math.max(1,inti));
   return el('div',{},el('b',{text:judul}),el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})),
    el('p',{class:'mut',text:'Pertanyaan inti '+intiOk+'/'+inti+' · lainnya ditangani '+lainOk+'/'+lain+' (sisanya memakai default saat dikunci).'}),

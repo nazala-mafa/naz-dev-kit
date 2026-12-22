@@ -3,7 +3,7 @@ name: project-scoping
 description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi ala Naz, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.14.0
+> Skill oleh Naz · naz-dev-kit v0.15.0
 
 # Scoping Proyek: brief, PRD, FSD
 
