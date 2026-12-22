@@ -22,6 +22,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 
 ## Yang masih harus dikerjakan
 - Isi semua bagian bertanda `TODO Naz`, mulai dari `ui-ux/references/selera-visual.md` dan `stack.md`
+- Buat Google Sheet estimasi dari `project-scoping/references/estimasi-nilai-awal.md` (metode di `estimasi.md`); sheet hanya alat hitung, nilai tetap bersumber di plugin
 - Uji triggering tiap skill dengan beberapa contoh permintaan
 - Naikkan `version` di `.claude-plugin/plugin.json` dan baris kredit setiap ada perubahan berarti
 

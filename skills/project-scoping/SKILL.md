@@ -3,7 +3,7 @@ name: project-scoping
 description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi ala Naz, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.16.0
+> Skill oleh Naz · naz-dev-kit v0.17.0
 
 # Scoping Proyek: brief, PRD, FSD
 
@@ -46,7 +46,7 @@ Tanpa argumen: cek `docs/`, lalu tawarkan mode yang paling mungkin berikutnya.
 ### brief
 1. **Gali kebutuhan.** Baca `docs/fondasi.md` bila ada (dari `project-ask`). Bila pertanyaan ranah bisnis belum terjawab (termasuk semua soal data), jalankan `project-ask bisnis` dulu. Jangan tanyakan ulang yang sudah terjawab. Tanyakan maksimal 5 pertanyaan terpenting sekaligus: masalah bisnis klien, pengguna, fitur wajib, tenggat, anggaran.
 2. **Pecah fitur** jadi Wajib (MVP), Penting (bisa menyusul), Nanti (ide tambahan).
-3. **Estimasi** per fitur dalam hari kerja dengan references/estimasi.md, tambah buffer 20%.
+3. **Estimasi** dengan references/estimasi.md: item per proyek, per fitur, dan pemicu tambahan, dalam effort point (bukan satuan waktu), dengan pengali dan buffer per fitur. Waktu tunggu dicatat terpisah.
 4. **Tulis** ke `docs/brief.md` dengan references/template-brief.md.
 
 ### prd

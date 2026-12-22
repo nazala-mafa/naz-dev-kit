@@ -3,7 +3,7 @@ name: project-ask
 description: Mengumpulkan keputusan fondasi proyek aplikasi dalam dua ranah, yaitu non-bisnis (stack, lingkungan, login, hosting, pengujian; ditanyakan di awal) dan bisnis (jenis aplikasi, surface, tenancy, semua soal data, integrasi; ditanyakan saat brief), lalu mengunci hasilnya di docs/fondasi.md. Gunakan saat proyek baru dimulai (Fase 0), saat brief perlu pertanyaan bisnis, saat keputusan fondasi berubah, atau saat diminta "tanya dulu proyeknya seperti apa".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.16.0
+> Skill oleh Naz · naz-dev-kit v0.17.0
 
 # Ask: keputusan fondasi
 
