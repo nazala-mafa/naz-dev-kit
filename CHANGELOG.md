@@ -5,6 +5,7 @@
 - Stack dipilih per proyek: FND-13 tidak lagi punya default, dengan opsi Laravel for Rust, Laravel (PHP), atau lainnya. Frontend lain dicatat di `docs/stack-ui.md` proyek.
 - `ui-ux`: panduan UI berlaku untuk Inertia React TypeScript apa pun bahasa backend-nya; file stack menjadi `stack-inertia-react.md`. FND-13 menambah opsi Golang.
 - `project-ask`: default uang (FND-16) menjadi `decimal(15,2)`, selaras dengan konvensi backend.
+- `project-scoping`: estimasi memuat hitungan relasi, SSO menurut jenis (A8-A10), daftar integrasi yang ditanyakan, dan desain UI sebagai jenis pekerjaan tersendiri (G1). Bagian "Poin per proyek" yang tertulis ganda dihapus.
 - `ui-ux`: `design-system-selaras.md` diganti nama menjadi `ui-design-system-selaras.md`.
 - Penanda `TODO Naz` menjadi `TODO`.
 - Baris kredit semua skill dinaikkan ke v0.18.0.

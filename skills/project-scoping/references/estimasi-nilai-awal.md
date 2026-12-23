@@ -54,6 +54,10 @@ Semua nilai selain CRUD acuan adalah tebakan awal.
 | F5 | Barcode atau QR | buat, cetak, pindai | 8 |
 | F6 | Halaman publik | per halaman statis atau landing | 4 |
 | F7 | Dasar multi-tenant | isolasi data, pindah tenant, undangan | 30 |
+| A8 | SSO OAuth/OIDC | per penyedia: alur login, tautkan akun, gagal login | 6 |
+| A9 | SSO SAML | per penyedia: metadata, sertifikat, pemetaan atribut, uji dengan pihak IdP | 13 |
+| A10 | Login LDAP atau Active Directory | koneksi, pemetaan grup ke role | 10 |
+| G1 | Desain layar khusus | per layar, termasuk state kosong, loading, dan error | 3 |
 
 E5 dan E6 dihitung sebagai pekerjaan per proyek.
 
@@ -66,6 +70,7 @@ Tambahan **dijumlahkan**, bukan dikalikan berantai. Bulatkan hasil ke 0,5. Nilai
 | Tambahan | Nilai | Jangan dipakai pada |
 |---|---|---|
 | Field banyak, per kelipatan 5 di atas 5 field | +0,2 | |
+| Relasi, per relasi setelah yang pertama | +0,15 | B1 (tanpa relasi) |
 | Hak akses per data (hanya milik atau cabang sendiri) | +0,3 | A5 |
 | Perhitungan uang atau stok | +0,3 | C1–C4, E2 (sudah termasuk) |
 | System/E2E browser | +0,3 | |
@@ -81,11 +86,11 @@ Tambahan **dijumlahkan**, bukan dikalikan berantai. Bulatkan hasil ke 0,5. Nilai
 | Sebagian baru | 25% |
 | Belum pernah, pihak ketiga satu arah, atau kebutuhan kabur | 40% |
 
-Desain layar tidak masuk pengali: layar yang mengikuti pola design system 0 poin, layar dengan desain khusus
-+3 poin per layar.
+Desain layar tidak masuk poin fitur. Layar yang mengikuti pola design system 0 poin; layar khusus memakai G1,
+ditulis di baris sendiri: `poin desain = jumlah layar x G1 x (1 + buffer fitur asalnya)`.
 
 ## Poin per proyek
-Dihitung setelah total poin fitur (**F**, sudah termasuk pengali dan buffer). Nilai sementara.
+Dihitung setelah total poin fitur (**F**, sudah termasuk pengali dan buffer) dan total desain khusus (**D**). Nilai sementara.
 
 | Item | Rumus poin |
 |---|---|
@@ -96,9 +101,9 @@ Dihitung setelah total poin fitur (**F**, sudah termasuk pengali dan buffer). Ni
 | FSD | 1,5 per menu |
 | Design system | S 3, M 8, L 30 |
 | Setup proyek (E5) | 6 |
-| Komunikasi dan demo | 10% x F |
-| UAT, perbaikan, dan regresi | 10% x F, minimal 8 |
-| Pengguna kurang akrab dengan aplikasi | tambah 5% x F |
+| Komunikasi dan demo | 10% x (F + D) |
+| UAT, perbaikan, dan regresi | 10% x (F + D), minimal 8 |
+| Pengguna kurang akrab dengan aplikasi | tambah 5% x (F + D) |
 | Deploy pertama (E6) | 8 |
 | Data awal | 3 |
 | Pelatihan | 5 per peran yang dilatih |
@@ -107,7 +112,7 @@ Dihitung setelah total poin fitur (**F**, sudah termasuk pengali dan buffer). Ni
 Impor data lama memakai E4. Item yang tidak berlaku tidak dihitung.
 
 ## Contoh
-Aplikasi stok kecil, 2 peran, 10 menu, tanpa pihak ketiga.
+Aplikasi stok kecil, 2 peran, 10 menu, tanpa pihak ketiga, tanpa desain khusus (D = 0).
 
 | Fitur | Hitungan | Poin |
 |---|---|---|
@@ -130,25 +135,3 @@ Aplikasi stok kecil, 2 peran, 10 menu, tanpa pihak ketiga.
 | **Jumlah** | **89** |
 
 **Total proyek: 190 poin.** Waktu tunggu dicatat terpisah.
-
-## Poin per proyek
-Dihitung setelah total poin fitur (**F**, sudah termasuk pengali dan buffer). Nilai sementara.
-
-| Item | Rumus poin |
-|---|---|
-| Discovery | 5 + 3 per peran pengguna |
-| Riset lapangan | 8 per kunjungan |
-| Brief | 5 |
-| PRD | 8 |
-| FSD | 1,5 per menu |
-| Design system | S 3, M 8, L 30 |
-| Setup proyek (E5) | 6 |
-| Komunikasi dan demo | 10% x F |
-| UAT, perbaikan, dan regresi | 10% x F, minimal 8 |
-| Pengguna kurang akrab dengan aplikasi | tambah 5% x F |
-| Deploy pertama (E6) | 8 |
-| Data awal | 3 |
-| Pelatihan | 5 per peran yang dilatih |
-| Panduan pengguna | 1 per menu |
-
-Impor data lama memakai E4. Item yang tidak berlaku tidak dihitung.

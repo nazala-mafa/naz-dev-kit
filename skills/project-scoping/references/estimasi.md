@@ -63,6 +63,19 @@ Periksa keduanya:
 - **Teknis:** autentikasi, callback/webhook, penanganan gagal, rekonsiliasi.
 - **Pengurus:** developer atau klien; tulis sebagai asumsi di brief.
 
+### Daftar integrasi yang ditanyakan
+Tanyakan per kategori, lalu tulis yang dipakai berikut nama penyedianya di brief.
+
+| Kategori | Contoh |
+|---|---|
+| Pembayaran | payment gateway, transfer bank, QRIS |
+| Pesan | email, WhatsApp, SMS, push notification |
+| Login | Google, Microsoft, SSO kantor |
+| Logistik dan peta | ongkir, kurir, geolokasi |
+| Pajak dan akuntansi | faktur pajak, software akuntansi |
+| Berkas dan AI | penyimpanan cloud, OCR, model AI |
+| Sistem milik klien | aplikasi lama, ERP, perangkat (printer, pemindai) |
+
 ## Aturan
 
 - **Poin dipisah dari waktu tunggu** (verifikasi akun, jawaban klien). Waktu tunggu masuk jadwal, bukan poin.
@@ -86,22 +99,34 @@ Sudah termasuk validasi, hak akses dasar, Feature test, dan tinjauan. Belum term
 dan komunikasi. Jenis pekerjaan lain diberi poin relatif terhadap acuan ini; entitas yang hanya butuh sebagian
 operasi dihitung per operasi.
 
+### Relasi
+Hitung berapa relasi yang dibutuhkan fitur: data lain yang harus dipilih, ditampilkan, atau dijaga
+konsistensinya. Jenis pekerjaan berelasi sudah memuat satu relasi; tiap relasi berikutnya menambah pengali.
+
+### Autentikasi
+Login biasa dan SSO dihitung terpisah. Untuk SSO, catat jenisnya (OAuth/OIDC, SAML, atau LDAP) dan jumlah
+penyedianya, karena masing-masing dihitung sendiri.
+
+### Desain UI
+Jenis pekerjaan tersendiri, tidak masuk poin fitur. Layar yang mengikuti pola design system 0 poin; layar
+dengan desain khusus dihitung per layar, ditulis sebagai baris sendiri yang menyebut fitur asalnya supaya
+harga per fitur tetap bisa dijumlahkan.
+
 ### Per fitur
-`poin fitur = (poin dasar x (1 + jumlah tambahan) + poin desain khusus) x (1 + buffer)`
+`poin fitur = poin dasar x (1 + jumlah tambahan) x (1 + buffer)`
 
 - Tambahan **dijumlahkan**, tidak dikalikan berantai. Bulatkan hasil ke 0,5.
-- Pemicu tambahan: field banyak, hak akses per data, perhitungan uang atau stok, System/E2E, multi-tenant,
+- Pemicu tambahan: field banyak, relasi lebih dari satu, hak akses per data, perhitungan uang atau stok, System/E2E, multi-tenant,
   mobile atau perangkat tertentu, performa, pihak ketiga dua arah atau satu arah.
 - Jangan hitung tambahan yang sudah termasuk di poin dasar (mis. perhitungan uang pada transaksi stok).
 - Buffer satu per fitur, menurut ketidakpastian: sudah pernah dikerjakan; sebagian baru; atau belum pernah,
   pihak ketiga satu arah, atau kebutuhan kabur.
-- Desain layar yang mengikuti pola design system tidak menambah poin; desain khusus dihitung per layar.
 
 ### Per proyek
-`total = F + poin proyek`, dengan **F** = jumlah semua poin fitur.
+`total = F + D + poin proyek`, dengan **F** = jumlah semua poin fitur dan **D** = jumlah semua poin desain khusus.
 
 Tiap item proyek dihitung dari pemicunya: per peran (discovery, pelatihan), per kunjungan (riset lapangan),
-per menu (FSD, panduan), persentase dari F (komunikasi, UAT), atau tetap (brief, PRD, design system, setup,
+per menu (FSD, panduan), persentase dari F + D (komunikasi, UAT), atau tetap (brief, PRD, design system, setup,
 deploy, data awal). Item yang tidak berlaku tidak dihitung.
 
 ## Nilai dan Google Sheet
