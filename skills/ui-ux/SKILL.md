@@ -1,15 +1,15 @@
 ---
 name: ui-ux
-description: Merancang UI/UX aplikasi admin berbasis Laravel for Rust + Inertia React sesuai selera visual dan kemampuan implementasi Naz. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
+description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang dipilih proyek. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.1
+> Skill oleh Naz · naz-dev-kit v0.17.2
 
-# UI/UX ala Naz
+# UI/UX
 
 ## Sebelum mendesain, baca:
-- **references/design-system-selaras.md**: wajib untuk proyek Laravel for Rust + Inertia React (stack lain: abaikan). Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran, repo `nazala-mafa/laravel-rust-pos` hanya contoh penerapan. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
-- **references/stack.md**: wajib. Indeks stack; buka file stack proyek (mis. `stack-laravel-rust-inertia-react.md`). Desain harus bisa dibangun dengan kemampuan yang tercantum di sana.
+- **references/design-system-selaras.md**: wajib untuk proyek Laravel for Rust + Inertia React (stack lain: abaikan). Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
+- **references/stack.md**: wajib. Indeks stack; pakai stack yang dipilih proyek (`docs/fondasi.md`, FND-13). Desain harus bisa dibangun dengan kemampuan yang tercantum di sana.
 - **references/format-desain-sistem.md**: wajib. Konvensi variabel palet, profil gaya per proyek, dan personalisasi tampilan oleh pengguna.
 - **references/selera-visual.md**: warna, tipografi, gaya yang disukai dan dihindari.
 - **references/komponen.md**: saat membuat tombol, form, tabel, card, navigasi.
@@ -23,7 +23,7 @@ description: Merancang UI/UX aplikasi admin berbasis Laravel for Rust + Inertia 
 3. **Desktop-first untuk aplikasi admin** (tabel lebar, form dua panel); pastikan tetap terpakai di layar sempit. Mobile-first hanya untuk aplikasi yang memang dipakai di ponsel (mis. halaman publik, aplikasi pelanggan).
 4. **Lengkapi semua state**: kosong, loading, error, sukses.
 5. **Pakai komponen standar.** Tabel, select, judul halaman, form, toast, dan hover mengikuti design-system-selaras.md. Elemen baru berarti komponen baru plus contohnya di halaman Desain Sistem.
-6. **Output** berupa kode yang langsung bisa dipakai di stack Naz (lihat file stack proyek), bukan sekadar deskripsi.
+6. **Output** berupa kode yang langsung bisa dipakai di stack proyek (lihat file stack proyek), bukan sekadar deskripsi.
 
 ## Prinsip
 

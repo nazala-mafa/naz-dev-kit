@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.1
+> Skill oleh Naz · naz-dev-kit v0.17.2
 
 # SQA: testing berbasis RTM
 
@@ -16,7 +16,7 @@ Baca **references/rtm-schema.md** dan **references/level-strategy.md** sebelum m
 ## Aturan keras
 
 - Jangan install paket atau ubah konfigurasi tanpa persetujuan. Audit dulu, laporkan, tanya, baru pasang satu per satu dan verifikasi tiap langkah.
-- Jangan memutuskan arah sebuah OQ. Skill mengusulkan, Naz memutuskan.
+- Jangan memutuskan arah sebuah OQ. Skill mengusulkan, pengguna memutuskan.
 - Jangan menandai Penuh (Covered) kalau assertion belum menutup seluruh skenario test case. Tandai Parsial dan isi kolom Cakupan Parsial.
 - Jangan commit, push, atau membuat PR tanpa diminta.
 - Tulis balik ke Sheet hanya ke kolom yang boleh ditulis (lihat rtm-schema.md). Kolom berumus tidak disentuh.
@@ -39,8 +39,8 @@ Tanpa argumen, jalankan `sync` lalu tawarkan langkah berikutnya. Proyek yang bel
 
 ### init
 Hanya bila RTM belum ada dan FSD sudah disetujui. Detail langkah, pemetaan kolom, dan pemeriksaan di
-**references/rtm-init.md**. Skill menulis CSV, tidak menyentuh Sheet; Naz mengimpornya. Semua usulan
-skenario, teknik, dan level ditandai `usulan init` sampai Naz menyetujui.
+**references/rtm-init.md**. Skill menulis CSV, tidak menyentuh Sheet; pengguna mengimpornya. Semua usulan
+skenario, teknik, dan level ditandai `usulan init` sampai pengguna menyetujui.
 
 ### sync
 1. Baca tab Test Case Inventory dan Requirements Inventory (Google Sheets MCP; kalau tidak tersedia, minta ekspor CSV).
@@ -66,7 +66,7 @@ skenario, teknik, dan level ditandai `usulan init` sampai Naz menyetujui.
 Tiap kegagalan masuk satu dari tiga kelas, dengan bukti:
 - **Bug aplikasi.** Usulkan OQ baru (template di **git-flow.md**) atau perbaikan `fix(OQ-xx)`.
 - **Test salah.** Perbaiki test.
-- **Requirement salah atau usang.** Tanyakan ke Naz. Requirement berubah hanya atas keputusan Naz; kalau fitur dihapus, test case ikut dihapus.
+- **Requirement salah atau usang.** Tanyakan ke pengguna. Requirement berubah hanya atas keputusan pengguna; kalau fitur dihapus, test case ikut dihapus.
 
 ### report
 1. Perbarui Test Case Inventory: Automation Status, Execution Status, Defect ID, Evidence (spec), Cakupan Parsial, Notes.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.17.2 · 2026-12-23
+- `references/glosarium.md`: glosarium bawaan plugin, berisi istilah acuan menurut asalnya (bawaan, proyek, titipan, sesi, lokal) dan padanan Inggrisnya.
+- `ui-ux`: rujukan ke repo pribadi dilepas; `contoh-bagus.md` diisi pola acuan per jenis layar dengan contoh yang umum dikenal. Aturannya dicatat di `CLAUDE.md`.
+- Baris kredit semua skill dinaikkan ke v0.17.2.
+
 ## v0.17.1 · 2026-12-23
 - `project-sqa`: `conventions-to-verify.md` dibuat umum. Berisi butir yang diperiksa dengan contoh netral; nilainya dibaca dari proyek.
 - `project-sqa`: `env-gotchas.md` dibuat umum; detail lingkungan dibaca dari dokumentasi proyek.

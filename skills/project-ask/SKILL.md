@@ -3,7 +3,7 @@ name: project-ask
 description: Mengumpulkan keputusan fondasi proyek aplikasi dalam dua ranah, yaitu non-bisnis (stack, lingkungan, login, hosting, pengujian; ditanyakan di awal) dan bisnis (jenis aplikasi, surface, tenancy, semua soal data, integrasi; ditanyakan saat brief), lalu mengunci hasilnya di docs/fondasi.md. Gunakan saat proyek baru dimulai (Fase 0), saat brief perlu pertanyaan bisnis, saat keputusan fondasi berubah, atau saat diminta "tanya dulu proyeknya seperti apa".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.1
+> Skill oleh Naz · naz-dev-kit v0.17.2
 
 # Ask: keputusan fondasi
 
@@ -31,8 +31,8 @@ Daftar pertanyaan ada di **references/pertanyaan.json** (sumber tunggal). Format
 - Maksimal 5 pertanyaan per putaran, inti lebih dulu. Jangan menanyakan yang sudah terjawab di `docs/ask/jawaban.json`.
 - Pertanyaan bersyarat (`kondisi`) hanya ditanya bila syaratnya terpenuhi.
 - Jawaban yang belum jelas jadi `ditunda` dan OQ dengan usulan, bukan ditebak lalu ditulis sebagai fakta.
-- Angka dan target pada default hanyalah usulan sampai Naz menyetujui.
-- Jangan memutuskan atas nama Naz. Kalau sebuah jawaban berisiko atau berlebihan untuk kebutuhannya (mis. multi-tenant untuk aplikasi kecil, mode offline), sebut risikonya dan beri satu rekomendasi, lalu ikuti keputusan Naz.
+- Angka dan target pada default hanyalah usulan sampai pengguna menyetujui.
+- Jangan memutuskan atas nama pengguna. Kalau sebuah jawaban berisiko atau berlebihan untuk kebutuhannya (mis. multi-tenant untuk aplikasi kecil, mode offline), sebut risikonya dan beri satu rekomendasi, lalu ikuti keputusan pengguna.
 - Jangan commit, push, atau mengubah berkas di luar `docs/ask/` dan `docs/fondasi.md`.
 
 ## Mode
@@ -67,7 +67,7 @@ Jawaban juga bisa diisi lewat form di situs lokal (halaman Proyek, `python3 scri
 4. Bila jawaban bisnis mengubah keputusan non-bisnis yang sudah terkunci (mis. multi-tenant mengubah basis data), jangan diam-diam: sebut dan jalankan `revisi`.
 
 ### revisi
-Ikuti bagian "Revisi setelah terkunci" di format-fondasi.md. Jangan mengubah `jawaban.json` yang terkunci tanpa persetujuan Naz.
+Ikuti bagian "Revisi setelah terkunci" di format-fondasi.md. Jangan mengubah `jawaban.json` yang terkunci tanpa persetujuan pengguna.
 
 ## Serah terima
 

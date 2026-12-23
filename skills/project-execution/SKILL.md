@@ -1,11 +1,11 @@
 ---
 name: project-execution
-description: Menjalankan proyek aplikasi dari brief sampai rilis dengan alur kerja Naz. Gunakan saat memulai, melanjutkan, atau mengecek status proyek aplikasi (klien maupun produk sendiri), atau saat diminta "jalankan proyek", "mulai proyek baru", "lanjut fase berikutnya".
+description: Menjalankan proyek aplikasi dari brief sampai rilis dengan alur kerja bertahap. Gunakan saat memulai, melanjutkan, atau mengecek status proyek aplikasi (klien maupun produk sendiri), atau saat diminta "jalankan proyek", "mulai proyek baru", "lanjut fase berikutnya".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.1
+> Skill oleh Naz · naz-dev-kit v0.17.2
 
-# Orkestrator Proyek Naz
+# Orkestrator Proyek
 
 Skill ini hanya mengatur **urutan fase**. Detail teknis tiap fase ada di skill spesialis. Jangan menyalin isinya ke sini. Diagram alur ada di references/alur-fase.md.
 
