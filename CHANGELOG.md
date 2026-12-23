@@ -8,6 +8,7 @@
 - `project-scoping`: estimasi memuat hitungan relasi, SSO menurut jenis (A8-A10), daftar integrasi yang ditanyakan, dan desain UI sebagai jenis pekerjaan tersendiri (G1). Bagian "Poin per proyek" yang tertulis ganda dihapus.
 - `ui-ux`: `design-system-selaras.md` diganti nama menjadi `ui-design-system-selaras.md`.
 - `project-scoping`: nilai estimasi ditinjau berdasarkan pengalaman dan ditandai belum terukur; penanda `TODO` dihapus.
+- Pesan yang diawali `ask:` dijawab singkat; boleh membaca berkas, tanpa mengubah berkas atau menjalankan perintah dan skill (`hooks/sikap-kerja.md`).
 - Penanda `TODO Naz` menjadi `TODO`.
 - Baris kredit semua skill dinaikkan ke v0.18.0.
 
