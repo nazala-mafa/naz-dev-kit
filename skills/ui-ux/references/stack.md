@@ -4,7 +4,7 @@ Frontend plugin ini Inertia + React + TypeScript. Bahasa backend (PHP, Rust, Gol
 
 | Frontend | File | Standar komponen |
 |---|---|---|
-| Inertia v3 + React 19 + TypeScript + Tailwind v4 | stack-inertia-react.md | design-system-selaras.md |
+| Inertia v3 + React 19 + TypeScript + Tailwind v4 | stack-inertia-react.md | ui-design-system-selaras.md |
 
 ## Frontend lain
 Bila proyek yang sudah ada memakai frontend lain, ikuti aturan konflik konvensi: konfirmasi dulu. Jika tetap dipakai, susun bersama pengguna berkas `docs/stack-ui.md` di proyek dengan bagian yang sama (Dikuasai, Bisa tapi butuh waktu lebih, Hindari, Format output). Konvensi token di format-desain-sistem.md tetap berlaku.

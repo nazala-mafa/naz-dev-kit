@@ -1,6 +1,6 @@
 # Pola Acuan per Jenis Layar (aplikasi admin)
 
-Pembanding untuk arah desain, memakai pola yang umum dikenal. Aturan komponen tetap di design-system-selaras.md dan komponen.md; bila berbeda, file itu yang berlaku.
+Pembanding untuk arah desain, memakai pola yang umum dikenal. Aturan komponen tetap di ui-design-system-selaras.md dan komponen.md; bila berbeda, file itu yang berlaku.
 
 | Layar | Pola acuan | Yang diambil | Yang dihindari |
 |---|---|---|---|

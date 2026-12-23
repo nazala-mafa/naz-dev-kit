@@ -1,6 +1,6 @@
 # Stack UI: Inertia React TypeScript
 
-Stack: **Inertia v3 + React 19 + TypeScript + Tailwind CSS v4**. Berlaku untuk backend apa pun yang melayani Inertia; bahasa backend tidak mengubah aturan UI. Standar komponen dan pola halaman: design-system-selaras.md.
+Stack: **Inertia v3 + React 19 + TypeScript + Tailwind CSS v4**. Berlaku untuk backend apa pun yang melayani Inertia; bahasa backend tidak mengubah aturan UI. Standar komponen dan pola halaman: ui-design-system-selaras.md.
 
 ## Dikuasai (boleh dipakai bebas)
 - Inertia React: halaman di `resources/js/pages/`, komponen di `resources/js/components/`, layout `AuthLayout`/`GuestLayout`
