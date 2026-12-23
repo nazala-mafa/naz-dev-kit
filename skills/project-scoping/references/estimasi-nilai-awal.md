@@ -1,11 +1,10 @@
 # Nilai Awal Estimasi (sementara)
 
 Nilai bawaan estimasi, dipakai bersama `estimasi.md` dan untuk mengisi Google Sheet estimasi bila dibuat.
-Semua nilai selain CRUD acuan adalah tebakan awal.
+Nilai selain CRUD acuan sudah ditinjau berdasarkan pengalaman, tetapi **belum diukur** dari realisasi proyek.
+Koreksi mengikuti bagian Kalibrasi di `estimasi.md`.
 
-<!-- TODO: koreksi poin setelah ada catatan realisasi -->
-
-### Pembanding CRUD (sementara)
+### Pembanding CRUD (belum terukur)
 
 | Operasi | Acuan | Berelasi | Induk-rincian |
 |---|---|---|---|
@@ -16,9 +15,7 @@ Semua nilai selain CRUD acuan adalah tebakan awal.
 | Delete | 0,5 | 1 | 1 |
 | **Total** | **5,5** | **8,5** | **13** |
 
-### Jenis pekerjaan lain (sementara)
-
-<!-- TODO: koreksi poin; angka di luar acuan adalah tebakan awal -->
+### Jenis pekerjaan lain (belum terukur)
 
 | Kode | Pekerjaan | Cakupan | Poin |
 |---|---|---|---|
