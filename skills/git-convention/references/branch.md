@@ -8,7 +8,7 @@ sedang di branch default (`master`/`main`) dan akan mengubah kode, usulkan nama 
 - Tipe sama dengan tipe commit: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`.
 - Slug 2 sampai 5 kata, menyebut hasilnya, bukan langkahnya. Sertakan ID bila ada (`oq-27`, `req-br-012`, `issue-14`).
 - Satu branch per paket pekerjaan. Pekerjaan yang tidak berkaitan dipindah ke branch lain.
-- Cabang dari branch dasar yang ditentukan Naz atau repo. Tidak jelas: tanya.
+- Cabang dari branch dasar yang ditentukan pengguna atau repo. Tidak jelas: tanya.
 - Repo yang sudah punya pola penamaan sendiri yang konsisten: ikuti, dan sebut perbedaannya.
 
 ---

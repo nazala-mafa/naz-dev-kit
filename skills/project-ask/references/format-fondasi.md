@@ -23,8 +23,8 @@ Satu-satunya berkas yang boleh ditulis form. Skill juga menulisnya saat jawaban 
 
 | Status | Arti |
 |---|---|
-| `dijawab` | Naz menjawab secara eksplisit |
-| `default` | Naz menerima default yang ditampilkan. Hanya boleh untuk pertanyaan non-inti |
+| `dijawab` | Pengguna menjawab secara eksplisit |
+| `default` | Pengguna menerima default yang ditampilkan. Hanya boleh untuk pertanyaan non-inti |
 | `ditunda` | Belum diputuskan. Jadi OQ di PRD/FSD, bukan ditebak |
 
 Nilai mengikuti tipe pertanyaan: teks (string), pilih dan ya-tidak (satu opsi), multi (daftar opsi), matriks (objek `baris → kolom → opsi`). Status `default` memakai default dari `pertanyaan.json` dan hanya sah untuk pertanyaan non-inti yang punya default.
@@ -80,4 +80,4 @@ Keputusan fondasi mempengaruhi semua tahap, jadi mengubahnya bukan edit biasa.
 1. Catat di Riwayat revisi: ID, nilai lama dan baru, alasan, tanggal.
 2. Tulis daftar dampak: dokumen yang harus direvisi (`project-scoping revisi`), layar yang didesain ulang (`ui-ux`), migrasi atau route (`laravel-backend`), baris RTM dan test yang usang (`project-sqa sync`).
 3. Naikkan versi `fondasi.md` dan buka lagi gerbang fase yang terdampak di `docs/status.md`.
-4. Persetujuan ada pada Naz sebelum perubahan diterapkan.
+4. Persetujuan ada pada pengguna sebelum perubahan diterapkan.

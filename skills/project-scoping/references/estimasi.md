@@ -61,13 +61,13 @@ Periksa keduanya:
 - **Syarat dan ketentuan:** dokumen legal, jenis badan usaha yang diterima, biaya, batas pemakaian.
 - **Akses:** ada sandbox atau tidak, proses verifikasi produksi.
 - **Teknis:** autentikasi, callback/webhook, penanganan gagal, rekonsiliasi.
-- **Pengurus:** Naz atau klien; tulis sebagai asumsi di brief.
+- **Pengurus:** developer atau klien; tulis sebagai asumsi di brief.
 
 ## Aturan
 
 - **Poin dipisah dari waktu tunggu** (verifikasi akun, jawaban klien). Waktu tunggu masuk jadwal, bukan poin.
 - **Riset yang belum jelas diberi batas poin** ("maksimal 8 poin"); implementasinya diestimasi setelah riset selesai.
-- Usulan, belum diputuskan Naz: discovery ditagih terpisah sebelum harga final; klien hanya melihat total per fitur, rincian aktivitas internal.
+- Usulan, belum diputuskan pengguna: discovery ditagih terpisah sebelum harga final; klien hanya melihat total per fitur, rincian aktivitas internal.
 
 ## Metode hitung
 
@@ -110,6 +110,6 @@ mengerjakan proyek, perhitungan dijalankan di Google Sheet proyek yang diisi dar
 bebas disetel di sana. Perubahan yang berlaku untuk semua proyek disalin balik ke plugin.
 
 ## Kalibrasi
-- Catat per fitur: kode, poin, waktu Naz (brief, tinjau, uji, perbaikan), jumlah putaran perbaikan. Waktu mesin tidak dicatat.
+- Catat per fitur: kode, poin, waktu manusia (brief, tinjau, uji, perbaikan), jumlah putaran perbaikan. Waktu mesin tidak dicatat.
 - Setelah 3–5 contoh per jenis, pakai mediannya untuk menyetel nilai. Bila model atau alur kerja berubah,
   catatan terbaru menggantikan yang lama.

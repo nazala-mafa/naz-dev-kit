@@ -70,4 +70,4 @@ Untuk RTM lama yang belum memakai empat keluarga.
 | Pesanan baru tidak mengurangi stok gudang | Integration | **BR** | Efek antar modul |
 
 Saat RTM lama diselaraskan, tinjau seluruh baris Data Validation dan Business Rule dengan dua pertanyaan di atas. Ini
-perubahan requirement, jadi keputusan ada pada Naz.
+perubahan requirement, jadi keputusan ada pada pengguna.

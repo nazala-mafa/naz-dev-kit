@@ -14,6 +14,7 @@ Istilah bawaan plugin. Pakai istilah di kolom pertama agar konsisten.
 
 ## Catatan
 
+- **Pengguna** = orang yang memakai plugin ini (developer). Pemakai aplikasi yang dibangun disebut **pengguna aplikasi**.
 - Acuan lokal tidak menjadi dasar skill. Kalau isinya penting, pindahkan ke acuan bawaan lewat `/naz-dev-kit:catat`.
 - Acuan titipan dan acuan sesi yang berlaku seterusnya dicatat ke acuan proyek. Dari acuan sesi, hanya yang sudah disetujui; asumsi yang belum disetujui tidak dicatat sebagai keputusan.
 - Di Claude Code, `local` berarti setelan pribadi untuk satu proyek (`.claude/settings.local.json`). Acuan lokal di sini setara dengan `user` scope.

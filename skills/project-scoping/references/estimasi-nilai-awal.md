@@ -3,7 +3,7 @@
 Nilai bawaan estimasi, dipakai bersama `estimasi.md` dan untuk mengisi Google Sheet estimasi bila dibuat.
 Semua nilai selain CRUD acuan adalah tebakan awal.
 
-<!-- TODO Naz: koreksi poin setelah ada catatan realisasi -->
+<!-- TODO: koreksi poin setelah ada catatan realisasi -->
 
 ### Pembanding CRUD (sementara)
 
@@ -18,7 +18,7 @@ Semua nilai selain CRUD acuan adalah tebakan awal.
 
 ### Jenis pekerjaan lain (sementara)
 
-<!-- TODO Naz: koreksi poin; angka di luar acuan adalah tebakan awal -->
+<!-- TODO: koreksi poin; angka di luar acuan adalah tebakan awal -->
 
 | Kode | Pekerjaan | Cakupan | Poin |
 |---|---|---|---|

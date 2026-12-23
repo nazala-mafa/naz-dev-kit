@@ -8,7 +8,7 @@ bagaimana perubahan dibagi menjadi commit.
 1. Baca `git status` dan `git diff`. Pesan menggambarkan diff, bukan niat.
 2. Bagi menjadi commit: **satu perubahan logis, satu commit**. Bug dan test-nya boleh satu commit bila saling bergantung. Campuran yang tidak berkaitan dipecah per berkas atau per bagian. Berkas yang kebetulan ikut (log, build, rahasia) dikeluarkan.
 3. Tulis judul (berkas commit-title.md), lalu isi bila diperlukan.
-4. Tunjukkan pesan sebelum menjalankan commit kalau Naz belum menyetujui isinya.
+4. Tunjukkan pesan sebelum menjalankan commit kalau pengguna belum menyetujui isinya.
 
 ## Isi
 

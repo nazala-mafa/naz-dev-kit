@@ -19,4 +19,4 @@
 - [ ] Backup database sebelum deploy
 - [ ] Akun admin awal dan panduan singkat untuk klien
 
-<!-- TODO Naz: tambahkan item dari pengalaman proyek sebelumnya -->
+<!-- TODO: tambahkan item dari pengalaman proyek sebelumnya -->

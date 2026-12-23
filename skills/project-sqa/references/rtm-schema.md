@@ -1,6 +1,6 @@
 # Skema RTM
 
-Susunan tab dan kolom bawaan. Sheet proyek bisa berbeda: minta Naz mengonfirmasi tab dan kolom sebelum
+Susunan tab dan kolom bawaan. Sheet proyek bisa berbeda: minta pengguna mengonfirmasi tab dan kolom sebelum
 `sync` pertama. Selalu baca baris header (baris 1) saat `sync` dan cocokkan nama kolom, jangan
 mengandalkan huruf kolom.
 
@@ -56,7 +56,7 @@ Satu requirement bisa punya beberapa test case; satu test case bisa menutup bebe
 
 ## Yang boleh ditulis skill
 
-Hanya setelah Naz menyetujui isinya:
+Hanya setelah pengguna menyetujui isinya:
 
 | Tab | Kolom |
 |-----|-------|
@@ -66,7 +66,7 @@ Hanya setelah Naz menyetujui isinya:
 
 Tidak boleh: tab RTM, Coverage Summary, kolom Coverage Status, # TC Dieksekusi, Daftar TC (otomatis),
 Acceptance Status, Requirement Description, Test Level. Perubahan requirement dan level adalah keputusan
-Naz.
+Pengguna.
 
 Sebelum menulis, baca ulang sel yang akan diubah dan tampilkan perbedaannya (nilai lama → nilai baru).
 Ada cadangan versi lama di folder Drive yang sama, tetapi jangan mengandalkannya sebagai pengaman.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.18.0 · 2026-12-23
+- Plugin disiapkan untuk pemakai umum: "Naz" sebagai pelaku diganti "pengguna" (kredit dan nama penulis tetap). Istilahnya dicatat di `glosarium.md`.
+- Stack dipilih per proyek: FND-13 tidak lagi punya default, dengan opsi Laravel for Rust, Laravel (PHP), atau lainnya. Frontend lain dicatat di `docs/stack-ui.md` proyek.
+- `ui-ux`: panduan UI berlaku untuk Inertia React TypeScript apa pun bahasa backend-nya; file stack menjadi `stack-inertia-react.md`. FND-13 menambah opsi Golang.
+- `project-ask`: default uang (FND-16) menjadi `decimal(15,2)`, selaras dengan konvensi backend.
+- Penanda `TODO Naz` menjadi `TODO`.
+- Baris kredit semua skill dinaikkan ke v0.18.0.
+
 ## v0.17.2 · 2026-12-23
 - `references/glosarium.md`: glosarium bawaan plugin, berisi istilah acuan menurut asalnya (bawaan, proyek, titipan, sesi, lokal) dan padanan Inggrisnya.
 - `ui-ux`: rujukan ke repo pribadi dilepas; `contoh-bagus.md` diisi pola acuan per jenis layar dengan contoh yang umum dikenal. Aturannya dicatat di `CLAUDE.md`.

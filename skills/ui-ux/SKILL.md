@@ -3,12 +3,12 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang dipilih proyek. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.2
+> Skill oleh Naz · naz-dev-kit v0.18.0
 
 # UI/UX
 
 ## Sebelum mendesain, baca:
-- **references/design-system-selaras.md**: wajib untuk proyek Laravel for Rust + Inertia React (stack lain: abaikan). Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
+- **references/design-system-selaras.md**: wajib untuk proyek Inertia + React + TypeScript, apa pun bahasa backend-nya. Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
 - **references/stack.md**: wajib. Indeks stack; pakai stack yang dipilih proyek (`docs/fondasi.md`, FND-13). Desain harus bisa dibangun dengan kemampuan yang tercantum di sana.
 - **references/format-desain-sistem.md**: wajib. Konvensi variabel palet, profil gaya per proyek, dan personalisasi tampilan oleh pengguna.
 - **references/selera-visual.md**: warna, tipografi, gaya yang disukai dan dihindari.

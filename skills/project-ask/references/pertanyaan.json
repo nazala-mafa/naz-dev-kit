@@ -1,6 +1,6 @@
 {
   "versi": 1,
-  "catatan": "Sumber tunggal pertanyaan Ask. Dibaca skill project-ask di chat dan form di situs lokal. ranah=non-bisnis: teknis dan proses, ditanyakan di Fase 0 (Gerbang 0). ranah=bisnis: aturan, data, dan kebutuhan domain, ditanyakan setelah Gerbang 0 saat brief (project-scoping), bukan di awal. Semua pertanyaan tentang data (hapus, audit, impor-ekspor, data sensitif, volume) masuk bisnis. inti=true: selalu ditanyakan, tidak boleh dijawab diam-diam dengan default. inti=false: pakai default kecuali Naz menyimpang. kondisi: pertanyaan hanya muncul bila jawaban id lain memenuhi syarat. Angka pada default adalah usulan, perlu disetujui.",
+  "catatan": "Sumber tunggal pertanyaan Ask. Dibaca skill project-ask di chat dan form di situs lokal. ranah=non-bisnis: teknis dan proses, ditanyakan di Fase 0 (Gerbang 0). ranah=bisnis: aturan, data, dan kebutuhan domain, ditanyakan setelah Gerbang 0 saat brief (project-scoping), bukan di awal. Semua pertanyaan tentang data (hapus, audit, impor-ekspor, data sensitif, volume) masuk bisnis. inti=true: selalu ditanyakan, tidak boleh dijawab diam-diam dengan default. inti=false: pakai default kecuali pengguna menyimpang. kondisi: pertanyaan hanya muncul bila jawaban id lain memenuhi syarat. Angka pada default adalah usulan, perlu disetujui.",
   "bagian": [
     {"id": "identitas", "judul": "Identitas dan tujuan"},
     {"id": "jenis", "judul": "Jenis dan skala"},
@@ -73,8 +73,8 @@
 
     {"id": "FND-13", "ranah": "non-bisnis", "bagian": "stack", "inti": true, "tipe": "pilih",
      "pertanyaan": "Stack yang dipakai?",
-     "opsi": ["Laravel for Rust + Inertia v3 + React 19 + TypeScript + Tailwind v4 (stack utama)", "Lainnya (sebutkan; ui-ux perlu file stack baru)"],
-     "default": "Laravel for Rust + Inertia v3 + React 19 + TypeScript + Tailwind v4 (stack utama)", "dibaca_oleh": ["ui-ux", "laravel-backend", "project-sqa"]},
+     "opsi": ["Laravel for Rust + Inertia React (TypeScript)", "Laravel (PHP) + Inertia React (TypeScript)", "Golang + Inertia React (TypeScript)", "Lainnya (sebutkan)"],
+     "default": null, "dibaca_oleh": ["ui-ux", "laravel-backend", "project-sqa"]},
     {"id": "FND-14", "ranah": "non-bisnis", "bagian": "stack", "inti": false, "tipe": "matriks",
      "pertanyaan": "Lingkungan dan layanan pendukung: apa yang dipakai di dev, test, dan produksi? Hasilnya menjadi checklist lingkungan proyek.",
      "kolom": ["Dev", "Test", "Produksi"],
@@ -102,7 +102,7 @@
      "default": "Indonesia saja", "dibaca_oleh": ["ui-ux", "laravel-backend"]},
     {"id": "FND-16", "ranah": "non-bisnis", "bagian": "stack", "inti": false, "tipe": "teks",
      "pertanyaan": "Mata uang, zona waktu, dan format angka serta tanggal?",
-     "default": "Rupiah (disimpan integer tanpa desimal), zona waktu Asia/Jakarta (usulan), format Indonesia", "dibaca_oleh": ["laravel-backend", "ui-ux", "project-sqa"]},
+     "default": "Rupiah (disimpan decimal(15,2)), zona waktu Asia/Jakarta (usulan), format Indonesia", "dibaca_oleh": ["laravel-backend", "ui-ux", "project-sqa"]},
     {"id": "FND-17", "ranah": "non-bisnis", "bagian": "stack", "inti": false, "tipe": "teks",
      "pertanyaan": "Adakah batasan teknis dari pemilik (server wajib, versi PHP, aturan perusahaan)?",
      "default": "Tidak ada", "dibaca_oleh": ["laravel-backend", "project-execution"]},

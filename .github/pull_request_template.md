@@ -16,5 +16,5 @@
 - [ ] Plugin sudah di-reload dan hasilnya sesuai harapan
 - [ ] Versi (plugin.json + baris kredit) dan CHANGELOG sudah dinaikkan
 - [ ] SKILL.md tetap ringkas; detail ada di `references/`
-- [ ] Tidak ada nilai yang bertentangan dengan repo sumber (mis. design-system-selaras.md vs laravel-rust-pos)
+- [ ] Tidak ada rujukan ke repo atau proyek pribadi; contoh memakai istilah atau produk yang umum dikenal
 - [ ] Ide sampingan sudah dicatat ke INBOX.md, bukan dikerjakan diam-diam

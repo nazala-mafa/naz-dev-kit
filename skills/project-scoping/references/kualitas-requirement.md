@@ -31,7 +31,7 @@ Sama dengan RTM:
 | Medium | Master data, daftar dan filter |
 | Low | Tampilan |
 
-Prioritas adalah penilaian penulis; Naz boleh mengubahnya. Tanyakan bila ragu antara dua tingkat, jangan
+Prioritas adalah penilaian penulis; pengguna boleh mengubahnya. Tanyakan bila ragu antara dua tingkat, jangan
 menaikkan semuanya ke Critical.
 
 ## Yang sering terlewat
@@ -60,5 +60,5 @@ Telusuri tiap menu dengan daftar ini sebelum menyatakan selesai:
 
 Satu baris per masalah: ID, Kategori, Pertanyaan / Gap, Tindak lanjut, Prioritas. Kategori yang dipakai:
 Keputusan produk, Keputusan otorisasi, Dugaan bug, Dugaan keamanan, Dugaan integritas stok, Konsistensi
-dokumen, Requirement non-fungsional, Gap cakupan. Penulis mengusulkan Tindak lanjut; keputusan ada pada Naz
+dokumen, Requirement non-fungsional, Gap cakupan. Penulis mengusulkan Tindak lanjut; keputusan ada pada pengguna
 atau pemilik produk.
