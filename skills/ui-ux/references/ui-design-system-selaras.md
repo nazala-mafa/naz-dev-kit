@@ -10,7 +10,7 @@ Pakai standar ini sebagai bawaan untuk frontend tersebut. Boleh menyimpang hanya
 1. **Katalog tunggal.** Setiap komponen reusable punya contoh hidup di halaman Desain Sistem, di `<Group>` yang sesuai dan terdaftar di array `groups` (daftar isi). Komponen berdata server (MasterCrud, CategoryPicker) diwakili tampilan statis + catatan.
 2. **Pakai komponen, jangan rakit ulang.** Dilarang `<table>`, `<select>`, `<input type="password">`, `<h1>` mentah, banner flash ad-hoc.
 3. **Satu komponen satu file**: `export default function`, PascalCase, `interface Props`, impor lewat `@/components/...`. Komponen input membungkus `React.ComponentProps<'input'>` dan meneruskan sisanya. Jangan definisikan ulang `Field` per halaman.
-4. **Teks UI bahasa Indonesia**, huruf kapital hanya di awal kata pertama.
+4. **Teks UI bahasa Indonesia.** Label memakai Title Case: menu, breadcrumb, judul halaman, bagian, dan dialog, label field, header kolom, tombol, tab, dan opsi pilihan bawaan (mis. "Tambah Barang", "Satuan dan Harga"). Kata tugas (dan, atau, di, ke, dari, untuk, yang, dengan) huruf kecil kecuali di awal. Kalimat (deskripsi, pesan galat, toast, placeholder, state kosong) hanya kapital di awal. Data isian pengguna tidak diubah.
 
 ## Fondasi
 - **Warna** (nilai ini adalah profil Selaras dari format-desain-sistem.md; penamaan variabel mengikuti konvensi itu.). Token Tailwind, tanpa hex liar: primer `teal-700` (#0F766E), primer tua/hover `teal-800`, tint hover/menu aktif `teal-50`, aksen `amber-500` (satu sorotan saja; teks di atasnya #14201F), teks `gray-900`, teks redam `gray-500`, garis `--color-line` (#eceff1), latar `gray-50`, bahaya `red-600`.
@@ -28,6 +28,7 @@ Pakai standar ini sebagai bawaan untuk frontend tersebut. Boleh menyimpang hanya
 - **Judul**: selalu `PageHeader` (`title`, `description` satu baris wajib, `actions` opsional di kanan).
 - **Daftar/tabel**: selalu `DataTable` (lebar penuh, pencarian, kolom bisa diurut, pemilih kolom, ekspor CSV/Excel via `exportName`, kolom aksi `fixed: true`). Paginasi dari server (`paginator`), bukan buatan sendiri.
 - **Form tambah/ubah**: dua panel ala WordPress. `FormLayout` (`main` + `aside` lengket), `FormPanel`, `FormActions` selalu pertama di aside, di dalam `AuthLayout width="xl"`.
+- **Baris berulang (repeater)**: tombol tambah baris di pojok kanan atas header kartunya (`FormPanel` prop `actions`, ukuran kecil, `control`), bukan di bawah baris terakhir. Tombol hapus ada di tiap baris.
 - **Detail**: `AuthLayout width="md"`.
 - **Hapus/aksi berbahaya**: `ConfirmDialog`, tombol merah.
 - **Personalisasi tampilan** (Pengaturan > Tampilan): font, palet, ukuran, kepadatan, mode, dengan pratinjau langsung. Komponen `AppearanceSettings`; contohnya wajib ada di halaman Desain Sistem (grup Fondasi). Detail: format-desain-sistem.md.
@@ -35,7 +36,7 @@ Pakai standar ini sebagai bawaan untuk frontend tersebut. Boleh menyimpang hanya
 
 ## Pola input
 - Sandi: `PasswordInput` (+ `PasswordStrength` bila membuat sandi). Angka: `NumberInput` (`decimals={0}` untuk stok/jumlah; uang string di frontend, Decimal di backend). Telepon: `PhoneInput` (`Field type="tel"`, simpan lewat `formatPhone`). Tanggal: `DateRangePicker`. Gambar: `ImageInput`.
-- Pilihan: `Dropdown` atau `SearchableSelect`, tidak pernah `<select>` bawaan. Setiap pilihan di form transaksi memakai `QuickSelect` (tambah cepat lewat `QuickAddModal`), kecuali yang merujuk transaksi lain (mis. Invoice).
+- Pilihan: `Dropdown` atau `SearchableSelect`, tidak pernah `<select>` bawaan. Setiap pilihan di form transaksi memakai `QuickSelect` (tambah cepat lewat `QuickAddModal`), kecuali yang merujuk transaksi lain (mis. Invoice). Pilihan yang merujuk data master (mis. kategori, satuan) memakai `SearchableSelect` yang bisa dicari, di form apa pun termasuk form master. Tambah cepat ada di dalam daftarnya (baris "Tambah …" di bawah opsi, bukan tombol terpisah); setelah disimpan, data baru langsung terpilih dan isian form tidak hilang. Tiap opsi bisa dihapus dari daftar lewat `ConfirmDialog`; server menolak data yang masih dipakai. Ini juga bentuk `QuickSelect`. Saringan daftar memakai pilihan yang sama tanpa tambah dan hapus.
 - Tombol utama: `btn-primary` (satu per layar). Sekunder/pendamping: `control`.
 
 ## Katalog grup di halaman Desain Sistem

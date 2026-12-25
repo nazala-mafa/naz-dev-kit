@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.1 · 2026-12-24
+- `ui-ux`: label antarmuka memakai Title Case; kalimat tetap hanya kapital di awal.
+- `ui-ux`: pilihan yang merujuk data master memakai `SearchableSelect` di form apa pun: bisa dicari, tambah cepat di dalam daftar, dan opsi bisa dihapus.
+- `ui-ux`: tombol tambah baris pada repeater berada di pojok kanan atas header kartu.
+- Baris kredit semua skill dinaikkan ke v0.18.1.
+
 ## v0.18.0 · 2026-12-23
 - Plugin disiapkan untuk pemakai umum: "Naz" sebagai pelaku diganti "pengguna" (kredit dan nama penulis tetap). Istilahnya dicatat di `glosarium.md`.
 - Stack dipilih per proyek: FND-13 tidak lagi punya default, dengan opsi Laravel for Rust, Laravel (PHP), atau lainnya. Frontend lain dicatat di `docs/stack-ui.md` proyek.
@@ -10,6 +16,7 @@
 - `project-scoping`: nilai estimasi ditinjau berdasarkan pengalaman dan ditandai belum terukur; penanda `TODO` dihapus.
 - Pesan yang diawali `ask:` dijawab singkat; boleh membaca berkas, tanpa mengubah berkas atau menjalankan perintah dan skill (`hooks/sikap-kerja.md`).
 - Penanda `TODO Naz` menjadi `TODO`.
+- `ui-ux`: `gali-selera.md`, langkah menggali selera visual (pasangan kata dan perbandingan A/B satu atribut per putaran).
 - Baris kredit semua skill dinaikkan ke v0.18.0.
 
 ## v0.17.2 · 2026-12-23

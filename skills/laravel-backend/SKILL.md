@@ -3,7 +3,7 @@ name: laravel-backend
 description: Membangun backend Laravel dengan konvensi kode dan struktur yang konsisten, yaitu migrasi, model, controller, route, validasi, dan pola CRUD. Gunakan saat membuat atau mengubah fitur backend, database, API, atau logika bisnis di proyek Laravel.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.18.0
+> Skill oleh Naz · naz-dev-kit v0.18.1
 
 # Backend Laravel
 

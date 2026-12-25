@@ -3,7 +3,7 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang dipilih proyek. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.18.0
+> Skill oleh Naz · naz-dev-kit v0.18.1
 
 # UI/UX
 
@@ -12,12 +12,13 @@ description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang 
 - **references/stack.md**: wajib. Indeks stack; pakai stack yang dipilih proyek (`docs/fondasi.md`, FND-13). Desain harus bisa dibangun dengan kemampuan yang tercantum di sana.
 - **references/format-desain-sistem.md**: wajib. Konvensi variabel palet, profil gaya per proyek, dan personalisasi tampilan oleh pengguna.
 - **references/selera-visual.md**: warna, tipografi, gaya yang disukai dan dihindari.
+- **references/gali-selera.md**: saat Selaras tidak cukup atau pengguna sulit menjelaskan gaya yang diinginkan.
 - **references/komponen.md**: saat membuat tombol, form, tabel, card, navigasi.
 - **references/contoh-bagus.md**: saat butuh arah gaya atau pembanding.
 
 ## Alur kerja
 
-0. **Tentukan profil gaya**: Selaras (bawaan) atau profil baru; tulis ke file token (variabel palet) sebelum menyentuh komponen.
+0. **Tentukan profil gaya**: Selaras (bawaan) atau profil baru (`docs/selera-visual.md` proyek bila ada; belum ada, gali lewat gali-selera.md); tulis ke file token (variabel palet) sebelum menyentuh komponen.
 1. **Pahami pengguna & tugas utama.** Tuliskan 1 kalimat: siapa pengguna dan apa yang paling sering mereka lakukan.
 2. **Alur layar dulu, visual belakangan.** Buat daftar layar dan perpindahannya sebelum menyentuh warna.
 3. **Desktop-first untuk aplikasi admin** (tabel lebar, form dua panel); pastikan tetap terpakai di layar sempit. Mobile-first hanya untuk aplikasi yang memang dipakai di ponsel (mis. halaman publik, aplikasi pelanggan).

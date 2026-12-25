@@ -13,7 +13,7 @@ Bersih, tenang, fungsional. Teal sebagai warna merek, banyak ruang putih, bingka
 
 ## Tipografi
 - Font judul dan isi: Instrument Sans
-- Ukuran dasar: text-sm untuk isi aplikasi; huruf kapital hanya di awal kata pertama
+- Ukuran dasar: text-sm untuk isi aplikasi; label memakai Title Case, kalimat hanya kapital di awal (rinciannya di ui-design-system-selaras.md)
 
 ## Disukai
 - Hover seragam teal-50, fokus cincin teal tipis, mode gelap yang konsisten
