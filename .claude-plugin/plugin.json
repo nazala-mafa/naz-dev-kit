@@ -1,7 +1,7 @@
 {
   "name": "naz-dev-kit",
-  "version": "0.17.1",
-  "description": "Paket skill Naz untuk eksekusi proyek aplikasi: scoping, UI/UX, backend Laravel, dan orkestrator alur kerja.",
+  "version": "0.18.0",
+  "description": "Paket skill untuk eksekusi proyek aplikasi: scoping, UI/UX, backend Laravel, dan orkestrator alur kerja.",
   "author": {
     "name": "Naz (mafadev)"
   }

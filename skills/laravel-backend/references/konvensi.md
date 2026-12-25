@@ -1,4 +1,4 @@
-# Konvensi Backend Naz
+# Konvensi Backend
 
 Berlaku untuk semua bahasa dan framework. Penerapan dan cek sebelum selesai ada di file stack:
 

@@ -1,7 +1,7 @@
 # Gerbang Fase 4: QA & rilis
 
 Fase 4 selesai bila **semua** kriteria di bawah lulus. Angka diambil dari RTM lewat `project-sqa report`,
-bukan dihitung ulang di sini. Yang memutuskan lulus atau tidak adalah Naz; skill hanya menyajikan tabel.
+bukan dihitung ulang di sini. Yang memutuskan lulus atau tidak adalah pengguna; skill hanya menyajikan tabel.
 
 ## Syarat masuk
 
@@ -26,7 +26,7 @@ bukan dihitung ulang di sini. Yang memutuskan lulus atau tidak adalah Naz; skill
 
 ## Waiver
 
-Satu-satunya cara melonggarkan kriteria 2, 3, 5, 6, atau 7. Hanya Naz yang memberi. Dicatat di
+Satu-satunya cara melonggarkan kriteria 2, 3, 5, 6, atau 7. Hanya pengguna yang memberi. Dicatat di
 `docs/status.md` per requirement: ID, kriteria yang dilonggarkan, alasan, risiko yang diterima, tanggal.
 Critical tidak boleh diberi waiver pada kriteria 2 (stok, saldo, transaksi, keamanan, isolasi data):
 kalau tidak bisa diuji, rilis ditahan.

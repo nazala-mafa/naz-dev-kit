@@ -1,6 +1,6 @@
-# Stack: Laravel for Rust + Inertia React
+# Stack UI: Inertia React TypeScript
 
-Stack utama: **Laravel for Rust (`laravel-rust` 0.2) + Inertia v3 + React 19 + TypeScript + Tailwind CSS v4**. Standar komponen dan pola halaman: design-system-selaras.md. Untuk stack lain, lihat stack.md.
+Stack: **Inertia v3 + React 19 + TypeScript + Tailwind CSS v4**. Berlaku untuk backend apa pun yang melayani Inertia; bahasa backend tidak mengubah aturan UI. Standar komponen dan pola halaman: ui-design-system-selaras.md.
 
 ## Dikuasai (boleh dipakai bebas)
 - Inertia React: halaman di `resources/js/pages/`, komponen di `resources/js/components/`, layout `AuthLayout`/`GuestLayout`
@@ -17,7 +17,7 @@ Stack utama: **Laravel for Rust (`laravel-rust` 0.2) + Inertia v3 + React 19 + T
 
 ## Hindari (di luar kapasitas saat ini)
 - Animasi 3D / WebGL
-- Blade, Livewire, Alpine (bukan stack ini)
+- Template atau UI dari sisi server (mis. Blade, Livewire, Alpine)
 - Library UI pihak ketiga yang menggantikan komponen standar (tabel, dropdown, modal)
 
 ## Format output yang diinginkan

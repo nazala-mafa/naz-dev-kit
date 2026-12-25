@@ -43,8 +43,8 @@ if version and f"v{version}" not in changelog:
 for md in root.rglob("*.md"):
     if ".git" in md.parts:
         continue
-    if "TODO Naz" in md.read_text() and md.name != "CLAUDE.md":
-        warnings.append(f"{md.relative_to(root)}: masih ada TODO Naz")
+    if "TODO" in md.read_text() and md.name not in ("CLAUDE.md", "CHANGELOG.md", "INBOX.md"):
+        warnings.append(f"{md.relative_to(root)}: masih ada TODO")
 
 for w in warnings:
     print(f"::warning::{w}")

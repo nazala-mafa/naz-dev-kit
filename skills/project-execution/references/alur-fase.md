@@ -63,7 +63,7 @@ flowchart TD
 
     Q3 -->|requirement berubah atau improvement| REV["project-scoping revisi<br/>ID diganti, gerbang terdampak dibuka lagi"]
     REV --> G1
-    G4 -->|waiver hanya oleh Naz,<br/>tidak untuk Critical| R
+    G4 -->|waiver hanya oleh pengguna,<br/>tidak untuk Critical| R
 ```
 
 ## Cara membaca

@@ -1,10 +1,10 @@
-# Standar Desain Sistem (referensi: Selaras POS)
+# Standar Desain Sistem (profil Selaras)
 
-**Cakupan: hanya untuk proyek Laravel for Rust (`laravel-rust`) + Inertia + React + TypeScript + Tailwind.** Untuk stack lain (mis. Laravel PHP + Blade), file ini tidak berlaku; ikuti stack.md (indeks stack) dan selera-visual.md saja.
+**Cakupan: proyek Inertia + React + TypeScript + Tailwind, apa pun bahasa backend-nya** (PHP, Rust, Golang, atau lainnya). Untuk frontend lain (mis. Blade), file ini tidak berlaku; ikuti stack.md (indeks stack) dan selera-visual.md saja.
 
-Sumber kebenaran: file ini (bersama format-desain-sistem.md). Contoh penerapannya ada di repo `https://github.com/nazala-mafa/laravel-rust-pos` (branch `0.x`): halaman `resources/js/pages/DesignSystem.tsx` (`/app/desain-sistem`), komponen di `resources/js/components/`, token di `resources/css/app.css`. Bila contoh berbeda dari file ini, file ini yang berlaku; perbaikan yang lahir di contoh dibawa ke sini lewat `/naz-dev-kit:improve`. Path komponen di bawah adalah path di dalam proyek yang memakai standar ini.
+Sumber kebenaran: file ini (bersama format-desain-sistem.md). Perbaikan yang lahir di proyek dibawa ke sini lewat `/naz-dev-kit:improve`. Path komponen di bawah adalah path di dalam proyek yang memakai standar ini; bila komponennya belum ada, buat mengikuti aturan di file ini.
 
-Pakai standar ini sebagai **default proyek baru di stack tersebut**. Boleh menyimpang hanya atas permintaan Naz.
+Pakai standar ini sebagai bawaan untuk frontend tersebut. Boleh menyimpang hanya atas permintaan pengguna.
 
 ## Aturan emas
 1. **Katalog tunggal.** Setiap komponen reusable punya contoh hidup di halaman Desain Sistem, di `<Group>` yang sesuai dan terdaftar di array `groups` (daftar isi). Komponen berdata server (MasterCrud, CategoryPicker) diwakili tampilan statis + catatan.

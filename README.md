@@ -1,6 +1,6 @@
 # naz-dev-kit
 
-Plugin Claude Code berisi skill eksekusi proyek aplikasi ala Naz.
+Plugin Claude Code berisi skill eksekusi proyek aplikasi.
 
 ## Coba langsung (mode pengembangan)
 ```bash

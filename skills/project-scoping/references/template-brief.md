@@ -22,7 +22,7 @@
 - ...
 
 ## Estimasi
-| Fitur atau pekerjaan | Poin |
+| Fitur atau pekerjaan (desain khusus di baris sendiri: "Desain: <fitur>") | Poin |
 |---|---|
 | ... | ... |
 | Pekerjaan proyek (discovery, dokumen, design system, UAT, rilis) | ... |

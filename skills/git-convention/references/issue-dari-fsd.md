@@ -34,7 +34,7 @@ adalah cacat pemetaan.
    4. Laporan dan tampilan (Low).
    5. Alur WF, setelah menu terkait.
    Requirement yang tergantung OQ terbuka ditandai **Blocked** dan paketnya menunggu issue keputusan.
-4. **Tampilkan tabel pemetaan** (di bawah) dan berhenti. Tunggu persetujuan Naz sebelum menulis atau membuat issue.
+4. **Tampilkan tabel pemetaan** (di bawah) dan berhenti. Tunggu persetujuan pengguna sebelum menulis atau membuat issue.
 5. **Tulis issue** per paket memakai template issue di bawah. Membuat di GitHub (`gh issue create`) hanya bila diminta; setelah dibuat, isi kolom Issue di tabel.
 6. **Cek pemetaan:** jumlah ID di semua issue = jumlah ID aktif di FSD; tidak ada ID ganda; tiap WF dan OQ punya issue.
 

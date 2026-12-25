@@ -1,9 +1,9 @@
 ---
 name: project-scoping
-description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi ala Naz, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
+description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.17.1
+> Skill oleh Naz · naz-dev-kit v0.18.0
 
 # Scoping Proyek: brief, PRD, FSD
 
@@ -56,7 +56,7 @@ Tanpa argumen: cek `docs/`, lalu tawarkan mode yang paling mungkin berikutnya.
 4. Tutup dengan daftar keputusan terbuka dan minta persetujuan.
 
 ### fsd
-1. Dari PRD yang disetujui, ambil modul dan fitur menjadi daftar menu (Modul > Menu Group > Menu). Tunjukkan ke Naz untuk disetujui **sebelum** menulis isi.
+1. Dari PRD yang disetujui, ambil modul dan fitur menjadi daftar menu (Modul > Menu Group > Menu). Tunjukkan ke pengguna untuk disetujui **sebelum** menulis isi.
 2. Tulis per menu dengan template-fsd.md: alamat, hak akses, aturan dan perilaku, tabel requirement. Aturan yang berlaku di banyak menu masuk "Konvensi" dan "Requirement umum".
 3. Tulis alur lintas menu (WF-nn) dan requirement lintas modul dan keamanan.
 4. Jalankan `cek` sendiri sebelum menyerahkan. Kalau FSD besar, serahkan modul demi modul.
@@ -65,7 +65,7 @@ Tanpa argumen: cek `docs/`, lalu tawarkan mode yang paling mungkin berikutnya.
 Untuk aplikasi tanpa dokumen atau dengan dokumen usang. Hasilnya cermin kode, bukan keinginan.
 1. Mulai dari daftar route atau menu dan permission, bukan tebakan fitur.
 2. Tulis perilaku apa adanya. Kode yang tampak salah: tulis perilakunya, beri Catatan "dugaan bug", buat OQ. Jangan diam-diam menulis perilaku yang seharusnya.
-3. Tandai dokumen "mengikuti kode (as-built) per <tanggal>". Setelah Naz memutuskan tiap OQ, ubah requirement lewat `revisi`.
+3. Tandai dokumen "mengikuti kode (as-built) per <tanggal>". Setelah pengguna memutuskan tiap OQ, ubah requirement lewat `revisi`.
 
 ### revisi
 1. Catat di `docs/status.md` (keputusan) dan riwayat versi di bagian atas dokumen.

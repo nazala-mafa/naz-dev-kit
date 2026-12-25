@@ -7,7 +7,7 @@
     {
       "name": "naz-dev-kit",
       "source": "./",
-      "description": "Paket skill Naz untuk eksekusi proyek aplikasi: scoping, UI/UX, backend Laravel, dan orkestrator alur kerja."
+      "description": "Paket skill untuk eksekusi proyek aplikasi: scoping, UI/UX, backend Laravel, dan orkestrator alur kerja."
     }
   ]
 }

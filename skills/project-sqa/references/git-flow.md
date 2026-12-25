@@ -1,6 +1,6 @@
 # Alur Git dan pencatatan OQ
 
-Skill hanya melakukan langkah Git bila Naz memintanya. Aturan umum branch, commit, dan PR ada di skill `git-convention`; di bawah ini hanya yang khusus RTM dan OQ.
+Skill hanya melakukan langkah Git bila pengguna memintanya. Aturan umum branch, commit, dan PR ada di skill `git-convention`; di bawah ini hanya yang khusus RTM dan OQ.
 
 ## Branch dan commit
 
@@ -17,7 +17,7 @@ Skill hanya melakukan langkah Git bila Naz memintanya. Aturan umum branch, commi
 
 ## Pull request
 
-- Target branch sesuai instruksi Naz atau konvensi repo. Tidak jelas: tanya.
+- Target branch sesuai instruksi pengguna atau konvensi repo. Tidak jelas: tanya.
 - Siapkan **dua versi ringkasan**:
   1. Versi RTM/OQ: daftar OQ atau TC yang ditutup, status, dan yang masih parsial.
   2. Versi changelog singkat: perubahan yang terlihat pengguna.
@@ -30,15 +30,15 @@ Skill hanya melakukan langkah Git bila Naz memintanya. Aturan umum branch, commi
 | ID | OQ-nn berikutnya (cek ID terakhir, jangan pakai ulang) |
 | Kategori | Bug (terlihat di kode), Bug (hasil uji), Dugaan keamanan, Requirement tidak jelas, Celah cakupan |
 | Pertanyaan / Gap | Apa yang terjadi vs apa yang diharapkan RTM, dengan ID requirement dan test case |
-| Tindak lanjut | Usulan perbaikan atau pertanyaan untuk Naz |
+| Tindak lanjut | Usulan perbaikan atau pertanyaan untuk pengguna |
 | Prioritas | Critical (stok, saldo, transaksi, keamanan), High, Medium, Low |
-| catatan sementara | Keputusan Naz, bila sudah ada |
+| catatan sementara | Keputusan pengguna, bila sudah ada |
 | Status perbaikan | Kosong sampai diperbaiki. Lalu: `Sudah diperbaiki, menunggu verifikasi (dd/mm/yyyy, commit <sha>). <ringkasan>. Belum dicakup: <sisa>.` |
 
 Bukti: sertakan langkah reproduksi singkat atau nama test yang gagal.
 
 ## Setelah OQ diputuskan
 
-- Keputusan Naz yang mengubah requirement: ubah requirement, lalu sesuaikan atau hapus test case terkait, lalu `report`. Catat di Notes bahwa requirement disesuaikan (mis. "requirement sudah disesuaikan").
+- Keputusan pengguna yang mengubah requirement: ubah requirement, lalu sesuaikan atau hapus test case terkait, lalu `report`. Catat di Notes bahwa requirement disesuaikan (mis. "requirement sudah disesuaikan").
 - Fitur dihapus: hapus test dan test case yang tidak berlaku, dan bersihkan daftar putih atau referensi yang ikut usang.
-- Perbaikan terverifikasi: biarkan Status perbaikan sebagai "menunggu verifikasi" sampai Naz memverifikasi.
+- Perbaikan terverifikasi: biarkan Status perbaikan sebagai "menunggu verifikasi" sampai pengguna memverifikasi.

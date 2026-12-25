@@ -1,9 +1,10 @@
 # naz-dev-kit: konteks pengembangan
 
-Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk eksekusi proyek aplikasi.
+Folder ini adalah plugin Claude Code berisi skill-skill untuk eksekusi proyek aplikasi.
 
 ## Keputusan yang sudah diambil
 - Dasar plugin (metode, konvensi, nilai bawaan) ada di dalam plugin, tidak bersumber dari luar (repo lain, Drive). Sheet yang dibuat saat mengerjakan proyek boleh.
+- Plugin harus bisa dipahami pengguna selain pembuatnya: tidak merujuk repo, proyek, atau referensi pribadi; contoh memakai istilah atau produk yang umum dikenal (mis. WordPress).
 - Penamaan: skill dan command TANPA prefix `naz-` (huruf kecil, angka, tanda hubung; tanpa titik). Namespace plugin sudah memberi prefix, jadi dipanggil `/naz-dev-kit:<nama>`, contoh `/naz-dev-kit:ui-ux`, `/naz-dev-kit:catat`. Nama folder = nilai `name` di frontmatter.
 - Tiap skill punya baris kredit di body: `> Skill oleh Naz · naz-dev-kit vX.Y.Z`
 - Arsitektur: skill spesialis per kebutuhan + satu orkestrator tipis. Detail dipecah ke `references/`, bukan ke skill baru.
@@ -13,6 +14,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - Improvement lewat INBOX.md → /naz-dev-kit:improve, tidak mengedit skill langsung saat sedang mengerjakan proyek.
 
 ## Isi
+- `references/glosarium.md`: istilah bawaan plugin
 - `project-execution`: orkestrator (Ask + scoping + PRD/FSD → UI/UX → implementasi → QA & rilis)
 - `project-ask`: Fase 0, pertanyaan fondasi (jenis, surface, tenancy, stack, auth, hosting, uji) → `docs/fondasi.md`; daftar pertanyaan terstruktur di `references/pertanyaan.json`, juga dipakai form di situs lokal (`scripts/build-docs.py --serve`, halaman Proyek)
 - `project-scoping`: brief, estimasi, scope, PRD, FSD (requirement ber-ID, per menu), mode as-built; ID selaras dengan `project-sqa`
@@ -22,7 +24,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill pribadi Naz untuk ekseku
 - `git-convention`: konvensi Git; template per mode di references: branch, commit-title, commit-message, pull-request, issue
 
 ## Yang masih harus dikerjakan
-- Isi semua bagian bertanda `TODO Naz`, mulai dari `ui-ux/references/selera-visual.md` dan `stack.md`
+- Isi semua bagian bertanda `TODO`, yaitu `project-scoping/references/estimasi-nilai-awal.md` dan `project-execution/references/checklist-rilis.md`
 - Buat Google Sheet estimasi dari `project-scoping/references/estimasi-nilai-awal.md` (metode di `estimasi.md`); sheet hanya alat hitung, nilai tetap bersumber di plugin
 - Uji triggering tiap skill dengan beberapa contoh permintaan
 - Naikkan `version` di `.claude-plugin/plugin.json` dan baris kredit setiap ada perubahan berarti

@@ -237,7 +237,7 @@ def home(pages, version):
             cards.append(f'<a class="card" href="{p["url"]}"><b>{html.escape(p["title"])}</b><span>{html.escape(d)}</span></a>')
     n_ref = sum(1 for p in pages if p["url"].startswith("skill/") and p["sub"] != "SKILL")
     return f"""<h1>naz-dev-kit</h1>
-<p>Plugin Claude Code berisi skill pribadi Naz untuk mengeksekusi proyek aplikasi, dari brief sampai rilis. Versi <b>{version}</b>: {len(cards)} skill, {n_ref} berkas referensi.</p>
+<p>Plugin Claude Code berisi skill untuk mengeksekusi proyek aplikasi, dari brief sampai rilis. Versi <b>{version}</b>: {len(cards)} skill, {n_ref} berkas referensi.</p>
 <p>Baru di sini? Mulai dari <a href="panduan-cepat.html">Panduan cepat</a>. Urutan fase ada di <a href="skill/project-execution/alur-fase.html">Alur fase</a>.</p>
 <h2>Skill</h2><div class="cards">{''.join(cards)}</div>
 <h2>Proyek</h2><div class="cards">

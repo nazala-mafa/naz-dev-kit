@@ -1,6 +1,6 @@
 # Format Desain Sistem (token, profil gaya, personalisasi)
 
-Satu format token yang bisa mewakili banyak gaya UI/UX. Berlaku untuk semua stack; nilai konkret Laravel for Rust ada di design-system-selaras.md.
+Satu format token yang bisa mewakili banyak gaya UI/UX. Berlaku untuk semua stack; nilai konkret untuk Inertia React ada di ui-design-system-selaras.md.
 
 ## Aturan dasar
 - Warna selalu dari palet, tersimpan sebagai variabel CSS terstruktur, didefinisikan sekali di `@layer base` (satu file token). Tanpa hex di komponen.
@@ -22,7 +22,7 @@ Satu format untuk banyak gaya. Tiap proyek memilih satu profil, atau membuat pro
 
 `nama` · palet (hue + step) · peran semantik → palet · font · radius · bayangan · kepadatan (rapat/normal/lega) · gerak · ikon.
 
-Profil bawaan: **Selaras** (lihat selera-visual.md dan design-system-selaras.md). Profil ditulis ke file token sebelum menyentuh komponen.
+Profil bawaan: **Selaras** (lihat selera-visual.md dan ui-design-system-selaras.md). Profil ditulis ke file token sebelum menyentuh komponen.
 
 ## Dapat dikonfigurasi pengguna
 Karena komponen hanya membaca token, pengguna bisa mengubah tampilan lewat Pengaturan > Tampilan.

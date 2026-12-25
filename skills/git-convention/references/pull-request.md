@@ -5,7 +5,7 @@ diminta.
 ## Langkah
 
 1. Baca seluruh riwayat branch terhadap branch dasar (`git log` dan `git diff <dasar>...HEAD`), bukan hanya commit terakhir.
-2. Tentukan target branch dari instruksi Naz atau konvensi repo. Tidak jelas: tanya.
+2. Tentukan target branch dari instruksi pengguna atau konvensi repo. Tidak jelas: tanya.
 3. Judul sama gayanya dengan judul commit (berkas commit-title.md), merangkum seluruh branch.
 4. Isi deskripsi sesuai template. Jalankan test yang relevan sebelum menulis bagian "Cara menguji".
 
