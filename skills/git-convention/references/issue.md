@@ -3,7 +3,7 @@ Keluaran utama: **teks issue**. Membuatnya di GitHub (`gh issue create`) hanya b
 
 ## Aturan
 
-- Judul menyebut masalah atau hasil yang diinginkan, bukan solusinya. Bukan "ubah controller X" tetapi "stok bisa minus saat pengeluaran bersamaan".
+- Judul: pernyataan singkat (maksimal 72 karakter, tanpa titik, bukan pertanyaan) tentang apa yang salah atau apa yang ingin dicapai, bukan cara memperbaikinya. Bukan "ubah controller X" tetapi "stok bisa minus saat pengeluaran bersamaan". Tanpa awalan kosong seperti "penyelesaian masalah". Tugas teknis yang tindakannya sudah diputuskan boleh menyebut tindakannya. Prefix `tipe(modul):` hanya untuk issue paket.
 - Satu issue satu masalah. Dua masalah yang tidak berkaitan menjadi dua issue.
 - Bug: langkah reproduksi, hasil diharapkan vs aktual, lingkungan, dan bukti (pesan error, nama test yang gagal). Tanpa reproduksi, tulis jelas "belum bisa direproduksi" dan apa yang sudah dicoba.
 - Fitur atau tugas: kebutuhan dan alasannya, lalu kriteria selesai yang bisa diperiksa. Aturan ID requirement ada di bawah.

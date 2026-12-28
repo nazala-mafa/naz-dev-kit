@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.4 · 2026-12-28
+- `git-convention`: aturan judul issue diperjelas (pernyataan, maksimal 72 karakter, bukan pertanyaan).
+- Baris kredit semua skill dinaikkan ke v0.18.4.
+
 ## v0.18.3 · 2026-12-28
 - `git-convention`: issue `feat` wajib merujuk ID requirement; `fix` menyebut ID yang dilanggar atau OQ.
 - `project-execution`: siklus per item di Fase 3 dikeluarkan dari diagram alur, karena mengatur pembagian kerja agen dan bukan metode.
