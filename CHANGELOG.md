@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.2 · 2026-12-28
+- `project-execution`: diagram alur fase dikelompokkan menjadi Perancangan dan Pembangunan, ditambah siklus per item di Fase 3.
+- Baris kredit semua skill dinaikkan ke v0.18.2.
+
 ## v0.18.1 · 2026-12-24
 - `ui-ux`: label antarmuka memakai Title Case; kalimat tetap hanya kapital di awal.
 - `ui-ux`: pilihan yang merujuk data master memakai `SearchableSelect` di form apa pun: bisa dicari, tambah cepat di dalam daftar, dan opsi bisa dihapus.
