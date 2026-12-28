@@ -1,6 +1,6 @@
 {
   "name": "naz-dev-kit",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "description": "Paket skill untuk eksekusi proyek aplikasi: scoping, UI/UX, implementasi aplikasi monolit (Laravel, Next.js + Supabase), dan orkestrator alur kerja.",
   "author": {
     "name": "Naz (mafadev)"

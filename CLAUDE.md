@@ -25,7 +25,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill untuk eksekusi proyek ap
 - `git-convention`: konvensi Git; template per mode di references: branch, commit-title, commit-message, pull-request, issue
 
 ## Yang masih harus dikerjakan
-- Isi semua bagian bertanda `TODO`, yaitu `project-scoping/references/estimasi-nilai-awal.md` dan `project-execution/references/checklist-rilis.md`
+- Isi bagian bertanda `TODO` di `project-scoping/references/estimasi-nilai-awal.md`
 - Buat Google Sheet estimasi dari `project-scoping/references/estimasi-nilai-awal.md` (metode di `estimasi.md`); sheet hanya alat hitung, nilai tetap bersumber di plugin
 - Uji triggering tiap skill dengan beberapa contoh permintaan
 - Naikkan `version` di `.claude-plugin/plugin.json` dan baris kredit setiap ada perubahan berarti
