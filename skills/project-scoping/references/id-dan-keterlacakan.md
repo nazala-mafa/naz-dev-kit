@@ -44,18 +44,5 @@ menemukan perilaku yang belum ada di FSD, itu `revisi` FSD atau OQ baru.
 
 ## Pemetaan ke RTM
 
-| Di FSD | Jadi di RTM |
-|---|---|
-| Bab modul | Modul |
-| Judul grup di sidebar | Menu Group (`-` bila tanpa grup) |
-| Bagian menu (x.y) | Menu |
-| Kolom Fitur | Fitur |
-| Kolom Requirement | Requirement Description |
-| Kolom Prioritas | Priority |
-| Keluarga pada ID (FUNC, VAL, BR, AUTH) | Requirement Type (Functional, Data Validation, Business Rule, Authorization) |
-| Baris WF-nn | Tab Workflow Coverage |
-| Baris OQ-nn | Tab Open Questions & Gaps |
-| Metrik dan aturan produk PRD | Bahan test case level Acceptance (UAT) |
-
-Kolom Clarity, usulan skenario, teknik, dan level diisi saat membangun RTM (`project-sqa`), bukan di FSD.
-Requirement yang masih bergantung OQ akan berstatus Needs Clarification di RTM.
+Pemetaan tabel FSD ke kolom RTM ada di **template-rtm.md**. Requirement yang masih bergantung OQ akan
+berstatus Needs Clarification di RTM.

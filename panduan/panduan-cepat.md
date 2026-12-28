@@ -15,11 +15,12 @@ Plugin ini kelihatan rumit karena isinya banyak, tetapi pemakaiannya tiga jalur.
 | Menjalankan proyek dari awal sampai rilis | `project-execution` | Fase 0 sampai 4, status di `docs/status.md` |
 | Memutuskan fondasi proyek (jenis, surface, tenancy, stack, hosting) | `project-ask` | `tanya`, `kunci`, `revisi`; atau isi lewat form di halaman Proyek (`--serve`) |
 | Brief, estimasi, harga | `project-scoping` | `brief` |
+| Proposal untuk calon klien | `project-scoping` | `proposal` |
 | PRD dan FSD (requirement ber-ID) | `project-scoping` | `prd`, `fsd` |
 | Mendokumentasikan aplikasi yang sudah jadi | `project-scoping` | `asbuilt` |
 | Requirement berubah | `project-scoping` | `revisi`, lalu `cek` |
 | Desain layar, alur, komponen | `ui-ux` | Alur kerja di SKILL.md |
-| Fitur backend Laravel | `laravel-backend` | `references/konvensi.md`, `references/stack-*.md` |
+| Implementasi fitur (Laravel, Next.js + Supabase) | `coder-monolith` | `references/konvensi.md`, `references/stack-*.md` |
 | RTM dari FSD | `project-sqa` | `init` |
 | Test per requirement | `project-sqa` | `sync`, `plan`, `write`, `run` |
 | Test gagal | `project-sqa` | `triage`, lalu `report` |
@@ -43,7 +44,7 @@ Desain, backend, RTM, test, dan UAT semuanya turun dari ID itu. Kalau bingung ha
 | 0. Ask | `project-ask` | Pertanyaan inti non-bisnis terjawab, fondasi disetujui dan terkunci (bisnis dan data ditanya saat brief) |
 | 1. Scoping | `project-scoping` | Brief, PRD, FSD disetujui |
 | 2. UI/UX | `ui-ux` | Layar utama disetujui |
-| 3. Implementasi | `laravel-backend`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi |
+| 3. Implementasi | `coder-monolith`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi |
 | 4. QA dan rilis | `project-sqa` | 11 kriteria gerbang lulus |
 
 Diagram lengkap ada di halaman Alur fase.

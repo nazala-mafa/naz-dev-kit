@@ -9,7 +9,7 @@ Sertakan baris versi di bawah judul: `Versi x.y, <tanggal>. Status: draf untuk d
 Product Requirements Document. Versi 1.0, <tanggal>. Status: draf untuk ditinjau.
 
 # 1. Ringkasan
-<Tiga sampai lima kalimat: aplikasi apa, untuk siapa, fokus versi ini, kondisi saat ini.>
+<Tiga sampai empat kalimat: aplikasi apa, untuk siapa, fokus versi ini, kondisi saat ini.>
 
 # 2. Latar Belakang dan Masalah
 - <Masalah nyata yang dialami pengguna, satu per butir, dalam bahasa bisnis>

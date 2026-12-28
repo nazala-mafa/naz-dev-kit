@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.20.0 · 2026-12-29
+- `project-scoping`: mode baru `proposal` dengan `references/template-proposal.md`, penawaran untuk pemilik usaha tanpa istilah teknis; data yang kosong ditandai `[PERLU DIISI]`, total biaya, termin, dan jadwal diperiksa.
+- `project-scoping`: `references/template-rtm.md`, pemetaan tabel requirement FSD ke format RTM milik `project-sqa`. Pemetaan dipindahkan dari `id-dan-keterlacakan.md`; rujukan di `project-sqa` mengikuti.
+- Pedoman penulisan dokumen di `project-scoping/references/pedoman-penulisan.md`, dirujuk `project-scoping`, `project-ask` (fondasi), dan `project-sqa` (UAT).
+- Baris kredit semua skill dinaikkan ke v0.20.0.
+
+## v0.19.0 · 2026-12-29
+- BREAKING: skill `laravel-backend` menjadi `coder-monolith` (`/naz-dev-kit:coder-monolith`), skill implementasi aplikasi monolit lintas stack. Panduan Laravel (PHP) dan Laravel for Rust dipertahankan.
+- `coder-monolith`: panduan baru `references/stack-nextjs-supabase.md` (App Router, client Supabase, kunci publishable dan secret, RLS tabel dan Storage, pendaftaran akun, migrasi SQL, validasi, test tolak-tulis, verifikasi).
+- `coder-monolith`: uji minimal mencakup percobaan oleh pihak yang tidak berhak; stack di luar tabel dicatat dulu di `docs/konvensi-proyek.md`.
+- `project-ask`: FND-13 menambah opsi Next.js + Supabase.
+- `ui-ux`: stack tanpa panduan UI mengikuti jalur `docs/stack-ui.md`.
+- Baris kredit semua skill dinaikkan ke v0.19.0.
+
+## v0.18.5 · 2026-12-29
+- `git-convention`: setelah PR di-merge, branch asal yang tidak terpakai langsung dihapus; branch berumur panjang dikecualikan.
+- Baris kredit semua skill dinaikkan ke v0.18.5.
+
 ## v0.18.4 · 2026-12-28
 - `git-convention`: aturan judul issue diperjelas (pernyataan, maksimal 72 karakter, bukan pertanyaan).
 - Baris kredit semua skill dinaikkan ke v0.18.4.

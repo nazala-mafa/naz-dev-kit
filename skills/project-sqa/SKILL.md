@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.18.4
+> Skill oleh Naz · naz-dev-kit v0.20.0
 
 # SQA: testing berbasis RTM
 
@@ -76,6 +76,7 @@ Tiap kegagalan masuk satu dari tiga kelas, dengan bukti:
 5. Tutup dengan tabel gerbang Fase 4 (kriteria, nilai, lulus atau tidak) sesuai berkas gerbang-fase-4.md milik skill project-execution. Angka dibaca dari Sheet, tidak dihitung dari ingatan.
 
 ### uat
+Tulis mengikuti pedoman-penulisan.md milik skill project-scoping (dibaca klien, jadi memakai sapaan).
 Hanya test case dengan level Acceptance (UAT) yang masuk dokumen UAT. Format tiap butir: ID, prasyarat,
 langkah manual, hasil yang diharapkan, kolom hasil dan tanda tangan. Acceptance Status tetap Pending sampai
 pengguna bisnis menandatangani; skill tidak mengisinya.

@@ -1,14 +1,15 @@
 ---
 name: project-scoping
-description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
+description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi, menyusun proposal untuk calon klien, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, proposal atau penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.18.4
+> Skill oleh Naz · naz-dev-kit v0.20.0
 
 # Scoping Proyek: brief, PRD, FSD
 
 Tiga dokumen, berurutan. Brief untuk klien, PRD untuk pemilik produk, FSD untuk tim. Desain (`ui-ux`), backend
-(`laravel-backend`), RTM, test, dan UAT (`project-sqa`) semuanya turun dari ID requirement di FSD.
+(`coder-monolith`), RTM, test, dan UAT (`project-sqa`) semuanya turun dari ID requirement di FSD.
+Proposal (`docs/proposal.md`) tambahan di luar rantai itu: dibuat dari brief bila pekerjaan perlu ditawarkan ke calon klien.
 
 | Dokumen | Menjawab | Pembaca | Berkas |
 |---|---|---|---|
@@ -19,6 +20,11 @@ Tiga dokumen, berurutan. Brief untuk klien, PRD untuk pemilik produk, FSD untuk 
 Sebelum menulis requirement pertama, baca **references/keluarga-id.md** (memilih FUNC, VAL, BR, AUTH) dan
 **references/kualitas-requirement.md**. Baca **template-prd.md**, **template-fsd.md**, dan
 **id-dan-keterlacakan.md** saat langkahnya membutuhkan.
+**template-proposal.md** dipakai mode `proposal`. **template-rtm.md** (pemetaan tabel requirement FSD ke format RTM
+milik `project-sqa`) dipakai saat menulis tabel requirement, saat `cek` atau `revisi` pada proyek yang sudah punya
+RTM, atau saat ditanya bagaimana FSD masuk RTM. Membangun RTM tetap `project-sqa` mode `init`.
+
+Sebelum menulis dokumen apa pun (brief, proposal, PRD, bagian naratif FSD), baca **references/pedoman-penulisan.md**.
 
 ## Aturan keras
 
@@ -27,7 +33,8 @@ Sebelum menulis requirement pertama, baca **references/keluarga-id.md** (memilih
 - ID requirement tidak dipakai ulang dan tidak diberi nomor ulang. Yang gugur ditandai, bukan dihapus.
 - Jangan menulis requirement yang tidak bisa dinyatakan lulus atau gagal ("mudah dipakai", "cepat").
 - Dokumen mengikuti kenyataan. Perilaku baru dari desain atau kode masuk FSD lewat `revisi`, bukan hanya di kode.
-- Brief tanpa istilah teknis dan tanpa requirement ber-ID. PRD tanpa istilah teknis. FSD boleh menyebut route dan nama permission.
+- Proposal dan brief tanpa istilah teknis dan tanpa requirement ber-ID. PRD tanpa istilah teknis. FSD boleh menyebut route dan nama permission.
+- Harga, biaya, dan masa berlaku penawaran diisi pengguna, tidak dikarang.
 - Scope terlalu besar untuk tenggatnya: usulkan pemotongan, jangan memaksakan. Tandai asumsi dengan jelas.
 
 ## Mode
@@ -37,6 +44,7 @@ Tanpa argumen: cek `docs/`, lalu tawarkan mode yang paling mungkin berikutnya.
 | Mode | Tujuan | Keluaran |
 |---|---|---|
 | `brief` | Gali kebutuhan, pecah fitur, estimasi | `docs/brief.md` |
+| `proposal` | Tawarkan pekerjaan ke calon klien | `docs/proposal.md` |
 | `prd` | Susun PRD dari brief yang disetujui | `docs/prd.md` |
 | `fsd` | Susun FSD dari PRD yang disetujui | `docs/fsd.md` |
 | `asbuilt` | Dokumentasikan aplikasi yang sudah jadi dari kodenya | PRD dan FSD as-built, daftar OQ |
@@ -48,6 +56,12 @@ Tanpa argumen: cek `docs/`, lalu tawarkan mode yang paling mungkin berikutnya.
 2. **Pecah fitur** jadi Wajib (MVP), Penting (bisa menyusul), Nanti (ide tambahan).
 3. **Estimasi** dengan references/estimasi.md: item per proyek, per fitur, dan pemicu tambahan, dalam effort point (bukan satuan waktu), dengan pengali dan buffer per fitur. Waktu tunggu dicatat terpisah.
 4. **Tulis** ke `docs/brief.md` dengan references/template-brief.md.
+
+### proposal
+1. Baca `docs/brief.md`. Belum ada: jalankan `brief` dulu. Brief hanya salah satu sumber data; daftar data lengkap ada di references/template-proposal.md.
+2. Tanyakan sekaligus data yang belum ada. Yang belum dimiliki pengguna ditulis `[PERLU DIISI: nama data]`.
+3. Tulis `docs/proposal.md` mengikuti susunan, gaya, dan aturan data di template, lalu periksa total biaya, termin, dan jadwal.
+4. Di luar proposal, laporkan data yang kosong atau tidak cocok. Skill tidak mengirim proposal ke klien.
 
 ### prd
 1. Baca `docs/brief.md`. Belum ada atau belum disetujui: hentikan, jalankan `brief` dulu.
@@ -70,7 +84,7 @@ Untuk aplikasi tanpa dokumen atau dengan dokumen usang. Hasilnya cermin kode, bu
 ### revisi
 1. Catat di `docs/status.md` (keputusan) dan riwayat versi di bagian atas dokumen.
 2. Requirement baru: nomor berikutnya di keluarganya. Makna berubah (termasuk pindah keluarga): ID lama ditandai Diganti, buat ID baru. Typo atau penjelasan tanpa ubah makna: ubah di tempat. Detail di id-dan-keterlacakan.md.
-3. Laporkan dampak: layar yang perlu didesain ulang (`ui-ux`), migrasi atau route (`laravel-backend`), baris RTM dan test yang usang (`project-sqa`, mode `sync`).
+3. Laporkan dampak: layar yang perlu didesain ulang (`ui-ux`), migrasi atau route (`coder-monolith`), baris RTM dan test yang usang (`project-sqa`, mode `sync`).
 4. Perubahan scope: tanyakan apakah estimasi perlu direvisi.
 
 ### cek
@@ -85,5 +99,5 @@ Periksa dan laporkan, jangan perbaiki diam-diam:
 ## Serah terima
 
 - **`ui-ux`**: satu menu FSD = satu layar atau kelompok layar. Alamat, hak akses, dan aturan jadi masukan; desain tidak mengubah aturan. State kosong, loading, dan error dirancang di `ui-ux`, tetapi pesan validasi dan penolakan yang disebut FSD wajib tampil.
-- **`laravel-backend`**: requirement dan permission jadi daftar kerja migrasi, route, dan validasi. Nama permission dan route mengikuti konvensi proyek (lihat FSD bagian Gambaran Sistem).
+- **`coder-monolith`**: requirement dan permission jadi daftar kerja migrasi, route, dan validasi. Nama permission dan route mengikuti konvensi proyek (lihat FSD bagian Gambaran Sistem).
 - **`project-sqa`**: RTM dibangun dari tabel requirement FSD. Hierarki dan ID diambil apa adanya; keluarga ID menjadi Requirement Type. WF-nn jadi tab Workflow Coverage, OQ-nn jadi tab Open Questions & Gaps, metrik PRD dan alur lintas menu jadi bahan test case level Acceptance (UAT).

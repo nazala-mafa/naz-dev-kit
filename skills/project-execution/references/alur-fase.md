@@ -42,7 +42,7 @@ flowchart TD
     subgraph PB["Pembangunan"]
     direction TB
 
-    subgraph F3["Fase 3 · Implementasi — laravel-backend + ui-ux"]
+    subgraph F3["Fase 3 · Implementasi — coder-monolith + ui-ux"]
         direction TB
         I1["Bangun satu fitur<br/>backend + halaman"] --> I2["project-sqa write + run<br/>test per fitur"]
         I2 --> I3["project-sqa report<br/>isi RTM"]
