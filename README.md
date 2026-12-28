@@ -21,7 +21,7 @@ for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 skills/
   project-execution/   orkestrator
   project-ask/         Ask: keputusan fondasi sebelum scoping (docs/fondasi.md)
-  project-scoping/     brief, PRD, FSD (requirement ber-ID)
+  project-scoping/     brief, proposal, PRD, FSD (requirement ber-ID)
   ui-ux/
   coder-monolith/      implementasi aplikasi monolit (Laravel, Next.js + Supabase)
   project-sqa/         SQA: init RTM dari FSD, testing berbasis RTM, UAT

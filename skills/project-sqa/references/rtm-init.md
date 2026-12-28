@@ -26,7 +26,7 @@ template, jadi tidak dibuat ulang). Setelah diimpor dan pengguna menyetujui, `sy
 
 ### 1. Requirements Inventory
 Satu baris per ID requirement di FSD. Pemetaan kolom sesuai tabel "Pemetaan ke RTM" di
-`project-scoping/references/id-dan-keterlacakan.md`:
+`project-scoping/references/template-rtm.md`:
 
 - Requirement ID, Modul, Menu Group, Menu, Fitur, Requirement Description, Priority: disalin apa adanya, tanpa mengubah kalimat.
 - Requirement Type: dari keluarga pada ID (FUNC, VAL, BR, AUTH). Tidak ditebak dari kalimat.

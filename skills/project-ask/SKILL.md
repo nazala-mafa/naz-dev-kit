@@ -3,7 +3,7 @@ name: project-ask
 description: Mengumpulkan keputusan fondasi proyek aplikasi dalam dua ranah, yaitu non-bisnis (stack, lingkungan, login, hosting, pengujian; ditanyakan di awal) dan bisnis (jenis aplikasi, surface, tenancy, semua soal data, integrasi; ditanyakan saat brief), lalu mengunci hasilnya di docs/fondasi.md. Gunakan saat proyek baru dimulai (Fase 0), saat brief perlu pertanyaan bisnis, saat keputusan fondasi berubah, atau saat diminta "tanya dulu proyeknya seperti apa".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.19.0
+> Skill oleh Naz · naz-dev-kit v0.20.0
 
 # Ask: keputusan fondasi
 
@@ -22,6 +22,7 @@ Pertanyaan baru: kalau menyangkut data atau aturan domain, `ranah` = `bisnis`, a
 
 Daftar pertanyaan ada di **references/pertanyaan.json** (sumber tunggal). Format berkas keluaran ada di
 **references/format-fondasi.md**.
+`docs/fondasi.md` ditulis mengikuti pedoman-penulisan.md milik skill project-scoping (dokumen internal, tanpa sapaan).
 
 ## Aturan keras
 

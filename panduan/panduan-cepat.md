@@ -15,6 +15,7 @@ Plugin ini kelihatan rumit karena isinya banyak, tetapi pemakaiannya tiga jalur.
 | Menjalankan proyek dari awal sampai rilis | `project-execution` | Fase 0 sampai 4, status di `docs/status.md` |
 | Memutuskan fondasi proyek (jenis, surface, tenancy, stack, hosting) | `project-ask` | `tanya`, `kunci`, `revisi`; atau isi lewat form di halaman Proyek (`--serve`) |
 | Brief, estimasi, harga | `project-scoping` | `brief` |
+| Proposal untuk calon klien | `project-scoping` | `proposal` |
 | PRD dan FSD (requirement ber-ID) | `project-scoping` | `prd`, `fsd` |
 | Mendokumentasikan aplikasi yang sudah jadi | `project-scoping` | `asbuilt` |
 | Requirement berubah | `project-scoping` | `revisi`, lalu `cek` |
