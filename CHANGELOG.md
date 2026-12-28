@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.19.0 · 2026-12-29
+- BREAKING: skill `laravel-backend` menjadi `coder-monolith` (`/naz-dev-kit:coder-monolith`), skill implementasi aplikasi monolit lintas stack. Panduan Laravel (PHP) dan Laravel for Rust dipertahankan.
+- `coder-monolith`: panduan baru `references/stack-nextjs-supabase.md` (App Router, client Supabase, kunci publishable dan secret, RLS tabel dan Storage, pendaftaran akun, migrasi SQL, validasi, test tolak-tulis, verifikasi).
+- `coder-monolith`: uji minimal mencakup percobaan oleh pihak yang tidak berhak; stack di luar tabel dicatat dulu di `docs/konvensi-proyek.md`.
+- `project-ask`: FND-13 menambah opsi Next.js + Supabase.
+- `ui-ux`: stack tanpa panduan UI mengikuti jalur `docs/stack-ui.md`.
+- Baris kredit semua skill dinaikkan ke v0.19.0.
+
 ## v0.18.5 · 2026-12-29
 - `git-convention`: setelah PR di-merge, branch asal yang tidak terpakai langsung dihapus; branch berumur panjang dikecualikan.
 - Baris kredit semua skill dinaikkan ke v0.18.5.

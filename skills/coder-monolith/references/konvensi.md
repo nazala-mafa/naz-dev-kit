@@ -1,4 +1,4 @@
-# Konvensi Backend
+# Konvensi Implementasi
 
 Berlaku untuk semua bahasa dan framework. Penerapan dan cek sebelum selesai ada di file stack:
 
@@ -6,6 +6,7 @@ Berlaku untuk semua bahasa dan framework. Penerapan dan cek sebelum selesai ada 
 |---|---|
 | Laravel (PHP) | stack-laravel-php.md |
 | Laravel for Rust | stack-laravel-rust.md |
+| Next.js + Supabase | stack-nextjs-supabase.md |
 
 Kalau proyek sudah punya pola yang berbeda, jalankan cek-gap.md. Keputusan di `docs/konvensi-proyek.md` proyek mengalahkan berkas ini.
 

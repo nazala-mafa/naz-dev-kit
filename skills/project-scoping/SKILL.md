@@ -3,12 +3,12 @@ name: project-scoping
 description: Menyusun brief, scope, estimasi, PRD, dan FSD (requirement ber-ID per menu) proyek aplikasi, atau mendokumentasikan aplikasi yang sudah jadi (as-built). Gunakan saat ada permintaan proyek baru dari klien, ide produk yang perlu dirumuskan, penawaran harga, saat scope atau requirement berubah, atau sebelum desain UI, RTM, dan UAT dimulai.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.18.5
+> Skill oleh Naz · naz-dev-kit v0.19.0
 
 # Scoping Proyek: brief, PRD, FSD
 
 Tiga dokumen, berurutan. Brief untuk klien, PRD untuk pemilik produk, FSD untuk tim. Desain (`ui-ux`), backend
-(`laravel-backend`), RTM, test, dan UAT (`project-sqa`) semuanya turun dari ID requirement di FSD.
+(`coder-monolith`), RTM, test, dan UAT (`project-sqa`) semuanya turun dari ID requirement di FSD.
 
 | Dokumen | Menjawab | Pembaca | Berkas |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Untuk aplikasi tanpa dokumen atau dengan dokumen usang. Hasilnya cermin kode, bu
 ### revisi
 1. Catat di `docs/status.md` (keputusan) dan riwayat versi di bagian atas dokumen.
 2. Requirement baru: nomor berikutnya di keluarganya. Makna berubah (termasuk pindah keluarga): ID lama ditandai Diganti, buat ID baru. Typo atau penjelasan tanpa ubah makna: ubah di tempat. Detail di id-dan-keterlacakan.md.
-3. Laporkan dampak: layar yang perlu didesain ulang (`ui-ux`), migrasi atau route (`laravel-backend`), baris RTM dan test yang usang (`project-sqa`, mode `sync`).
+3. Laporkan dampak: layar yang perlu didesain ulang (`ui-ux`), migrasi atau route (`coder-monolith`), baris RTM dan test yang usang (`project-sqa`, mode `sync`).
 4. Perubahan scope: tanyakan apakah estimasi perlu direvisi.
 
 ### cek
@@ -85,5 +85,5 @@ Periksa dan laporkan, jangan perbaiki diam-diam:
 ## Serah terima
 
 - **`ui-ux`**: satu menu FSD = satu layar atau kelompok layar. Alamat, hak akses, dan aturan jadi masukan; desain tidak mengubah aturan. State kosong, loading, dan error dirancang di `ui-ux`, tetapi pesan validasi dan penolakan yang disebut FSD wajib tampil.
-- **`laravel-backend`**: requirement dan permission jadi daftar kerja migrasi, route, dan validasi. Nama permission dan route mengikuti konvensi proyek (lihat FSD bagian Gambaran Sistem).
+- **`coder-monolith`**: requirement dan permission jadi daftar kerja migrasi, route, dan validasi. Nama permission dan route mengikuti konvensi proyek (lihat FSD bagian Gambaran Sistem).
 - **`project-sqa`**: RTM dibangun dari tabel requirement FSD. Hierarki dan ID diambil apa adanya; keluarga ID menjadi Requirement Type. WF-nn jadi tab Workflow Coverage, OQ-nn jadi tab Open Questions & Gaps, metrik PRD dan alur lintas menu jadi bahan test case level Acceptance (UAT).

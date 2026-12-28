@@ -46,12 +46,12 @@ Versi 1.0, <tanggal>. Status: draf untuk ditinjau | disetujui (terkunci <tanggal
 ## Keputusan non-bisnis
 | ID | Keputusan | Jawaban | Status | Dibaca oleh |
 |---|---|---|---|---|
-| FND-09 | Tenancy | Multi-tenant | dijawab | project-scoping, laravel-backend, project-sqa |
+| FND-09 | Tenancy | Multi-tenant | dijawab | project-scoping, coder-monolith, project-sqa |
 
 (satu baris per pertanyaan yang berlaku, urut ID; pertanyaan bersyarat yang tidak berlaku tidak ditulis)
 
 ## Lingkungan
-Dari FND-14. Checklist default untuk `laravel-backend` (konfigurasi `.env` per lingkungan), `project-sqa` (lingkungan test), dan `project-execution` (checklist rilis).
+Dari FND-14. Checklist default untuk `coder-monolith` (konfigurasi `.env` per lingkungan), `project-sqa` (lingkungan test), dan `project-execution` (checklist rilis).
 | Layanan | Dev | Test | Produksi |
 |---|---|---|---|
 | Basis data | MySQL / MariaDB | SQLite (memori) | MySQL / MariaDB |
@@ -78,6 +78,6 @@ Sama formatnya dengan di atas, untuk pertanyaan ranah `bisnis` (termasuk semua k
 
 Keputusan fondasi mempengaruhi semua tahap, jadi mengubahnya bukan edit biasa.
 1. Catat di Riwayat revisi: ID, nilai lama dan baru, alasan, tanggal.
-2. Tulis daftar dampak: dokumen yang harus direvisi (`project-scoping revisi`), layar yang didesain ulang (`ui-ux`), migrasi atau route (`laravel-backend`), baris RTM dan test yang usang (`project-sqa sync`).
+2. Tulis daftar dampak: dokumen yang harus direvisi (`project-scoping revisi`), layar yang didesain ulang (`ui-ux`), migrasi atau route (`coder-monolith`), baris RTM dan test yang usang (`project-sqa sync`).
 3. Naikkan versi `fondasi.md` dan buka lagi gerbang fase yang terdampak di `docs/status.md`.
 4. Persetujuan ada pada pengguna sebelum perubahan diterapkan.

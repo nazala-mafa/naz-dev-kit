@@ -10,7 +10,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill untuk eksekusi proyek ap
 - Arsitektur: skill spesialis per kebutuhan + satu orkestrator tipis. Detail dipecah ke `references/`, bukan ke skill baru.
 - Orkestrator hanya menyebut nama skill lain, tidak menyalin isinya.
 - Sikap kerja (kritis, bukan yes-man, beri rekomendasi) hanya hidup di `hooks/sikap-kerja.md`, disuntikkan hook SessionStart. Jangan salin ke SKILL.md.
-- Konflik konvensi proyek vs plugin: konfirmasi dulu, catat di `docs/konvensi-proyek.md` proyek. Aturannya di `hooks/sikap-kerja.md`; panduan cek gap backend di `laravel-backend/references/cek-gap.md`.
+- Konflik konvensi proyek vs plugin: konfirmasi dulu, catat di `docs/konvensi-proyek.md` proyek. Aturannya di `hooks/sikap-kerja.md`; panduan cek gap backend di `coder-monolith/references/cek-gap.md`.
 - Improvement lewat INBOX.md → /naz-dev-kit:improve, tidak mengedit skill langsung saat sedang mengerjakan proyek.
 
 ## Isi
@@ -19,7 +19,7 @@ Folder ini adalah plugin Claude Code berisi skill-skill untuk eksekusi proyek ap
 - `project-ask`: Fase 0, pertanyaan fondasi (jenis, surface, tenancy, stack, auth, hosting, uji) → `docs/fondasi.md`; daftar pertanyaan terstruktur di `references/pertanyaan.json`, juga dipakai form di situs lokal (`scripts/build-docs.py --serve`, halaman Proyek)
 - `project-scoping`: brief, estimasi, scope, PRD, FSD (requirement ber-ID, per menu), mode as-built; ID selaras dengan `project-sqa`
 - `ui-ux`: selera visual, komponen, stack & kapasitas
-- `laravel-backend`: konvensi Laravel, pola CRUD
+- `coder-monolith`: implementasi aplikasi monolit lintas stack (Laravel, Next.js + Supabase); bagian umum di SKILL.md, detail per stack di references
 - `project-sqa`: SQA, testing aplikasi dengan RTM (Google Sheet) sebagai sumber kebenaran: init, sync, plan, write, run, triage, report, uat
 - `git-convention`: konvensi Git; template per mode di references: branch, commit-title, commit-message, pull-request, issue
 
