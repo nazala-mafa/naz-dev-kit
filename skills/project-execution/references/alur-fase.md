@@ -76,29 +76,6 @@ flowchart TD
     G4 -->|waiver hanya oleh pengguna,<br/>tidak untuk Critical| R
 ```
 
-## Siklus per item di Fase 3
-
-Satu item = satu requirement FSD, atau satu fitur kecil. Kerjakan satu item sampai selesai sebelum mengambil berikutnya. "Otomatis" berarti langkah yang hasilnya ditentukan perintah (test, lint, merge), bukan penilaian agen.
-
-```mermaid
-flowchart TD
-    R["ready · pengguna"] -->|kriteria terima jelas| P["plan · agen"]
-    P -->|rencana| C["code · agen, di branch atau worktree"]
-    C -->|commit| V["verify · otomatis: test + lint"]
-    V -->|lulus| RV["review · agen dengan konteks bersih"]
-    RV -->|tanpa temuan blokir| AC["accept · pengguna"]
-    AC -->|disetujui| D["done · merge + RTM diperbarui"]
-
-    V -.->|gagal, maks. 3×| C
-    RV -.->|temuan blokir, maks. 3×| C
-    V -.->|3× gagal| B["blocked · pengguna diberi tahu"]
-    RV -.->|3× gagal| B
-    C -.->|requirement ambigu| B
-    B -.->|requirement diperjelas| R
-```
-
-Agen tidak mengubah requirement sendiri. Reviewer memeriksa bahwa test memang menguji kriteria terima. Versi ringkas: ready → code → verify → accept → done.
-
 ## Cara membaca
 
 - Perancangan (Fase 0-2) menentukan apa yang dibangun; Pembangunan (Fase 3-4) membuatnya jalan, teruji, dan rilis.

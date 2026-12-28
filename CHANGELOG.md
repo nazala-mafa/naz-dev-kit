@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.3 · 2026-12-28
+- `git-convention`: issue `feat` wajib merujuk ID requirement; `fix` menyebut ID yang dilanggar atau OQ.
+- `project-execution`: siklus per item di Fase 3 dikeluarkan dari diagram alur, karena mengatur pembagian kerja agen dan bukan metode.
+- `git-convention`: syarat item layak dikerjakan (`ready`) di mode `paket`.
+- Baris kredit semua skill dinaikkan ke v0.18.3.
+
 ## v0.18.2 · 2026-12-28
 - `project-execution`: diagram alur fase dikelompokkan menjadi Perancangan dan Pembangunan, ditambah siklus per item di Fase 3.
 - Baris kredit semua skill dinaikkan ke v0.18.2.

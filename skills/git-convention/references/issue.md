@@ -6,7 +6,11 @@ Keluaran utama: **teks issue**. Membuatnya di GitHub (`gh issue create`) hanya b
 - Judul menyebut masalah atau hasil yang diinginkan, bukan solusinya. Bukan "ubah controller X" tetapi "stok bisa minus saat pengeluaran bersamaan".
 - Satu issue satu masalah. Dua masalah yang tidak berkaitan menjadi dua issue.
 - Bug: langkah reproduksi, hasil diharapkan vs aktual, lingkungan, dan bukti (pesan error, nama test yang gagal). Tanpa reproduksi, tulis jelas "belum bisa direproduksi" dan apa yang sudah dicoba.
-- Fitur atau tugas: kebutuhan dan alasannya, lalu kriteria selesai yang bisa diperiksa. Sebut ID requirement (REQ) bila ada; kalau belum ada di FSD, itu `project-scoping revisi`, bukan diam-diam menambah.
+- Fitur atau tugas: kebutuhan dan alasannya, lalu kriteria selesai yang bisa diperiksa. Aturan ID requirement ada di bawah.
+- ID requirement menurut label, untuk proyek yang punya FSD:
+  - `feat`: **wajib**. Belum ada ID berarti `project-scoping revisi` dulu, baru issue dibuat. Ide yang belum diputuskan tidak perlu jadi issue.
+  - `fix`: sebut ID yang dilanggar. Tidak ada yang cocok berarti celah di FSD: catat sebagai OQ dan sebut ID OQ-nya.
+  - `chore`, `refactor`, `ci`: tidak perlu, karena tidak mengubah perilaku.
 - OQ di RTM yang dijadikan issue: salin ID OQ, ringkas gap-nya, dan tautkan kedua arah.
 - Label mengikuti tipe commit (`feat`, `fix`, `docs`, ...), ditambah prioritas Critical, High, Medium, Low sesuai definisi RTM.
 - Jangan menulis rahasia atau data pelanggan di issue.
@@ -54,6 +58,6 @@ Judul: <hasil yang diinginkan>
 ## Di luar cakupan
 <yang sengaja tidak termasuk>
 
-Terkait: <REQ-..., PRD bagian ...>
+Terkait: <REQ-... (wajib untuk feat), PRD bagian ...>
 Label: feat, <prioritas>
 ```

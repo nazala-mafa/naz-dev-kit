@@ -50,6 +50,18 @@ Disimpan di `docs/paket-kerja.md` (satu berkas, diperbarui, bukan dibuat ulang).
 
 Status: `Menunggu` (ada dependensi), `Siap`, `Berjalan`, `Blocked` (tergantung OQ), `Selesai`.
 
+## Syarat layak dikerjakan (ready)
+
+`Siap` berarti dependensinya terpenuhi. `ready` berarti pengguna memutuskan item itu dikerjakan sekarang. Item baru boleh `ready` bila semua terpenuhi:
+
+- [ ] ID requirement ada di FSD (untuk `feat`).
+- [ ] Kriteria selesainya bisa diuji.
+- [ ] Tidak ada OQ terbuka yang menyangkutnya.
+- [ ] Item yang menjadi dependensinya sudah selesai.
+- [ ] Desainnya sudah disetujui, bila ada layar.
+
+Hanya pengguna yang menetapkan `ready`. Kekurangan syarat ditanyakan, tidak ditebak.
+
 ## Template issue paket
 
 ```
