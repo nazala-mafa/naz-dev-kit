@@ -3,7 +3,7 @@ name: git-convention
 description: Konvensi dan template Git: nama branch, judul commit, pesan commit lengkap, pull request, dan issue. Gunakan saat diminta membuat atau menamai branch, menulis atau memperbaiki pesan commit, menyiapkan PR atau issue, atau merapikan riwayat Git sebelum diserahkan.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.18.4
+> Skill oleh Naz · naz-dev-kit v0.18.5
 
 # Konvensi Git
 
@@ -19,6 +19,8 @@ tercatat langsung dipakai).
 - Jangan `--no-verify`, `--amend`, atau force push pada commit yang sudah di-push atau branch bersama, kecuali pengguna memintanya.
 - Jangan meng-commit rahasia (`.env`, kunci, kredensial). Kalau ada di perubahan, hentikan dan laporkan.
 - Baca `git status` dan `git diff` sebelum menulis. Teks menggambarkan diff, bukan niat.
+
+- Setelah PR di-merge, langsung hapus branch asalnya yang tidak terpakai (aturan dan pengecualian: `references/pull-request.md`).
 
 ## Mode dan template
 

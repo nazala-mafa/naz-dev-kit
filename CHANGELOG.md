@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.18.5 · 2026-12-29
+- `git-convention`: setelah PR di-merge, branch asal yang tidak terpakai langsung dihapus; branch berumur panjang dikecualikan.
+- Baris kredit semua skill dinaikkan ke v0.18.5.
+
 ## v0.18.4 · 2026-12-28
 - `git-convention`: aturan judul issue diperjelas (pernyataan, maksimal 72 karakter, bukan pertanyaan).
 - Baris kredit semua skill dinaikkan ke v0.18.4.

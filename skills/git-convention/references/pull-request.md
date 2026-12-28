@@ -19,6 +19,19 @@ diminta.
 - Akhiri deskripsi dengan baris atribusi yang ditentukan harness, bila ada.
 - PR yang memuat perubahan tidak berkaitan: sarankan dipecah.
 
+## Setelah PR di-merge
+
+Langsung hapus branch asal PR, tanpa perlu diminta lagi:
+
+1. Pastikan PR benar-benar `MERGED` (`gh pr view <nomor> --json state,headRefName`). PR yang ditutup tanpa merge: jangan hapus.
+2. Pindah ke branch dasar dan perbarui (`git switch <dasar> && git pull --ff-only`).
+3. Hapus di remote (`git push origin --delete <branch>`), kecuali host sudah menghapusnya, lalu di lokal (`git branch -d <branch>`) dan `git fetch --prune`.
+
+Jangan hapus:
+- Branch default dan branch berumur panjang (`master`, `main`, `dev`, `develop`, `staging`, `production`, `release/*`), walaupun menjadi asal PR.
+- Branch yang masih menjadi dasar PR lain yang terbuka, atau dipakai worktree.
+- Branch yang punya commit di luar PR. `git branch -d` menolak: laporkan, jangan ganti `-D`. Kecuali squash atau rebase merge dan ujung branch sama dengan head PR yang di-merge.
+
 ---
 
 ```
