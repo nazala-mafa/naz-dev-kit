@@ -44,13 +44,22 @@ flowchart TD
 
     subgraph F3["Fase 3 · Implementasi — coder-monolith + ui-ux"]
         direction TB
-        I1["Bangun satu fitur<br/>backend + halaman"] --> I2["project-sqa write + run<br/>test per fitur"]
-        I2 --> I3["project-sqa report<br/>isi RTM"]
-        I3 -->|fitur berikutnya| I1
+        I1["Siapkan satu fitur<br/>ID requirement + OQ"] --> I2["Rencana<br/>data, hak akses, test"]
+        I2 --> I3["Code<br/>backend + halaman"]
+        I3 --> I4["Test<br/>project-sqa write + run"]
+        I4 --> I5["Preview<br/>alur utama, kasus gagal, 360px"]
+        I4 -->|gagal| I6["Debug: project-sqa triage"]
+        I5 -->|gagal| I6
+        I6 -->|maks. 3 kali| I3
+        I6 -->|masih gagal| IB["Blocked<br/>lapor ke pengguna"]
+        I5 -->|lolos| I7["Cek sebelum selesai<br/>project-sqa report"]
+        I7 --> I8{"Pengguna menerima?"}
+        I8 -->|belum| I3
+        I8 -->|ya, fitur berikutnya| I1
     end
 
     INIT -.->|RTM jadi acuan test| F3
-    F3 --> G3{{"Gerbang 3<br/>Semua requirement Critical dan High<br/>sudah diimplementasi"}}
+    F3 --> G3{{"Gerbang 3<br/>Semua requirement Critical dan High<br/>sudah diimplementasi<br/>dan test fiturnya lulus"}}
     G3 -->|belum| F3
     G3 -->|lulus| F4
 
@@ -81,4 +90,5 @@ flowchart TD
 - Perancangan (Fase 0-2) menentukan apa yang dibangun; Pembangunan (Fase 3-4) membuatnya jalan, teruji, dan rilis.
 - Fase 0 (Ask) memutuskan fondasi non-bisnis (stack, lingkungan, login, hosting, uji); pertanyaan bisnis dan data ditanyakan di awal brief lewat `project-ask bisnis`. Mengubah fondasi yang sudah terkunci lewat `project-ask revisi`, dengan daftar dampak ke gerbang yang terbuka lagi.
 - Garis putus-putus: `init` dijalankan setelah FSD disetujui, bersamaan dengan Fase 2; RTM-nya dipakai di Fase 3.
-- Bug ditangani di dalam Fase 4. Perubahan requirement, improvement, dan fitur baru keluar lewat `revisi`, lalu melewati gerbang lagi.
+- Fase 3 berputar per fitur; batas ulang dan syarat selesai ada di `putaran-fitur.md`.
+- Bug ditangani di dalam fase tempat ditemukannya (Fase 3 per fitur, Fase 4 regresi). Perubahan requirement, improvement, dan fitur baru keluar lewat `revisi`, lalu melewati gerbang lagi.
