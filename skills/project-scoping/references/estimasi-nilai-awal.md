@@ -115,11 +115,11 @@ Aplikasi stok kecil, 2 peran, 10 menu, tanpa pihak ketiga, tanpa desain khusus (
 |---|---|---|
 | Login (A1), E2E | 4 x 1,3 x 1,1 | 5,5 |
 | Role dan permission (A5) | 13 x 1,1 | 14,5 |
-| 3 CRUD dasar (B1) | 3 x 5,5 x 1,1 | 18 |
-| 2 CRUD berelasi (B2) | 2 x 8,5 x 1,1 | 18,5 |
+| 3 CRUD dasar (B1) | 3 x 6 (5,5 x 1,1 per fitur) | 18 |
+| 2 CRUD berelasi (B2) | 2 x 9,5 (8,5 x 1,1 per fitur) | 19 |
 | Transaksi stok (C2), E2E, sebagian baru | 24 x 1,3 x 1,25 | 39 |
 | Laporan (D1) | 5 x 1,1 | 5,5 |
-| **F** | | **101** |
+| **F** | | **101,5** |
 
 | Per proyek | Poin |
 |---|---|
@@ -131,4 +131,4 @@ Aplikasi stok kecil, 2 peran, 10 menu, tanpa pihak ketiga, tanpa desain khusus (
 | Pelatihan 2 peran | 10 |
 | **Jumlah** | **89** |
 
-**Total proyek: 190 poin.** Waktu tunggu dicatat terpisah.
+**Total proyek: 190,5 poin.** Waktu tunggu dicatat terpisah.
