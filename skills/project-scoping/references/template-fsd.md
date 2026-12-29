@@ -22,6 +22,7 @@ Functional Specification Document. Versi 1.0, <tanggal>. Status: draf untuk diti
 ## 2.1 Arsitektur
 | Bagian | Cakupan | Lokasi kode |
 |---|---|---|
+<Lebih dari satu surface: tabel Surface, lihat "Surface dan tenancy".>
 ## 2.2 Pemisahan data dan hak akses
 ## 2.3 Konvensi halaman daftar, form, dan pesan
 
@@ -70,6 +71,21 @@ Urutan nomor mengikuti sidebar aplikasi. Hierarki: Modul (bab) > Menu Group (bil
 | REQ-FUNC-010 | Tambah stok | Petugas dapat mencatat stok harian per rak. | High |
 | REQ-VAL-010 | Satu data per tanggal | Stok untuk rak dan tanggal yang sama ditolak dengan pesan di field tanggal. | High |
 ```
+
+## Surface dan tenancy
+
+Dari `docs/fondasi.md` (FND-08 sampai FND-12). Satu surface dan satu pemilik data: tidak ada tambahan apa pun.
+
+**Lebih dari satu surface.** Di 2.1, di bawah tabel arsitektur:
+
+| Surface | Pengguna | Login | Alamat dasar |
+|---|---|---|---|
+| Publik | Pengunjung anonim | Tanpa | / |
+| Panel tenant | Admin tenant | Wajib | /admin |
+
+Lalu tiap menu mendapat baris `- **Surface:** <nama dari tabel 2.1>` di atas Alamat. Menu yang tampil di dua surface dengan hak atau isi berbeda ditulis sebagai dua menu. Tabel requirement tidak berubah: surface diturunkan dari menunya.
+
+**Multi-tenant.** Di 2.2 tulis: apa itu tenant, strategi isolasi (FND-10), tabel atau data yang milik tenant dan yang global, peran per surface (FND-12), bisakah satu pengguna anggota beberapa tenant, dan akses admin platform (FND-11). Requirement AUTH isolasi tenant ditulis di "Requirement Lintas Modul dan Keamanan".
 
 ## Aturan isi
 

@@ -20,7 +20,7 @@ Kalau proyek sudah punya pola yang berbeda, jalankan cek-gap.md. Keputusan di `d
 - Data master: soft delete. Transaksi: tidak dihapus, pakai status batal/void.
 - Status dan jenis: enum, bukan string bebas.
 - Perubahan skema lewat migrasi maju. Migrasi yang sudah jalan di produksi tidak diubah.
-- Data milik tenant/outlet selalu diakses lewat satu lapisan yang ber-scope.
+- Data milik tenant/outlet selalu diakses lewat satu lapisan yang ber-scope. Aplikasi multi-tenant: tenancy.md.
 
 ## Alur request
 - Handler/controller tipis: otorisasi, panggil logika, kembalikan respons.
