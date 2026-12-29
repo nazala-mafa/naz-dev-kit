@@ -8,3 +8,6 @@ Panduan UI plugin ini untuk Inertia + React + TypeScript. Bahasa backend (PHP, R
 
 ## Frontend lain
 Bila FND-13 memilih stack tanpa panduan UI (mis. Next.js + Supabase) atau proyek yang sudah ada memakai frontend lain, ikuti aturan konflik konvensi: konfirmasi dulu. Jika tetap dipakai, susun bersama pengguna berkas `docs/stack-ui.md` di proyek dengan bagian yang sama (Dikuasai, Bisa tapi butuh waktu lebih, Hindari, Format output). Konvensi token di format-desain-sistem.md tetap berlaku.
+
+### Design system untuk frontend lain
+Sumbernya `docs/desain-sistem.md` di proyek. Belum ada: susun dari komponen yang sudah dipakai proyek, ditambah aturan ui-design-system-selaras.md yang tidak bergantung framework (aturan emas, pola halaman, pola input) yang diterjemahkan ke komponen stack itu. Konfirmasi dulu, lalu catat keputusannya di `docs/konvensi-proyek.md`.

@@ -48,7 +48,7 @@ Disimpan di `docs/paket-kerja.md` (satu berkas, diperbarui, bukan dibuat ulang).
 | Penjualan / Alur WF-01 | #19 | 3.1 | WF-01 | Critical | #14, #15 | Menunggu |
 | Keputusan OQ-03 | #20 | 9 | OQ-03 | High | - | Terbuka |
 
-Status: `Menunggu` (ada dependensi), `Siap`, `Berjalan`, `Blocked` (tergantung OQ), `Selesai`.
+Status: `Menunggu` (ada dependensi), `Siap`, `Berjalan`, `Blocked` (tergantung OQ, atau gagal setelah batas ulang), `Menunggu penerimaan` (putaran per fitur), `Selesai`.
 
 ## Syarat layak dikerjakan (ready)
 

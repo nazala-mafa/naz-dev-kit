@@ -1,6 +1,6 @@
 # Standar Desain Sistem (profil Selaras)
 
-**Cakupan: proyek Inertia + React + TypeScript + Tailwind, apa pun bahasa backend-nya** (PHP, Rust, Golang, atau lainnya). Untuk frontend lain (mis. Blade), file ini tidak berlaku; ikuti stack.md (indeks stack) dan selera-visual.md saja.
+**Cakupan: proyek Inertia + React + TypeScript + Tailwind, apa pun bahasa backend-nya** (PHP, Rust, Golang, atau lainnya). Untuk frontend lain (mis. Blade), file ini tidak berlaku; ikuti stack.md (indeks stack, termasuk jalur design system frontend lain) dan selera-visual.md.
 
 Sumber kebenaran: file ini (bersama format-desain-sistem.md). Perbaikan yang lahir di proyek dibawa ke sini lewat `/naz-dev-kit:improve`. Path komponen di bawah adalah path di dalam proyek yang memakai standar ini; bila komponennya belum ada, buat mengikuti aturan di file ini.
 

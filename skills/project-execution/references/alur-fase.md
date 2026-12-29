@@ -44,7 +44,7 @@ flowchart TD
 
     subgraph F3["Fase 3 · Implementasi — coder-monolith + ui-ux"]
         direction TB
-        I1["Siapkan satu fitur<br/>ID requirement + OQ"] --> I2["Rencana<br/>data, hak akses, test"]
+        I1["Siapkan satu fitur<br/>ID requirement + OQ"] --> I2["Rencana disetujui<br/>data, hak akses, test, branch"]
         I2 --> I3["Code<br/>backend + halaman"]
         I3 --> I4["Test<br/>project-sqa write + run"]
         I4 --> I5["Preview<br/>alur utama, kasus gagal, 360px"]

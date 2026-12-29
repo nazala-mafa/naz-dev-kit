@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.21.2
+> Skill oleh Naz · naz-dev-kit v0.22.0
 
 # SQA: testing berbasis RTM
 
@@ -63,10 +63,11 @@ skenario, teknik, dan level ditandai `usulan init` sampai pengguna menyetujui.
 2. Catat perintah yang dipakai dan hasilnya apa adanya. Kegagalan tidak diringkas menjadi "sebagian lulus".
 
 ### triage
-Tiap kegagalan masuk satu dari tiga kelas, dengan bukti:
+Tiap kegagalan masuk satu dari empat kelas, dengan bukti:
 - **Bug aplikasi.** Usulkan OQ baru (template di **git-flow.md**) atau perbaikan `fix(OQ-xx)`.
 - **Test salah.** Perbaiki test.
 - **Requirement salah atau usang.** Tanyakan ke pengguna. Requirement berubah hanya atas keputusan pengguna; kalau fitur dihapus, test case ikut dihapus.
+- **Cacat UX tanpa requirement** (mis. notifikasi menutupi tombol). Muncul karena perubahan yang sedang dikerjakan: perbaiki. Sudah ada sebelumnya atau di luar fitur: jangan diperbaiki, usulkan OQ (kategori Celah cakupan) dan lapor.
 
 ### report
 1. Perbarui Test Case Inventory: Automation Status, Execution Status, Defect ID, Evidence (spec), Cakupan Parsial, Notes.
