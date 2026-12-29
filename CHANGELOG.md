@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.20.2 · 2026-12-30
+- `coder-monolith`: `references/stack-nextjs-supabase.md` memuat konvensi validasi form dan pesan galat (skema tunggal client dan server, konversi angka, pesan per field dengan atribut ARIA, pemetaan galat server ke field, pemeriksaan `error` Supabase, batas berkas) beserta contoh kode.
+- Baris kredit semua skill dinaikkan ke v0.20.2.
+
 ## v0.20.1 · 2026-12-29
 - `project-execution`: `references/checklist-rilis.md` memuat butir periksa soal pendaftaran akun, hak tulis database dan storage, kunci rahasia, isian bawaan di form, port layanan lokal, galat simpan/hapus/unggah, aturan hapus data, serta env dan gambar di produksi. Penanda `TODO` dihapus.
 - Baris kredit semua skill dinaikkan ke v0.20.1.
