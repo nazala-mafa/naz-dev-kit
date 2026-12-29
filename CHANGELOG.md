@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.21.2 · 2026-12-30
+- `ui-ux`: `gali-selera.md` menambah penetapan warna dasar (logo atau 3 hue), pemetaan pasangan kata ke token, 3 arah awal sebagai cadangan saat pengguna tanpa acuan, lokasi HTML perbandingan, serta syarat kunci (kontras AA, mode gelap bila FND-31 = Ya, batas 5 putaran lalu OQ).
+- Baris kredit semua skill dinaikkan ke v0.21.2.
+
 ## v0.21.1 · 2026-12-30
 - `git-convention`: checklist di deskripsi PR menjadi opsional dan secara bawaan tidak ditulis; dipakai bila diminta atau diputuskan di `docs/konvensi-proyek.md`.
 - Templat PR repo ini tidak lagi memuat "Checklist sign-off".
