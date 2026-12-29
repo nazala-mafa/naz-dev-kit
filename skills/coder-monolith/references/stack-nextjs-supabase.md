@@ -77,10 +77,160 @@ create policy "products_insert_admin" on public.products
 - Perbarui tipe: `supabase gen types typescript --local > <berkas tipe proyek>`.
 - Tulisan ke beberapa tabel yang harus atomik dibuat sebagai function Postgres (`rpc`); beberapa panggilan `supabase-js` bukan satu transaksi.
 
-## Validasi
-- Validasi di server dengan skema (mis. Zod `safeParse`, bila proyek memakainya) di tiap Server Action dan Route Handler. Tipe TypeScript dan atribut form bukan validasi.
+## Validasi dan pesan galat
+
+Tampilan form (letak pesan, tombol saat proses, toast) mengikuti skill `ui-ux` (`references/komponen.md`); di sini hanya penerapannya.
+
+### Lapisan
+- Satu skema (mis. Zod, bila proyek memakainya) per form, di modul yang bisa diimpor client dan server (bukan modul `server-only`). Client memakainya untuk umpan balik cepat; tiap Server Action dan Route Handler **mengulanginya**. Tipe TypeScript dan atribut form bukan validasi.
+- Aturan yang tidak boleh dilanggar juga dipasang di database (`not null`, `check`, `unique`, foreign key, RLS), karena Data API bisa dipanggil tanpa lewat Next.js.
 - Skema mendaftar field yang diterima (allowlist); jangan meneruskan `FormData` atau body mentah ke `insert`/`update`. `user_id` dan peran diambil dari sesi, bukan input.
-- Aturan yang tidak boleh dilanggar juga dipasang sebagai constraint database (`not null`, `check`, `unique`, foreign key), karena Data API bisa dipanggil tanpa lewat Next.js.
+- Batas tipe dan ukuran berkas ada di skema (client dan server) **dan** di bucket (lihat Storage).
+- Pesan ditulis dalam bahasa antarmuka proyek (bawaan: Indonesia), spesifik per aturan. Pesan asli Postgres atau Storage dicatat di log server, tidak ditampilkan.
+
+### Skema dan angka
+`Number('')` menghasilkan `0`, jadi `z.coerce.number()` langsung pada input form meloloskan isian kosong. Periksa teksnya dulu, baru konversi.
+
+```ts
+// lib/schemas/product.ts
+import { z } from 'zod' // Zod 4
+
+const price = z
+  .string()
+  .trim()
+  .min(1, { error: 'Harga belum diisi', abort: true })
+  // tanpa pemisah ribuan: "1.500" ditolak agar tidak terbaca 1,5
+  .regex(/^-?\d+([.,]\d{1,2})?$/, { error: 'Harga harus angka tanpa pemisah ribuan' })
+  .transform((v) => Number(v.replace(',', '.')))
+  .pipe(z.number().min(0, { error: 'Harga tidak boleh negatif' }))
+
+export const productSchema = z.object({
+  sku: z.string().trim().min(1, { error: 'SKU belum diisi' }),
+  price,
+  photo: z
+    .file({ error: 'Foto belum dipilih' })
+    .min(1, { error: 'Foto belum dipilih', abort: true })
+    .max(500 * 1024, { error: 'Foto maksimal 500 KB' })
+    .mime(['image/jpeg', 'image/png'], { error: 'Foto harus JPG atau PNG' }),
+})
+
+export type FormState = {
+  fieldErrors?: Partial<Record<keyof z.input<typeof productSchema>, string[]>>
+  message?: string // hanya galat yang tidak milik satu field
+}
+```
+
+### Server Action
+- **Setiap** panggilan Supabase (query, `rpc`, Auth, Storage) diperiksa `error`-nya; `supabase-js` mengembalikannya, bukan melempar. Bila gagal, jangan `redirect` dan jangan mengirim pesan berhasil.
+- `update`/`delete` yang tersaring RLS tidak menghasilkan error: tambahkan `.select()` dan anggap 0 baris sebagai gagal.
+- Galat milik satu field dipetakan ke field itu: unique violation (`23505`), check violation (`23514`), gagal unggah. Kenali lewat `code` dan nama constraint, bukan seluruh teks pesan.
+
+```ts
+// app/products/actions.ts
+'use server'
+import { redirect } from 'next/navigation'
+import { z } from 'zod'
+import { productSchema, type FormState } from '@/lib/schemas/product'
+import { createClient } from '@/lib/supabase/server'
+
+export async function createProduct(formData: FormData): Promise<FormState> {
+  const supabase = await createClient()
+  const { data: auth, error: authError } = await supabase.auth.getClaims()
+  if (authError || auth?.claims.app_metadata?.role !== 'admin') {
+    return { message: 'Anda tidak berhak menambah produk' }
+  }
+
+  const parsed = productSchema.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) return { fieldErrors: z.flattenError(parsed.error).fieldErrors }
+  const { sku, price, photo } = parsed.data
+
+  const bucket = supabase.storage.from('products')
+  const path = crypto.randomUUID()
+  const upload = await bucket.upload(path, photo, { contentType: photo.type })
+  if (upload.error) {
+    console.error(upload.error)
+    return { fieldErrors: { photo: ['Foto gagal diunggah, coba lagi'] } }
+  }
+
+  const { error } = await supabase.from('products').insert({ sku, price, photo_path: path })
+  if (error) {
+    console.error(error)
+    const cleanup = await bucket.remove([path]) // butuh policy delete (dan select)
+    if (cleanup.error) console.error(cleanup.error)
+    if (error.code === '23505' && error.message.includes('products_sku_key')) {
+      return { fieldErrors: { sku: ['SKU sudah dipakai'] } }
+    }
+    return { message: 'Produk gagal disimpan, coba lagi' }
+  }
+  redirect('/products')
+}
+```
+
+### Form
+- Tiap input punya pesannya sendiri, `aria-invalid`, dan `aria-describedby` yang menunjuk pesan itu. Pesan hilang begitu isian field itu diubah.
+- Hanya `message` (galat umum) yang tampil di atas form atau sebagai toast.
+- React mereset field tak terkontrol setelah `<form action={...}>` selesai, termasuk saat action mengembalikan galat. Kirim lewat `onSubmit` + `startTransition` (atau kembalikan nilai isian sebagai `defaultValue`; input berkas tetap kosong).
+
+```tsx
+// app/products/product-form.tsx
+'use client'
+import { useState, useTransition } from 'react'
+import { z } from 'zod'
+import { productSchema, type FormState } from '@/lib/schemas/product'
+import { createProduct } from './actions'
+
+const fields = [
+  { name: 'sku', label: 'SKU' },
+  { name: 'price', label: 'Harga', inputMode: 'decimal' },
+  { name: 'photo', label: 'Foto', type: 'file', accept: 'image/jpeg,image/png' },
+] as const
+
+export function ProductForm() {
+  const [state, setState] = useState<FormState>({})
+  const [pending, startTransition] = useTransition()
+
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const formData = new FormData(e.currentTarget)
+    const parsed = productSchema.safeParse(Object.fromEntries(formData))
+    if (!parsed.success) {
+      setState({ fieldErrors: z.flattenError(parsed.error).fieldErrors })
+      return
+    }
+    setState({})
+    startTransition(async () => setState(await createProduct(formData)))
+  }
+
+  return (
+    <form onSubmit={submit} noValidate>
+      {state.message && <p role="alert">{state.message}</p>}
+      {fields.map(({ name, label, ...input }) => {
+        const error = state.fieldErrors?.[name]?.[0]
+        return (
+          <div key={name}>
+            <label htmlFor={name}>{label}</label>
+            <input
+              {...input}
+              id={name}
+              name={name}
+              aria-invalid={!!error}
+              aria-describedby={error ? `${name}-error` : undefined}
+              onChange={() =>
+                setState((s) => ({ ...s, fieldErrors: { ...s.fieldErrors, [name]: undefined } }))
+              }
+            />
+            {error && <p id={`${name}-error`}>{error}</p>}
+          </div>
+        )
+      })}
+      <button disabled={pending}>{pending ? 'Menyimpan…' : 'Simpan'}</button>
+    </form>
+  )
+}
+```
+
+- Gagal unggah dari browser (berkas besar) diperlakukan sama: periksa `error`, tampilkan di field berkas, jangan lanjut menyimpan.
+- Kode galat Storage berbeda antar versi: bila perlu dibedakan (mis. berkas sudah ada), periksa bentuk `error` pada versi terpasang.
 
 ## Test tolak-tulis
 Tiap tabel dan bucket punya bukti bahwa yang tidak berhak ditolak, **tanpa lewat UI**:
