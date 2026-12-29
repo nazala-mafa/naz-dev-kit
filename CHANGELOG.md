@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.21.0 · 2026-12-30
+- `project-execution`: `references/putaran-fitur.md`, putaran per fitur di Fase 3 (siapkan, rencana, code, test, preview, debug maksimal 3 kali, selesai) dengan penerimaan pengguna tiap fitur. Fase 3 dan 4 tetap terpisah.
+- Gerbang 3 diperketat: semua requirement Critical dan High sudah diimplementasi dan test fiturnya lulus. Syarat masuk Fase 4, diagram alur, dan panduan cepat mengikuti.
+- Baris kredit semua skill dinaikkan ke v0.21.0.
+
 ## v0.20.2 · 2026-12-30
 - `coder-monolith`: `references/stack-nextjs-supabase.md` memuat konvensi validasi form dan pesan galat (skema tunggal client dan server, konversi angka, pesan per field dengan atribut ARIA, pemetaan galat server ke field, pemeriksaan `error` Supabase, batas berkas) beserta contoh kode.
 - Baris kredit semua skill dinaikkan ke v0.20.2.

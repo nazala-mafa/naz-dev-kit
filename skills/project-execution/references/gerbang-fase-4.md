@@ -5,7 +5,7 @@ bukan dihitung ulang di sini. Yang memutuskan lulus atau tidak adalah pengguna; 
 
 ## Syarat masuk
 
-- Gerbang Fase 3 lulus (semua requirement Critical dan High sudah diimplementasi).
+- Gerbang Fase 3 lulus (semua requirement Critical dan High sudah diimplementasi dan test fiturnya lulus).
 - RTM sudah ada (`project-sqa init`, dari FSD yang disetujui). Tanpa RTM, Fase 4 tidak dimulai.
 
 ## Kriteria

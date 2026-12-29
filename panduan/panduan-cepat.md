@@ -44,8 +44,10 @@ Desain, backend, RTM, test, dan UAT semuanya turun dari ID itu. Kalau bingung ha
 | 0. Ask | `project-ask` | Pertanyaan inti non-bisnis terjawab, fondasi disetujui dan terkunci (bisnis dan data ditanya saat brief) |
 | 1. Scoping | `project-scoping` | Brief, PRD, FSD disetujui |
 | 2. UI/UX | `ui-ux` | Layar utama disetujui |
-| 3. Implementasi | `coder-monolith`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi |
+| 3. Implementasi | `coder-monolith`, `ui-ux`, `project-sqa` | Semua requirement Critical dan High sudah diimplementasi dan test fiturnya lulus |
 | 4. QA dan rilis | `project-sqa` | 11 kriteria gerbang lulus |
+
+Di Fase 3, satu fitur dikerjakan sampai selesai: siapkan, rencana, code, test, preview, debug (maksimal 3 kali), lalu kamu terima hasilnya.
 
 Diagram lengkap ada di halaman Alur fase.
 
