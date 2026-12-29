@@ -130,9 +130,9 @@ per menu (FSD, panduan), persentase dari F + D (komunikasi, UAT), atau tetap (br
 deploy, data awal). Item yang tidak berlaku tidak dihitung.
 
 ## Nilai dan Google Sheet
-Nilai bawaan (poin per jenis pekerjaan, tambahan, buffer, rumus proyek) ada di `estimasi-nilai-awal.md`. Saat
-mengerjakan proyek, perhitungan dijalankan di Google Sheet proyek yang diisi dari nilai tersebut, dan angkanya
-bebas disetel di sana. Perubahan yang berlaku untuk semua proyek disalin balik ke plugin.
+Nilai bawaan (poin per jenis pekerjaan, tambahan, buffer, rumus proyek) ada di `estimasi-nilai-awal.md`. Google
+Sheet proyek opsional: bila dipakai, isi dari nilai tersebut dan angkanya bebas disetel di sana; tanpa sheet,
+hitung di brief. Perubahan yang berlaku untuk semua proyek disalin balik ke plugin.
 
 ## Kalibrasi
 - Catat per fitur: kode, poin, waktu manusia (brief, tinjau, uji, perbaikan), jumlah putaran perbaikan. Waktu mesin tidak dicatat.
