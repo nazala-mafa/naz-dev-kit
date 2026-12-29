@@ -25,6 +25,7 @@ Plugin ini kelihatan rumit karena isinya banyak, tetapi pemakaiannya tiga jalur.
 | Test per requirement | `project-sqa` | `sync`, `plan`, `write`, `run` |
 | Test gagal | `project-sqa` | `triage`, lalu `report` |
 | Dokumen UAT | `project-sqa` | `uat` |
+| Daftar fitur dan progres | `project-sqa` | `tracker` |
 | Nama branch, judul dan pesan commit, PR, issue | `git-convention` | `branch`, `commit-title`, `commit-message`, `pull-request`, `issue`, `paket` |
 
 ## 3. Benang merahnya: ID requirement
