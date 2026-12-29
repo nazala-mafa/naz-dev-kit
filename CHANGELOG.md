@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.20.1 · 2026-12-29
+- `project-execution`: `references/checklist-rilis.md` memuat butir periksa soal pendaftaran akun, hak tulis database dan storage, kunci rahasia, isian bawaan di form, port layanan lokal, galat simpan/hapus/unggah, aturan hapus data, serta env dan gambar di produksi. Penanda `TODO` dihapus.
+- Baris kredit semua skill dinaikkan ke v0.20.1.
+
 ## v0.20.0 · 2026-12-29
 - `project-scoping`: mode baru `proposal` dengan `references/template-proposal.md`, penawaran untuk pemilik usaha tanpa istilah teknis; data yang kosong ditandai `[PERLU DIISI]`, total biaya, termin, dan jadwal diperiksa.
 - `project-scoping`: `references/template-rtm.md`, pemetaan tabel requirement FSD ke format RTM milik `project-sqa`. Pemetaan dipindahkan dari `id-dan-keterlacakan.md`; rujukan di `project-sqa` mengikuti.
