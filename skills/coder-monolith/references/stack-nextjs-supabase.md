@@ -71,7 +71,7 @@ create policy "products_insert_admin" on public.products
 - Setelan dashboard yang diubah dicatat di dokumen proyek karena tidak ikut migrasi.
 
 ## Migrasi SQL
-- `supabase migration new <nama>` menghasilkan berkas di `supabase/migrations/`; uji dengan `supabase db reset` (menghapus data **lokal**).
+- `supabase migration new <nama>` menghasilkan berkas di `supabase/migrations/`; terapkan dengan `supabase migration up` (tidak menghapus data). `supabase db reset` menghapus semua data lokal: hanya bila database tidak sedang dipakai, atau sudah disetujui.
 - Skema, grant, policy, bucket, dan policy Storage masuk migrasi, bukan diketik di dashboard. Proyek yang sudah diubah lewat dashboard: tarik dulu dengan `supabase db pull`.
 - `supabase db push` ke proyek hosted dan perintah `--linked` hanya setelah disetujui.
 - Perbarui tipe: `supabase gen types typescript --local > <berkas tipe proyek>`.
@@ -241,7 +241,7 @@ Tiap tabel dan bucket punya bukti bahwa yang tidak berhak ditolak, **tanpa lewat
 
 ## Cek sebelum selesai
 Pakai script di `package.json` bila ada.
-1. `supabase db reset` (bila ada migrasi baru)
+1. Bila ada migrasi baru: `supabase migration up`. Uji dari nol dengan `supabase db reset` **menghapus semua data lokal**; jalankan hanya bila database tidak sedang dipakai atau sudah disetujui, selain itu sebut sebagai belum dicek.
 2. Typecheck: `npx next typegen && npx tsc --noEmit`
 3. Lint: `npx eslint .` (`next lint` sudah dihapus di Next.js 16)
 4. Test: runner proyek dan `supabase test db` bila ada. Vitest belum mendukung Server Component `async`; itu diuji lewat E2E.

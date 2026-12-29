@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.22.0 · 2026-12-30
+- `project-execution`: `putaran-fitur.md` mengatur alat test di langkah Siapkan, persetujuan rencana, waktu branch dan commit, perubahan kecil, revisi requirement sebelum Code, pengisi RTM, status `Menunggu penerimaan`, aturan Preview, dan peringatan perintah yang menghapus data.
+- `coder-monolith`: cek Next.js + Supabase memakai `supabase migration up`; `supabase db reset` hanya bila database tidak dipakai atau disetujui.
+- `project-sqa`: `triage` menambah kelas cacat UX tanpa requirement.
+- `ui-ux`: jalur design system untuk frontend selain Inertia (`docs/desain-sistem.md`).
+- `git-convention`: status paket `Menunggu penerimaan`.
+- Baris kredit semua skill dinaikkan ke v0.22.0.
+
 ## v0.21.2 · 2026-12-30
 - `ui-ux`: `gali-selera.md` menambah penetapan warna dasar (logo atau 3 hue), pemetaan pasangan kata ke token, 3 arah awal sebagai cadangan saat pengguna tanpa acuan, lokasi HTML perbandingan, serta syarat kunci (kontras AA, mode gelap bila FND-31 = Ya, batas 5 putaran lalu OQ).
 - Baris kredit semua skill dinaikkan ke v0.21.2.

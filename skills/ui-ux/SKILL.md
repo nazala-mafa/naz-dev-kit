@@ -3,12 +3,12 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang dipilih proyek. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.21.2
+> Skill oleh Naz · naz-dev-kit v0.22.0
 
 # UI/UX
 
 ## Sebelum mendesain, baca:
-- **references/ui-design-system-selaras.md**: wajib untuk proyek Inertia + React + TypeScript, apa pun bahasa backend-nya. Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran. Susun layar dari komponen yang sudah ada, jangan merakit ulang.
+- **references/ui-design-system-selaras.md**: wajib untuk proyek Inertia + React + TypeScript, apa pun bahasa backend-nya. Standar desain sistem (token, komponen, pola halaman); file itu sumber kebenaran. Susun layar dari komponen yang sudah ada, jangan merakit ulang. Frontend lain: jalur "Design system untuk frontend lain" di stack.md.
 - **references/stack.md**: wajib. Indeks stack; pakai stack yang dipilih proyek (`docs/fondasi.md`, FND-13). Desain harus bisa dibangun dengan kemampuan yang tercantum di sana.
 - **references/format-desain-sistem.md**: wajib. Konvensi variabel palet, profil gaya per proyek, dan personalisasi tampilan oleh pengguna.
 - **references/selera-visual.md**: warna, tipografi, gaya yang disukai dan dihindari.
@@ -23,7 +23,7 @@ description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang 
 2. **Alur layar dulu, visual belakangan.** Buat daftar layar dan perpindahannya sebelum menyentuh warna.
 3. **Desktop-first untuk aplikasi admin** (tabel lebar, form dua panel); pastikan tetap terpakai di layar sempit. Mobile-first hanya untuk aplikasi yang memang dipakai di ponsel (mis. halaman publik, aplikasi pelanggan).
 4. **Lengkapi semua state**: kosong, loading, error, sukses.
-5. **Pakai komponen standar.** Tabel, select, judul halaman, form, toast, dan hover mengikuti ui-design-system-selaras.md. Elemen baru berarti komponen baru plus contohnya di halaman Desain Sistem.
+5. **Pakai komponen standar.** Tabel, select, judul halaman, form, toast, dan hover mengikuti design system proyek (ui-design-system-selaras.md, atau `docs/desain-sistem.md` untuk frontend lain). Elemen baru berarti komponen baru plus contohnya di halaman Desain Sistem.
 6. **Output** berupa kode yang langsung bisa dipakai di stack proyek (lihat file stack proyek), bukan sekadar deskripsi.
 
 ## Prinsip
