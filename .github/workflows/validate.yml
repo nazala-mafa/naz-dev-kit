@@ -19,12 +19,21 @@ jobs:
     name: Checklist PR terisi
     runs-on: ubuntu-latest
     steps:
-      - name: Semua kotak centang harus dicentang
+      # Checklist opsional: hanya kotak di bawah judul yang memuat "Checklist" yang diperiksa
+      - name: Kotak di bagian Checklist harus dicentang
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          if printf '%s' "$BODY" | grep -qE '^\s*- \[ \]'; then
-            echo "::error::Masih ada kotak checklist yang belum dicentang di deskripsi PR"
-            printf '%s' "$BODY" | grep -E '^\s*- \[ \]'
+          kosong=$(printf '%s\n' "$BODY" | awk '
+            /^[[:space:]]*```/ { kode = !kode }
+            !kode && /^#+[[:space:]]/ {
+              n = index($0, " ") - 1
+              if (tolower($0) ~ /checklist/) { level = n } else if (n <= level) { level = 0 }
+            }
+            !kode && level && /^[[:space:]]*[-*+] \[ \]/
+          ')
+          if [ -n "$kosong" ]; then
+            echo "::error::Masih ada kotak yang belum dicentang di bagian Checklist deskripsi PR"
+            printf '%s\n' "$kosong"
             exit 1
           fi

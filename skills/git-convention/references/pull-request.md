@@ -18,6 +18,8 @@ diminta.
 - Perubahan terlihat pengguna: tambahkan satu paragraf ringkas gaya changelog.
 - Akhiri deskripsi dengan baris atribusi yang ditentukan harness, bila ada.
 - PR yang memuat perubahan tidak berkaitan: sarankan dipecah.
+- Checklist opsional dan secara bawaan tidak ditulis di deskripsi PR. Pakai hanya bila pengguna memintanya atau `docs/konvensi-proyek.md` memutuskannya. Template PR repo yang sudah memuat checklist adalah pola proyek: bila belum diputuskan, konfirmasi dulu lalu catat.
+- Checklist yang dipakai diletakkan di bawah judul `## Checklist`; kotaknya dicentang hanya untuk hal yang benar-benar sudah diperiksa.
 
 ## Setelah PR di-merge
 

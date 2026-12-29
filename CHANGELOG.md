@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.21.1 · 2026-12-30
+- `git-convention`: checklist di deskripsi PR menjadi opsional dan secara bawaan tidak ditulis; dipakai bila diminta atau diputuskan di `docs/konvensi-proyek.md`.
+- Templat PR repo ini tidak lagi memuat "Checklist sign-off".
+- CI "Checklist PR terisi": hanya memeriksa kotak di bawah judul yang memuat "Checklist"; PR tanpa checklist lulus.
+- Baris kredit semua skill dinaikkan ke v0.21.1.
+
 ## v0.21.0 · 2026-12-30
 - `project-execution`: `references/putaran-fitur.md`, putaran per fitur di Fase 3 (siapkan, rencana, code, test, preview, debug maksimal 3 kali, selesai) dengan penerimaan pengguna tiap fitur. Fase 3 dan 4 tetap terpisah.
 - Gerbang 3 diperketat: semua requirement Critical dan High sudah diimplementasi dan test fiturnya lulus. Syarat masuk Fase 4, diagram alur, dan panduan cepat mengikuti.
