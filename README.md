@@ -24,7 +24,7 @@ skills/
   project-scoping/     brief, proposal, PRD, FSD (requirement ber-ID)
   ui-ux/
   coder-monolith/      implementasi aplikasi monolit (Laravel, Next.js + Supabase)
-  project-sqa/         SQA: init RTM dari FSD, testing berbasis RTM, UAT
+  project-sqa/         SQA: init RTM dari FSD, testing berbasis RTM, UAT, Feature Tracker
   git-convention/      konvensi Git: template branch, commit, PR, issue
 commands/
   mulai-proyek.md

@@ -1,9 +1,9 @@
 ---
 name: project-sqa
-description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, atau menyusun dokumen UAT.
+description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, menyusun dokumen UAT, atau membuat Feature Tracker (daftar fitur dan progres).
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.22.1
+> Skill oleh Naz · naz-dev-kit v0.23.0
 
 # SQA: testing berbasis RTM
 
@@ -36,6 +36,7 @@ Tanpa argumen, jalankan `sync` lalu tawarkan langkah berikutnya. Proyek yang bel
 | `triage` | Analisis kegagalan | Klasifikasi tiap kegagalan, usulan OQ |
 | `report` | Tulis hasil ke RTM | Pembaruan di Test Case Inventory dan dokumen pemetaan |
 | `uat` | Susun dokumen UAT | Dokumen dari test case level Acceptance (UAT) |
+| `tracker` | Susun Feature Tracker (daftar fitur dan progres) | CSV per tab di `docs/tracker/` |
 
 ### init
 Hanya bila RTM belum ada dan FSD sudah disetujui. Detail langkah, pemetaan kolom, dan pemeriksaan di
@@ -82,6 +83,10 @@ Hanya test case dengan level Acceptance (UAT) yang masuk dokumen UAT. Format tia
 langkah manual, hasil yang diharapkan, kolom hasil dan tanda tangan. Acceptance Status tetap Pending sampai
 pengguna bisnis menandatangani; skill tidak mengisinya.
 
+### tracker
+Daftar fitur dan status pengerjaannya, menunjuk RTM lewat REQ ID. Format, status, dan aturan isian di
+**references/feature-tracker.md**. Skill menulis CSV; pengguna mengimpornya.
+
 ## Alur kerja Git
 
 Lihat **references/git-flow.md**: satu branch per paket pekerjaan, satu commit per OQ atau per test case.
@@ -94,3 +99,4 @@ Lihat **references/git-flow.md**: satu branch per paket pekerjaan, satu commit p
 - `references/conventions-to-verify.md`: butir konvensi yang ikut diuji (nilainya dari proyek)
 - `references/env-gotchas.md`: jebakan umum lingkungan test (yang khusus proyek dari dokumentasi proyek)
 - `references/git-flow.md`: branch, commit, PR, template OQ
+- `references/feature-tracker.md`: template Feature Tracker (mode `tracker`)

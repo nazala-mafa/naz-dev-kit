@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.23.0 · 2026-12-30
+- `project-sqa`: mode `tracker` dan `references/feature-tracker.md`, template Feature Tracker (daftar fitur dan progres) dengan tab `Progres`, `Rekap`, dan `Akses` opsional.
+- Baris kredit semua skill dinaikkan ke v0.23.0.
+
 ## v0.22.1 · 2026-12-30
 - `project-scoping`: `estimasi.md` menyatakan Google Sheet proyek opsional; tanpa sheet, hitung di brief.
 - `project-scoping`: contoh di `estimasi-nilai-awal.md` dibulatkan per fitur (F = 101,5; total 190,5 poin).
