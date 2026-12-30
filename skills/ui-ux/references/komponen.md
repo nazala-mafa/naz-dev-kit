@@ -1,6 +1,6 @@
 # Pola Komponen
 
-Daftar komponen dan aturan lengkap (untuk Inertia React TypeScript): ui-design-system-selaras.md. Ringkasan pola umum:
+Daftar komponen dan aturan lengkap (untuk Inertia React TypeScript): ui-design-system-selaras.md; Next.js lewat stack-nextjs.md. Ringkasan pola umum:
 
 ## Tombol
 - Primer: `btn-primary`, satu per layar, untuk aksi utama

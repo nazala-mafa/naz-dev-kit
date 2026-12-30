@@ -20,7 +20,8 @@ ditambah test fitur yang sudah ada. Syarat selesai tetap sama.
 ## Alat test
 
 Di langkah Siapkan, pastikan alat test untuk level yang dibutuhkan sudah terpasang. Belum ada: usulkan
-pemasangannya sebelum Code, dan jangan memasang tanpa persetujuan. Selama belum ada, cek sementara (skrip di
+pemasangannya (usulan per stack di `level-strategy.md` milik skill `project-sqa`; bawaan dari OQ di
+`docs/fondasi.md`) sebelum Code, dan jangan memasang tanpa persetujuan. Selama belum ada, cek sementara (skrip di
 luar repo, tanpa memasang paket di proyek) boleh untuk Preview dan Debug, mengikuti aturan lingkungan bersama.
 Cek sementara tidak menggantikan syarat selesai 1.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.28.0 · 2026-12-30
+- `project-ask`: opsi dan default FND-14 (lingkungan) mengikuti stack di FND-13, termasuk di form situs lokal; default FND-16 tidak lagi menyebut `decimal(15,2)` (#37). Golang dan stack lainnya tidak punya default lingkungan.
+- `ui-ux`: `references/stack-nextjs.md` (shadcn/ui + Tailwind) beserta bagian Selaras yang berlaku; FND-30 tidak menawarkan Selaras untuk stack yang tidak didukung (#38). Belum diuji di proyek nyata.
+- `project-ask` `kunci` mencatat ada tidaknya alat test (belum ada menjadi OQ), dan `project-sqa` memberi usulan alat per stack (#39). Belum diuji di proyek nyata.
+- Baris kredit semua skill dinaikkan ke v0.28.0.
+
 ## v0.27.0 · 2026-12-30
 - Otorisasi data untuk basis data yang diakses dari browser (#36): pertanyaan inti FND-48 (pendaftaran akun) dan FND-49 (siapa boleh menulis), butir periksa RLS, Storage, dan signup di `cek-gap.md`, serta test tolak-tulis di `conventions-to-verify.md`.
 - Issue bersusun (#40): FND-50 (susunan issue), induk dan sub-issue di mode `paket`, kolom `Induk` di `docs/paket-kerja.md`, dan kolom `Issue` di Feature Tracker.

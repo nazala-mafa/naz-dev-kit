@@ -356,6 +356,20 @@ def berlaku(q, jawaban):
     a = jawaban.get(k["id"]) or {}
     return a.get("nilai") is not None and a.get("nilai") != k["bukan"]
 
+def sesuaikan(q, jawaban):
+    """Opsi dan default pertanyaan berkunci 'ikut' mengikuti varian jawaban yang diikuti (mis. stack)."""
+    if "varian" not in q:
+        return q
+    acuan = (jawaban.get(q["ikut"]) or {}).get("nilai")
+    v = next((v for v in q["varian"] if acuan in v["stack"]), None)
+    out = {**q, "default": v.get("default") if v else None}
+    opsi = v.get("opsi") if v else None
+    if isinstance(opsi, list):
+        out["opsi"] = opsi
+    elif opsi:
+        out["baris"] = [{**b, "opsi": opsi.get(b["id"], b["opsi"])} for b in q["baris"]]
+    return out
+
 def cek_nilai(q, nilai):
     t = q["tipe"]
     if t == "teks":
@@ -453,6 +467,7 @@ def api_simpan(p):
             raise ApiError(409, "Berkas berubah sejak form dimuat")
         if d.get("terkunci" if q["ranah"] == "non-bisnis" else "terkunci_bisnis"):
             raise ApiError(423, "Bagian ini sudah terkunci; ubah lewat /naz-dev-kit:project-ask revisi")
+        q = sesuaikan(q, d["jawaban"])
         if status == "ditunda":
             nilai = None
         elif status == "default":
@@ -548,7 +563,18 @@ function terapkan(){
  S.prog.replaceChildren(unit('non-bisnis','Non-bisnis (Fase 0)','/naz-dev-kit:project-ask kunci.'),
   unit('bisnis','Bisnis (saat brief)','/naz-dev-kit:project-ask kunci bisnis.'))}
 
-function buat(q){
+function sesuaikan(q){
+ if(!q.varian)return q;
+ const acuan=(S.jawaban[q.ikut]||{}).nilai;const v=q.varian.find(x=>x.stack.includes(acuan));
+ const out=Object.assign({},q,{default:v&&v.default!=null?v.default:null});
+ if(v&&v.opsi){if(Array.isArray(v.opsi))out.opsi=v.opsi;else out.baris=q.baris.map(b=>Object.assign({},b,{opsi:v.opsi[b.id]||b.opsi}))}
+ return out}
+function cocok(q,v){if(v==null)return true;
+ if(q.tipe==='matriks')return q.baris.every(b=>q.kolom.every(k=>v[b.id]&&b.opsi.includes(v[b.id][k])));
+ return !q.opsi||[].concat(v).every(x=>q.opsi.includes(x))}
+
+function buat(asal){
+ const q=sesuaikan(asal);
  const node=el('div',{class:'q',id:'q-'+q.id});
  const a0=S.jawaban[q.id];const dis=!!(q.ranah==='bisnis'?S.terkunci_bisnis:S.terkunci);
  const opsi=q.opsi||['Ya','Tidak'];
@@ -567,12 +593,16 @@ function buat(q){
  const cat=el('input',{type:'text',placeholder:'Catatan (opsional)',maxlength:500,disabled:dis});
  const st=el('span',{});const info=el('div',{class:'msg'});
  function tandai(a){st.replaceChildren(a?el('span',{class:'badge st-'+a.status,text:a.status+' · '+a.tanggal}):el('span',{class:'badge',text:'belum'}))}
- function muat(a){if(a&&a.nilai!=null)isi(a.nilai);else if(q.default!=null)isi(q.default);else isi(null);cat.value=(a&&a.catatan)||'';tandai(a)}
+ function muat(a){if(a&&a.nilai!=null)isi(a.nilai);else if(q.default!=null)isi(q.default);else isi(null);cat.value=(a&&a.catatan)||'';tandai(a);
+  if(q.ikut){const basi=a&&(!cocok(q,a.nilai)||(a.status==='default'&&JSON.stringify(a.nilai)!==JSON.stringify(q.default)));
+   msg(info,basi?'Jawaban tersimpan tidak cocok dengan '+q.ikut+' sekarang; periksa lalu simpan ulang.':'',basi?'err':'')}}
  async function kirim(status){
   const body={proyek:S.proyek,rev:S.rev,id:q.id,status,catatan:cat.value};if(status==='dijawab')body.nilai=ambil();
   msg(info,'Menyimpan…');
   try{const r=await api('/api/jawaban',{method:'POST',headers:{'Content-Type':'application/json','X-Token':TOKEN},body:JSON.stringify(body)});
-   S.rev=r.rev;S.jawaban[q.id]=r.jawaban;muat(r.jawaban);terapkan();msg(info,'Tersimpan','ok')}
+   S.rev=r.rev;S.jawaban[q.id]=r.jawaban;muat(r.jawaban);
+   for(const p of S.pertanyaan.filter(p=>p.ikut===q.id)){const n=buat(p);S.blok[p.id].node.replaceWith(n.node);S.blok[p.id]=n}
+   terapkan();msg(info,'Tersimpan','ok')}
   catch(e){if(e.code===409){msg(info,'Berkas berubah di luar form (mungkin oleh sesi Claude). Memuat ulang…','err');setTimeout(()=>formProyek(S.proyek),1200)}
    else msg(info,e.message,'err')}}
  const b1=el('button',{class:'btn pri',type:'button',text:'Simpan jawaban',disabled:dis,onclick:()=>kirim('dijawab')});
@@ -582,6 +612,7 @@ function buat(q){
   el('div',{},el('span',{class:'badge'+(q.inti?' inti':''),text:q.inti?'inti':'default tersedia'}),el('span',{class:'badge',text:q.ranah}),st,
    el('small',{text:' dibaca oleh: '+q.dibaca_oleh.join(', ')})),
   q.kondisi?el('small',{class:'mut',text:'Berlaku bila '+q.kondisi.id+' bukan "'+q.kondisi.bukan+'"'}):'',
+  q.ikut?el('div',{},el('small',{class:'mut',text:'Opsi dan default mengikuti '+q.ikut+' (simpan '+q.ikut+' dulu)'})):'',
   node.ctl,
   (!q.inti&&q.default!=null)?el('div',{},el('small',{text:'Default: '+tampil(q.default)})):'',
   q.catatan?el('div',{},el('small',{text:q.catatan})):'',
