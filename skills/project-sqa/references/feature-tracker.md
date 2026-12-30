@@ -9,16 +9,17 @@ Sumber isian: RTM, `docs/fsd.md`, `docs/paket-kerja.md`, dan aplikasinya.
 ## Tab `Progress Fitur`
 
 ```csv
-ID Halaman,Modul,Menu Group,Menu,Fitur,REQ ID,Status,Tanggal Selesai
-PG-01,<modul>,<menu group>,<menu>,<fitur>,REQ-FUNC-001,Open,
-"PG-02, PG-03",<modul>,<menu group>,<menu>,<fitur>,"REQ-FUNC-002, REQ-VAL-001",Done,<YYYY-MM-DD>
--,<modul>,<menu group>,<menu>,<fitur lintas halaman>,REQ-AUTH-001,Open,
+ID Halaman,Modul,Menu Group,Menu,Fitur,REQ ID,Status,Tanggal Selesai,Issue
+PG-01,<modul>,<menu group>,<menu>,<fitur>,REQ-FUNC-001,Open,,#14
+"PG-02, PG-03",<modul>,<menu group>,<menu>,<fitur>,"REQ-FUNC-002, REQ-VAL-001",Done,<YYYY-MM-DD>,#15
+-,<modul>,<menu group>,<menu>,<fitur lintas halaman>,REQ-AUTH-001,Open,,
 ```
 
 - Satu baris per fitur; urutan mengikuti sidebar aplikasi.
 - ID Halaman menunjuk tab `Progress Halaman`, paling kiri. Beberapa halaman dipisah koma; fitur lintas halaman atau tanpa halaman: `-`.
 - Modul, Menu Group, dan Menu diisi di setiap baris, tanpa sel gabungan. Menu tanpa group: `-`.
 - REQ ID disalin dari RTM; lebih dari satu dipisah koma. Fitur tanpa requirement di RTM: kosongkan dan laporkan.
+- Issue: nomor issue paket yang memuat REQ ID fitur itu, disalin dari `docs/paket-kerja.md`; lebih dari satu dipisah koma. Belum ada issue: kosongkan. Kolomnya paling kanan supaya huruf kolom di rumus tidak bergeser.
 - Tanggal Selesai hanya diisi bila Status `Done`. Tanggalnya tidak diketahui: kosongkan, jangan ditebak.
 - Status diisi dari `docs/paket-kerja.md` (bila ada), hasil uji di RTM, dan aplikasinya. Tidak bisa dipastikan: kosongkan dan tulis "belum diperiksa" di laporan.
 - Tracker sudah ada: pertahankan baris dan isian pengguna; laporkan status yang berbeda dengan temuan, jangan menimpanya.

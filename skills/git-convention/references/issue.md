@@ -14,7 +14,7 @@ Keluaran utama: **teks issue**. Membuatnya di GitHub (`gh issue create`) hanya b
 - OQ di RTM yang dijadikan issue: salin ID OQ, ringkas gap-nya, dan tautkan kedua arah.
 - Label mengikuti tipe commit (`feat`, `fix`, `docs`, ...), ditambah prioritas Critical, High, Medium, Low sesuai definisi RTM.
 - Jangan menulis rahasia atau data pelanggan di issue.
-- Issue untuk pekerjaan yang berasal dari FSD dibuat lewat mode `paket` (berkas issue-dari-fsd.md): satu paket per menu, requirement dirujuk dengan ID, dan pemetaan dicatat di `docs/paket-kerja.md`.
+- Issue untuk pekerjaan yang berasal dari FSD dibuat lewat mode `paket` (berkas issue-dari-fsd.md): satu paket per menu atau kelompok fitur, requirement dirujuk dengan ID, pemetaan dicatat di `docs/paket-kerja.md`, dan susunan induk dan sub-issue mengikuti FND-50 (termasuk bug sebagai sub-issue).
 
 ---
 
