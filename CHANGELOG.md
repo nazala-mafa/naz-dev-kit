@@ -3,6 +3,7 @@
 ## v0.28.0 · 2026-12-30
 - `project-ask`: opsi dan default FND-14 (lingkungan) mengikuti stack di FND-13, termasuk di form situs lokal; default FND-16 tidak lagi menyebut `decimal(15,2)` (#37). Golang dan stack lainnya tidak punya default lingkungan.
 - `ui-ux`: `references/stack-nextjs.md` (shadcn/ui + Tailwind) beserta bagian Selaras yang berlaku; FND-30 tidak menawarkan Selaras untuk stack yang tidak didukung (#38). Belum diuji di proyek nyata.
+- `coder-monolith`: contoh Server Action Next.js tidak lagi memakai `redirect()`; action mengembalikan path, form menampilkan toast sukses lalu `router.push`, selaras dengan `stack-nextjs.md`.
 - `project-ask` `kunci` mencatat ada tidaknya alat test (belum ada menjadi OQ), dan `project-sqa` memberi usulan alat per stack (#39). Belum diuji di proyek nyata.
 - Baris kredit semua skill dinaikkan ke v0.28.0.
 

@@ -45,6 +45,6 @@ Path `resources/js/...`, layout `AuthLayout`/`GuestLayout`, komponen `Icon`, dan
 | Hover, fokus, kursor | ya, hasilnya | Satu standar tint; Tailwind v4 tidak memberi `cursor: pointer` pada tombol, tambahkan di `@layer base` |
 | Pola halaman (judul, daftar, form dua panel, repeater, detail, hapus) | ya | `PageHeader`, `DataTable`, `FormLayout`, `FormPanel`, `FormActions` dibuat di proyek; `ConfirmDialog` dari Alert Dialog. Paginasi, urut, dan cari di server lewat `searchParams` |
 | Personalisasi tampilan | ya | Preferensi per pengguna di tabel Supabase ber-RLS |
-| Toast tiap mutasi | ya | Tidak ada flash: Server Action mengembalikan hasil, komponen client menampilkan toast. Bila sukses harus pindah halaman, kembalikan path tujuan dan panggil `router.push` setelah toast; `redirect()` di action melewati toast |
+| Toast tiap mutasi | ya | Tidak ada flash: Server Action mengembalikan hasil, komponen client menampilkan toast. Bila sukses harus pindah halaman, kembalikan path tujuan dan panggil `router.push` setelah toast; `redirect()` di action membuat komponen tidak menerima hasil. Contoh kodenya di stack-nextjs-supabase.md milik skill `coder-monolith` |
 | Pola input | ya | `PasswordInput`, `NumberInput`, `PhoneInput`, `ImageInput` di atas Input; `SearchableSelect`/`QuickSelect` dari Combobox (+ Dialog); `DateRangePicker` dari Calendar + Popover |
 | Katalog grup Desain Sistem, "Saat merancang layar baru" | ya | Path komponen dan token seperti di atas |
