@@ -3,7 +3,7 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang dipilih proyek. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.25.0
+> Skill oleh Naz · naz-dev-kit v0.26.0
 
 # UI/UX
 

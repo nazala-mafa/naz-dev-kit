@@ -14,7 +14,7 @@ sumber; RTM tidak boleh punya requirement yang tidak ada di FSD. Untuk proyek ya
 Skill tidak menulis ke Sheet pada `init`. Ia menulis CSV per tab ke `docs/rtm/` dan berhenti. Pengguna
 mengimpornya ke salinan template RTM (rumus tab RTM, Coverage Status, dan Coverage Summary ikut
 template, jadi tidak dibuat ulang). Dropdown berwarna tidak ikut lewat CSV: setelah impor, periksa dan pasang menurut
-**dropdown.md**. Setelah diimpor dan pengguna menyetujui, `sync` berjalan seperti biasa.
+**dropdown.md**, lalu tautan filter menurut **tautan-filter.md**. Setelah diimpor dan pengguna menyetujui, `sync` berjalan seperti biasa.
 
 | Berkas | Tab | Sumber di FSD |
 |---|---|---|

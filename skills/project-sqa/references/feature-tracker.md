@@ -86,7 +86,7 @@ Done,"=COUNTIF('Progress Fitur'!G:G,A9)"
 Total,=SUM(B2:B9)
 ```
 
-Setelah diimpor, nama tab harus persis `Progress Fitur`, `Progress Halaman`, dan `Rekap`. Dropdown dan warnanya tidak ikut lewat CSV: pasang menurut **dropdown.md**.
+Setelah diimpor, nama tab harus persis `Progress Fitur`, `Progress Halaman`, dan `Rekap`. Dropdown dan warnanya tidak ikut lewat CSV: pasang menurut **dropdown.md**. Tautan filter, hapus filter, dan lompat antar tab dipasang sesudahnya menurut **tautan-filter.md**.
 
 ## Tab `Akses` (opsional)
 
