@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.26.1 · 2026-12-30
+- `project-sqa`: contoh rumus di `feature-tracker.md` dan `tautan-filter.md` memakai pemisah `;`; rumus `Jumlah Fitur` dan `Status` berkoma menghasilkan `#ERROR!` di locale `in_ID`. Satu catatan locale berlaku untuk semua rumus. Locale lain dan rumus lewat impor CSV belum diuji.
+- Baris kredit semua skill dinaikkan ke v0.26.1.
+
 ## v0.26.0 · 2026-12-30
 - `project-sqa`: `references/tautan-filter.md`, tautan filter, hapus filter, dan lompat baris untuk Feature Tracker dan RTM, beserta cara memasangnya karena tidak ikut impor CSV (#34). Belum diuji di Google Sheets.
 - `project-sqa`: tab RTM memakai warna yang sama dengan kolom sumbernya.

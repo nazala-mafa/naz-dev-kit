@@ -43,11 +43,11 @@ Bentuk alamat (`gid` = ID tab, `fvid` = ID filter view):
 | Baris | `#gid=<gid>&range=A<baris>` |
 | Baris di spreadsheet lain | `<URL spreadsheet>#gid=<gid>&range=A<baris>` |
 
-Rumus, hanya untuk dua sel ini:
+Rumus, hanya untuk dua sel ini (pemisah argumen: lihat **Pemisah argumen rumus** di feature-tracker.md):
 
 ```
-=HYPERLINK("#gid=<gid>&fvid=<fvid halaman>",COUNTIF('Progress Fitur'!A:A,"*"&A2&"*"))
-=HYPERLINK("#gid=<gid>&fvid=<fvid Semua>","✕ Hapus filter")
+=HYPERLINK("#gid=<gid>&fvid=<fvid halaman>";COUNTIF('Progress Fitur'!A:A;"*"&A2&"*"))
+=HYPERLINK("#gid=<gid>&fvid=<fvid Semua>";"✕ Hapus filter")
 ```
 
 Tautan lain dipasang sebagai tautan teks, supaya nilai sel tetap.

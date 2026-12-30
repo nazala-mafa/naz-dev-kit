@@ -53,40 +53,49 @@ PG-04,-,<login>,other,/login,<rumus Jumlah Fitur>,<rumus Status>
 - Tipe Halaman: `list`, `create`, `edit`, `detail`, `delete`, atau `other` (mis. login).
 - Jalur disalin dari rute aplikasi atau Alamat di FSD; boleh sama untuk beberapa baris.
 
-Rumus, contoh untuk baris 2 (salin ke bawah dengan nomor baris yang sesuai). Di CSV, bungkus rumus dengan tanda kutip dan gandakan tanda kutip di dalamnya.
+Rumus, contoh untuk baris 2, dengan pemisah argumen menurut **Pemisah argumen rumus** di bawah (salin ke bawah dengan nomor baris yang sesuai). Di CSV, bungkus rumus dengan tanda kutip dan gandakan tanda kutip di dalamnya.
 
 Jumlah Fitur:
 
 ```
-=COUNTIF('Progress Fitur'!A:A,"*"&A2&"*")
+=COUNTIF('Progress Fitur'!A:A;"*"&A2&"*")
 ```
 
 Status:
 
 ```
-=IF(COUNTIFS('Progress Fitur'!A:A,"*"&A2&"*",'Progress Fitur'!G:G,"")>0,"",IFERROR(INDEX({"Blocked";"Bug/Need Improvement";"Open";"Todo";"Doing";"Ready to Test";"Testing";"Done"},MATCH(TRUE,ARRAYFORMULA(COUNTIFS('Progress Fitur'!A:A,"*"&A2&"*",'Progress Fitur'!G:G,{"Blocked";"Bug/Need Improvement";"Open";"Todo";"Doing";"Ready to Test";"Testing";"Done"})>0),0)),""))
+=IF(COUNTIFS('Progress Fitur'!A:A;"*"&A2&"*";'Progress Fitur'!G:G;"")>0;"";IFERROR(INDEX({"Blocked";"Bug/Need Improvement";"Open";"Todo";"Doing";"Ready to Test";"Testing";"Done"};MATCH(TRUE;ARRAYFORMULA(COUNTIFS('Progress Fitur'!A:A;"*"&A2&"*";'Progress Fitur'!G:G;{"Blocked";"Bug/Need Improvement";"Open";"Todo";"Doing";"Ready to Test";"Testing";"Done"})>0);0));""))
 ```
 
 Status halaman mengikuti fitur yang paling belum maju, dengan urutan: `Blocked`, `Bug/Need Improvement`, `Open`, `Todo`, `Doing`, `Ready to Test`, `Testing`, `Done`. Fitur ber-ID Halaman `-` tidak dihitung. Status kosong bila halaman belum punya fitur atau ada fiturnya yang belum diperiksa.
 
 ## Tab `Rekap`
 
-Jumlah fitur per status. Rumus merujuk kolom Status (G) di tab `Progress Fitur`; locale Indonesia memakai `;` sebagai pemisah argumen, jadi ganti koma di dalam rumus.
+Jumlah fitur per status. Rumus merujuk kolom Status (G) di tab `Progress Fitur`.
 
 ```csv
 Status,Jumlah
-Open,"=COUNTIF('Progress Fitur'!G:G,A2)"
-Todo,"=COUNTIF('Progress Fitur'!G:G,A3)"
-Doing,"=COUNTIF('Progress Fitur'!G:G,A4)"
-Ready to Test,"=COUNTIF('Progress Fitur'!G:G,A5)"
-Testing,"=COUNTIF('Progress Fitur'!G:G,A6)"
-Bug/Need Improvement,"=COUNTIF('Progress Fitur'!G:G,A7)"
-Blocked,"=COUNTIF('Progress Fitur'!G:G,A8)"
-Done,"=COUNTIF('Progress Fitur'!G:G,A9)"
+Open,"=COUNTIF('Progress Fitur'!G:G;A2)"
+Todo,"=COUNTIF('Progress Fitur'!G:G;A3)"
+Doing,"=COUNTIF('Progress Fitur'!G:G;A4)"
+Ready to Test,"=COUNTIF('Progress Fitur'!G:G;A5)"
+Testing,"=COUNTIF('Progress Fitur'!G:G;A6)"
+Bug/Need Improvement,"=COUNTIF('Progress Fitur'!G:G;A7)"
+Blocked,"=COUNTIF('Progress Fitur'!G:G;A8)"
+Done,"=COUNTIF('Progress Fitur'!G:G;A9)"
 Total,=SUM(B2:B9)
 ```
 
 Setelah diimpor, nama tab harus persis `Progress Fitur`, `Progress Halaman`, dan `Rekap`. Dropdown dan warnanya tidak ikut lewat CSV: pasang menurut **dropdown.md**. Tautan filter, hapus filter, dan lompat antar tab dipasang sesudahnya menurut **tautan-filter.md**.
+
+## Pemisah argumen rumus
+
+Berlaku untuk semua rumus di Feature Tracker dan RTM, termasuk `HYPERLINK` di **tautan-filter.md**. Pemisah argumen mengikuti locale spreadsheet (File > Setelan, atau `properties.locale` lewat API).
+
+- Contoh di skill ini memakai `;`. Di locale Indonesia (`in_ID`), rumus `Jumlah Fitur` dan `Status` yang ditulis lewat API dengan koma menghasilkan `#ERROR!`; dengan `;` jalan.
+- Locale lain: yang desimalnya titik (mis. `en_US`) umumnya memakai koma. Ganti hanya `;` yang memisahkan argumen fungsi; `;` di dalam `{...}` (pemisah baris array) dan tanda baca di dalam teks berkutip tidak diubah. Belum diuji di skill ini.
+- Sebelum menulis CSV atau sel, pakai pemisah sesuai locale spreadsheet tujuan. Locale tidak diketahui: tanyakan.
+- Impor CSV: rumus belum diuji lewat jalur ini, dengan pemisah apa pun. Koma pemisah kolom CSV tetap koma. Setelah impor, periksa semua sel berumus; bila `#ERROR!` atau tampil sebagai teks, masukkan ulang rumusnya di sel dengan pemisah sesuai locale.
 
 ## Tab `Akses` (opsional)
 
