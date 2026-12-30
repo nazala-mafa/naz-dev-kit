@@ -3,7 +3,7 @@ name: coder-monolith
 description: Mengimplementasikan fitur aplikasi monolit (satu codebase untuk halaman, logika server, dan data) lintas stack, yaitu skema dan migrasi, otorisasi, validasi, logika server, route, penyambungan halaman, dan test. Gunakan saat membuat atau mengubah fitur, database, API, login, atau logika bisnis di proyek Laravel (PHP), Laravel for Rust, atau Next.js + Supabase.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.26.0
+> Skill oleh Naz · naz-dev-kit v0.26.1
 
 # Implementasi Aplikasi Monolit
 
