@@ -32,6 +32,7 @@ Status perbaikan.
 Hierarki: Modul > Menu Group > Menu > Fitur, mengikuti sidebar aplikasi. `-` berarti tanpa group.
 
 Kolom bernilai tetap dibuat dropdown berwarna; daftar kolom dan warnanya di **dropdown.md**.
+Tautan filter, hapus filter, dan lompat baris diatur di **tautan-filter.md**.
 
 ## Format ID
 
@@ -69,6 +70,9 @@ Hanya setelah pengguna menyetujui isinya:
 Tidak boleh: tab RTM, Coverage Summary, kolom Coverage Status, # TC Dieksekusi, Daftar TC (otomatis),
 Acceptance Status, Requirement Description, Test Level. Perubahan requirement dan level adalah keputusan
 Pengguna.
+
+Pengecualian, hanya atas permintaan atau persetujuan pengguna: pewarnaan, filter view, dan tautan menurut dropdown.md dan
+tautan-filter.md. Nilai sel tidak berubah.
 
 Sebelum menulis, baca ulang sel yang akan diubah dan tampilkan perbedaannya (nilai lama → nilai baru).
 Ada cadangan versi lama di folder Drive yang sama, tetapi jangan mengandalkannya sebagai pengaman.

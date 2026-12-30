@@ -54,6 +54,8 @@ Nama nilai mengikuti rtm-schema.md dan validasi data yang sudah ada di Sheet. Ba
 | Test Case Inventory | Execution Status | `Pass` hijau, `Fail` merah |
 | Open Questions & Gaps | Prioritas, Kategori | Prioritas seperti Priority; Kategori nilai dari Sheet |
 
+Tab RTM (berumus): kolom yang namanya sama dengan kolom di tabel ini memakai warna yang sama, tanpa dropdown.
+
 Kolom `Teknik Usulan` dan `Level Usulan` boleh berisi beberapa nilai, jadi bukan dropdown. Acceptance Status diisi pengguna bisnis: pasang warna saja bila kolomnya ada (`Pending` abu), daftar nilainya tidak diubah.
 
 ## Memasang
