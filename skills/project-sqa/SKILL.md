@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, menyusun dokumen UAT, atau membuat Feature Tracker (daftar fitur dan progres).
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.24.0
+> Skill oleh Naz · naz-dev-kit v0.25.0
 
 # SQA: testing berbasis RTM
 
@@ -85,7 +85,8 @@ pengguna bisnis menandatangani; skill tidak mengisinya.
 
 ### tracker
 Daftar fitur dan status pengerjaannya, menunjuk RTM lewat REQ ID. Format, status, dan aturan isian di
-**references/feature-tracker.md**. Skill menulis CSV; pengguna mengimpornya.
+**references/feature-tracker.md**. Skill menulis CSV; pengguna mengimpornya, lalu dropdown berwarna dipasang menurut
+**references/dropdown.md**.
 
 ## Alur kerja Git
 
@@ -100,3 +101,4 @@ Lihat **references/git-flow.md**: satu branch per paket pekerjaan, satu commit p
 - `references/env-gotchas.md`: jebakan umum lingkungan test (yang khusus proyek dari dokumentasi proyek)
 - `references/git-flow.md`: branch, commit, PR, template OQ
 - `references/feature-tracker.md`: template Feature Tracker (mode `tracker`)
+- `references/dropdown.md`: kolom dropdown berwarna di Feature Tracker dan RTM, dan cara memasangnya

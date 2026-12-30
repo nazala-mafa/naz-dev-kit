@@ -6,20 +6,23 @@ RTM tetap sumber kebenaran. Tracker tidak menyalin isi requirement, hanya menunj
 
 Sumber isian: RTM, `docs/fsd.md`, `docs/paket-kerja.md`, dan aplikasinya.
 
-## Tab `Progres`
+## Tab `Progress Fitur`
 
 ```csv
-Modul,Menu Group,Menu,Fitur,REQ ID,Status,Tanggal Selesai
-<modul>,<menu group>,<menu>,<fitur>,REQ-FUNC-001,Open,
-<modul>,<menu group>,<menu>,<fitur>,"REQ-FUNC-002, REQ-VAL-001",Done,<YYYY-MM-DD>
+ID Halaman,Modul,Menu Group,Menu,Fitur,REQ ID,Status,Tanggal Selesai
+PG-01,<modul>,<menu group>,<menu>,<fitur>,REQ-FUNC-001,Open,
+"PG-02, PG-03",<modul>,<menu group>,<menu>,<fitur>,"REQ-FUNC-002, REQ-VAL-001",Done,<YYYY-MM-DD>
+-,<modul>,<menu group>,<menu>,<fitur lintas halaman>,REQ-AUTH-001,Open,
 ```
 
 - Satu baris per fitur; urutan mengikuti sidebar aplikasi.
+- ID Halaman menunjuk tab `Progress Halaman`, paling kiri. Beberapa halaman dipisah koma; fitur lintas halaman atau tanpa halaman: `-`.
 - Modul, Menu Group, dan Menu diisi di setiap baris, tanpa sel gabungan. Menu tanpa group: `-`.
 - REQ ID disalin dari RTM; lebih dari satu dipisah koma. Fitur tanpa requirement di RTM: kosongkan dan laporkan.
 - Tanggal Selesai hanya diisi bila Status `Done`. Tanggalnya tidak diketahui: kosongkan, jangan ditebak.
 - Status diisi dari `docs/paket-kerja.md` (bila ada), hasil uji di RTM, dan aplikasinya. Tidak bisa dipastikan: kosongkan dan tulis "belum diperiksa" di laporan.
 - Tracker sudah ada: pertahankan baris dan isian pengguna; laporkan status yang berbeda dengan temuan, jangan menimpanya.
+- Tracker lama bertab `Progres`: jangan diubah nama, disusun ulang, atau ditimpa tanpa diminta. Laporkan bedanya dengan format ini dan tawarkan pemindahan.
 
 | Status | Arti |
 |---|---|
@@ -32,24 +35,58 @@ Modul,Menu Group,Menu,Fitur,REQ ID,Status,Tanggal Selesai
 | `Blocked` | tertahan |
 | `Done` | lulus uji dan diterima |
 
+## Tab `Progress Halaman`
+
+Satu baris per halaman. Selain `Menu`, kolom `Progress Fitur` tidak diulang di sini.
+
+```csv
+ID,Menu,Halaman,Tipe Halaman,Jalur,Jumlah Fitur,Status
+PG-01,<menu>,<daftar pengguna>,list,/users,<rumus Jumlah Fitur>,<rumus Status>
+PG-02,<menu>,<tambah pengguna>,create,/users,<rumus Jumlah Fitur>,<rumus Status>
+PG-03,<menu>,<edit pengguna>,edit,/users,<rumus Jumlah Fitur>,<rumus Status>
+PG-04,-,<login>,other,/login,<rumus Jumlah Fitur>,<rumus Status>
+```
+
+- ID `PG-01` dst. ID yang sudah dipakai tidak diganti atau digunakan ulang. Lebih dari 99 halaman: pakai tiga digit (`PG-001`) untuk semua, supaya `PG-10` tidak ikut menghitung `PG-100`.
+- Menu mengelompokkan halaman, namanya sama dengan di `Progress Fitur`; halaman di luar menu: `-`.
+- Halaman dipecah per layar atau aksi. Layar manajemen (mis. kategori, pengguna) menjadi daftar, tambah, dan edit sebagai baris terpisah, walaupun tambah dan edit berupa dialog di rute yang sama.
+- Tipe Halaman: `list`, `create`, `edit`, `detail`, `delete`, atau `other` (mis. login).
+- Jalur disalin dari rute aplikasi atau Alamat di FSD; boleh sama untuk beberapa baris.
+
+Rumus, contoh untuk baris 2 (salin ke bawah dengan nomor baris yang sesuai). Di CSV, bungkus rumus dengan tanda kutip dan gandakan tanda kutip di dalamnya.
+
+Jumlah Fitur:
+
+```
+=COUNTIF('Progress Fitur'!A:A,"*"&A2&"*")
+```
+
+Status:
+
+```
+=IF(COUNTIFS('Progress Fitur'!A:A,"*"&A2&"*",'Progress Fitur'!G:G,"")>0,"",IFERROR(INDEX({"Blocked";"Bug/Need Improvement";"Open";"Todo";"Doing";"Ready to Test";"Testing";"Done"},MATCH(TRUE,ARRAYFORMULA(COUNTIFS('Progress Fitur'!A:A,"*"&A2&"*",'Progress Fitur'!G:G,{"Blocked";"Bug/Need Improvement";"Open";"Todo";"Doing";"Ready to Test";"Testing";"Done"})>0),0)),""))
+```
+
+Status halaman mengikuti fitur yang paling belum maju, dengan urutan: `Blocked`, `Bug/Need Improvement`, `Open`, `Todo`, `Doing`, `Ready to Test`, `Testing`, `Done`. Fitur ber-ID Halaman `-` tidak dihitung. Status kosong bila halaman belum punya fitur atau ada fiturnya yang belum diperiksa.
+
 ## Tab `Rekap`
 
-Jumlah fitur per status. Rumus merujuk kolom Status (F) di tab `Progres`; locale Indonesia memakai `;` sebagai pemisah argumen, jadi ganti koma di dalam rumus.
+Jumlah fitur per status. Rumus merujuk kolom Status (G) di tab `Progress Fitur`; locale Indonesia memakai `;` sebagai pemisah argumen, jadi ganti koma di dalam rumus.
 
 ```csv
 Status,Jumlah
-Open,"=COUNTIF(Progres!F:F,A2)"
-Todo,"=COUNTIF(Progres!F:F,A3)"
-Doing,"=COUNTIF(Progres!F:F,A4)"
-Ready to Test,"=COUNTIF(Progres!F:F,A5)"
-Testing,"=COUNTIF(Progres!F:F,A6)"
-Bug/Need Improvement,"=COUNTIF(Progres!F:F,A7)"
-Blocked,"=COUNTIF(Progres!F:F,A8)"
-Done,"=COUNTIF(Progres!F:F,A9)"
+Open,"=COUNTIF('Progress Fitur'!G:G,A2)"
+Todo,"=COUNTIF('Progress Fitur'!G:G,A3)"
+Doing,"=COUNTIF('Progress Fitur'!G:G,A4)"
+Ready to Test,"=COUNTIF('Progress Fitur'!G:G,A5)"
+Testing,"=COUNTIF('Progress Fitur'!G:G,A6)"
+Bug/Need Improvement,"=COUNTIF('Progress Fitur'!G:G,A7)"
+Blocked,"=COUNTIF('Progress Fitur'!G:G,A8)"
+Done,"=COUNTIF('Progress Fitur'!G:G,A9)"
 Total,=SUM(B2:B9)
 ```
 
-Setelah diimpor, nama tab harus persis `Progres` dan `Rekap`.
+Setelah diimpor, nama tab harus persis `Progress Fitur`, `Progress Halaman`, dan `Rekap`. Dropdown dan warnanya tidak ikut lewat CSV: pasang menurut **dropdown.md**.
 
 ## Tab `Akses` (opsional)
 

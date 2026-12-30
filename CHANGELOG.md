@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.25.0 · 2026-12-30
+- `project-sqa`: `references/dropdown.md`, kolom bernilai tetap di Feature Tracker dan RTM dibuat dropdown gaya Panah dengan warna per nilai, beserta cara memasangnya setelah impor CSV (#31).
+- `project-sqa`: Feature Tracker memakai tab `Progress Fitur` (kolom `ID Halaman`) dan `Progress Halaman` (menggantikan `Progres`), dengan jumlah fitur dan status halaman berumus (#32). Tracker lama tidak ditimpa tanpa diminta. Rumus belum diuji di Google Sheets.
+- Baris kredit semua skill dinaikkan ke v0.25.0.
+
 ## v0.24.0 · 2026-12-30
 - `coder-monolith`: `references/tenancy.md`, isolasi data antar tenant (bawaan satu database + kolom tenant, akses admin platform "Tidak", cara membuktikan dengan test lintas tenant), dan bagian "Tenancy" di ketiga file stack. Belum diuji di proyek nyata.
 - `ui-ux`: `references/surface.md` untuk aplikasi dengan lebih dari satu surface.

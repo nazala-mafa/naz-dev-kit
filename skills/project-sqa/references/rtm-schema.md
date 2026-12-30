@@ -31,6 +31,8 @@ Status perbaikan.
 
 Hierarki: Modul > Menu Group > Menu > Fitur, mengikuti sidebar aplikasi. `-` berarti tanpa group.
 
+Kolom bernilai tetap dibuat dropdown berwarna; daftar kolom dan warnanya di **dropdown.md**.
+
 ## Format ID
 
 | Pola | Arti |
