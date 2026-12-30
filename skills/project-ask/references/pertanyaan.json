@@ -1,6 +1,6 @@
 {
   "versi": 1,
-  "catatan": "Sumber tunggal pertanyaan Ask. Dibaca skill project-ask di chat dan form di situs lokal. ranah=non-bisnis: teknis dan proses, ditanyakan di Fase 0 (Gerbang 0). ranah=bisnis: aturan, data, dan kebutuhan domain, ditanyakan setelah Gerbang 0 saat brief (project-scoping), bukan di awal. Semua pertanyaan tentang data (hapus, audit, impor-ekspor, data sensitif, volume) masuk bisnis. inti=true: selalu ditanyakan, tidak boleh dijawab diam-diam dengan default. inti=false: pakai default kecuali pengguna menyimpang. kondisi: pertanyaan hanya muncul bila jawaban id lain memenuhi syarat. Angka pada default adalah usulan, perlu disetujui.",
+  "catatan": "Sumber tunggal pertanyaan Ask. ikut + varian: opsi dan default mengikuti jawaban id di ikut; varian yang stack-nya cocok menggantikan opsi dan default, tidak ada yang cocok berarti tanpa default. Dibaca skill project-ask di chat dan form di situs lokal. ranah=non-bisnis: teknis dan proses, ditanyakan di Fase 0 (Gerbang 0). ranah=bisnis: aturan, data, dan kebutuhan domain, ditanyakan setelah Gerbang 0 saat brief (project-scoping), bukan di awal. Semua pertanyaan tentang data (hapus, audit, impor-ekspor, data sensitif, volume) masuk bisnis. inti=true: selalu ditanyakan, tidak boleh dijawab diam-diam dengan default. inti=false: pakai default kecuali pengguna menyimpang. kondisi: pertanyaan hanya muncul bila jawaban id lain memenuhi syarat. Angka pada default adalah usulan, perlu disetujui.",
   "bagian": [
     {"id": "identitas", "judul": "Identitas dan tujuan"},
     {"id": "jenis", "judul": "Jenis dan skala"},
@@ -86,15 +86,36 @@
        {"id": "berkas", "label": "Penyimpanan berkas", "opsi": ["Disk lokal", "Disk lokal (palsu untuk test)", "S3 atau kompatibel"]},
        {"id": "email", "label": "Email", "opsi": ["Tidak dipakai", "Log saja", "Mailpit atau SMTP lokal", "SMTP", "Layanan email (API)"]}
      ],
-     "default": {
-       "basis_data": {"Dev": "MySQL / MariaDB", "Test": "SQLite (memori)", "Produksi": "MySQL / MariaDB"},
-       "cache": {"Dev": "File", "Test": "Array (memori)", "Produksi": "File"},
-       "antrean": {"Dev": "Sinkron (tanpa antrean)", "Test": "Sinkron (tanpa antrean)", "Produksi": "Database"},
-       "sesi": {"Dev": "File", "Test": "Array (memori)", "Produksi": "Database"},
-       "berkas": {"Dev": "Disk lokal", "Test": "Disk lokal (palsu untuk test)", "Produksi": "Disk lokal"},
-       "email": {"Dev": "Log saja", "Test": "Log saja", "Produksi": "SMTP"}
-     },
-     "catatan": "Default adalah usulan (dev mendekati produksi, test cepat dan terisolasi), perlu disetujui. Opsi mengikuti konvensi Laravel; sesuaikan bila stack lain punya driver berbeda (mis. Next.js + Supabase memakai PostgreSQL), dan catat nilai yang beda dari default sebagai dijawab.",
+     "ikut": "FND-13",
+     "varian": [
+       {"stack": ["Laravel for Rust + Inertia React (TypeScript)", "Laravel (PHP) + Inertia React (TypeScript)"],
+        "default": {
+          "basis_data": {"Dev": "MySQL / MariaDB", "Test": "SQLite (memori)", "Produksi": "MySQL / MariaDB"},
+          "cache": {"Dev": "File", "Test": "Array (memori)", "Produksi": "File"},
+          "antrean": {"Dev": "Sinkron (tanpa antrean)", "Test": "Sinkron (tanpa antrean)", "Produksi": "Database"},
+          "sesi": {"Dev": "File", "Test": "Array (memori)", "Produksi": "Database"},
+          "berkas": {"Dev": "Disk lokal", "Test": "Disk lokal (palsu untuk test)", "Produksi": "Disk lokal"},
+          "email": {"Dev": "Log saja", "Test": "Log saja", "Produksi": "SMTP"}
+        }},
+       {"stack": ["Next.js + Supabase (TypeScript)"],
+        "opsi": {
+          "basis_data": ["PostgreSQL (Supabase lokal)", "PostgreSQL (Supabase hosted)", "PostgreSQL (Supabase self-host)"],
+          "cache": ["Tidak dipakai", "Cache bawaan Next.js", "Redis"],
+          "antrean": ["Tidak dipakai", "Supabase Queues", "Layanan antrean pihak ketiga"],
+          "sesi": ["Cookie (Supabase Auth)", "Memori (client test)"],
+          "berkas": ["Tidak dipakai", "Supabase Storage (lokal)", "Supabase Storage (hosted atau self-host)", "S3 atau kompatibel"],
+          "email": ["Tidak dipakai", "Mailpit bawaan Supabase lokal", "SMTP", "Layanan email (API)"]
+        },
+        "default": {
+          "basis_data": {"Dev": "PostgreSQL (Supabase lokal)", "Test": "PostgreSQL (Supabase lokal)", "Produksi": "PostgreSQL (Supabase hosted)"},
+          "cache": {"Dev": "Tidak dipakai", "Test": "Tidak dipakai", "Produksi": "Tidak dipakai"},
+          "antrean": {"Dev": "Tidak dipakai", "Test": "Tidak dipakai", "Produksi": "Tidak dipakai"},
+          "sesi": {"Dev": "Cookie (Supabase Auth)", "Test": "Memori (client test)", "Produksi": "Cookie (Supabase Auth)"},
+          "berkas": {"Dev": "Supabase Storage (lokal)", "Test": "Supabase Storage (lokal)", "Produksi": "Supabase Storage (hosted atau self-host)"},
+          "email": {"Dev": "Mailpit bawaan Supabase lokal", "Test": "Mailpit bawaan Supabase lokal", "Produksi": "SMTP"}
+        }}
+     ],
+     "catatan": "Opsi dan default mengikuti stack di FND-13. Default adalah usulan (dev mendekati produksi, test cepat dan terisolasi), perlu disetujui. Stack tanpa varian (Golang, Lainnya) tidak punya default: tanyakan per baris, dan nilai di luar opsi ditulis di catatan.",
      "dibaca_oleh": ["coder-monolith", "project-sqa", "project-execution"]},
     {"id": "FND-15", "ranah": "non-bisnis", "bagian": "stack", "inti": false, "tipe": "pilih",
      "pertanyaan": "Bahasa antarmuka?",
@@ -102,7 +123,7 @@
      "default": "Indonesia saja", "dibaca_oleh": ["ui-ux", "coder-monolith"]},
     {"id": "FND-16", "ranah": "non-bisnis", "bagian": "stack", "inti": false, "tipe": "teks",
      "pertanyaan": "Mata uang, zona waktu, dan format angka serta tanggal?",
-     "default": "Rupiah (disimpan decimal(15,2)), zona waktu Asia/Jakarta (usulan), format Indonesia", "dibaca_oleh": ["coder-monolith", "ui-ux", "project-sqa"]},
+     "default": "Rupiah, zona waktu Asia/Jakarta (usulan), format Indonesia", "dibaca_oleh": ["coder-monolith", "ui-ux", "project-sqa"]},
     {"id": "FND-17", "ranah": "non-bisnis", "bagian": "stack", "inti": false, "tipe": "teks",
      "pertanyaan": "Adakah batasan teknis dari pemilik (server wajib, versi PHP, aturan perusahaan)?",
      "default": "Tidak ada", "dibaca_oleh": ["coder-monolith", "project-execution"]},
@@ -161,8 +182,15 @@
 
     {"id": "FND-30", "ranah": "non-bisnis", "bagian": "tampilan", "inti": false, "tipe": "pilih",
      "pertanyaan": "Profil gaya tampilan?",
-     "opsi": ["Selaras (bawaan)", "Branding pemilik (logo dan warna sendiri)"],
-     "default": "Selaras (bawaan)", "dibaca_oleh": ["ui-ux"]},
+     "opsi": ["Selaras (bawaan)", "Branding pemilik (logo dan warna sendiri)", "Disusun bersama (docs/desain-sistem.md)"],
+     "ikut": "FND-13",
+     "varian": [
+       {"stack": ["Laravel for Rust + Inertia React (TypeScript)", "Laravel (PHP) + Inertia React (TypeScript)", "Golang + Inertia React (TypeScript)", "Next.js + Supabase (TypeScript)"],
+        "opsi": ["Selaras (bawaan)", "Branding pemilik (logo dan warna sendiri)"], "default": "Selaras (bawaan)"},
+       {"stack": ["Lainnya (sebutkan)"],
+        "opsi": ["Branding pemilik (logo dan warna sendiri)", "Disusun bersama (docs/desain-sistem.md)"]}
+     ],
+     "dibaca_oleh": ["ui-ux"]},
     {"id": "FND-31", "ranah": "non-bisnis", "bagian": "tampilan", "inti": false, "tipe": "ya-tidak",
      "pertanyaan": "Perlu mode gelap?",
      "default": "Ya", "dibaca_oleh": ["ui-ux"]},

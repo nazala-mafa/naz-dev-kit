@@ -3,7 +3,7 @@ name: project-ask
 description: Mengumpulkan keputusan fondasi proyek aplikasi dalam dua ranah, yaitu non-bisnis (stack, lingkungan, login, hosting, pengujian; ditanyakan di awal) dan bisnis (jenis aplikasi, surface, tenancy, semua soal data, integrasi; ditanyakan saat brief), lalu mengunci hasilnya di docs/fondasi.md. Gunakan saat proyek baru dimulai (Fase 0), saat brief perlu pertanyaan bisnis, saat keputusan fondasi berubah, atau saat diminta "tanya dulu proyeknya seperti apa".
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.27.0
+> Skill oleh Naz · naz-dev-kit v0.28.0
 
 # Ask: keputusan fondasi
 
@@ -53,13 +53,15 @@ Tanpa argumen: baca `docs/ask/jawaban.json` dan `docs/fondasi.md`, lalu tawarkan
 3. Sesudahnya tampilkan tabel default untuk semua pertanyaan non-inti non-bisnis yang berlaku. Tanyakan satu kali: mana yang menyimpang?
 4. Tulis tiap jawaban ke `jawaban.json` saat diterima (status `dijawab`, `default`, atau `ditunda`).
 5. Pertanyaan bertipe `matriks` (FND-14: basis data, cache, antrean, sesi, penyimpanan berkas, email untuk dev, test, produksi) ditanyakan per baris. Hasilnya menjadi tabel Lingkungan di `fondasi.md`, yaitu checklist lingkungan default proyek.
+6. Pertanyaan berkunci `ikut` (FND-14, FND-30): pakai opsi dan default dari `varian` yang cocok dengan jawaban yang diikuti (FND-13), jadi tanyakan FND-13 lebih dulu. Tidak ada varian yang cocok: tanpa default. FND-13 berubah: tanyakan ulang pertanyaan yang mengikutinya.
 
 Jawaban juga bisa diisi lewat form di situs lokal (halaman Proyek, `python3 scripts/build-docs.py --serve`). Form menulis berkas yang sama, jadi baca ulang `jawaban.json` di awal setiap sesi dan jangan menanyakan yang sudah terisi di sana.
 
 ### kunci
 1. Syarat: semua pertanyaan inti **non-bisnis** berstatus `dijawab` atau `ditunda` (tidak ada yang kosong), dan pertanyaan bersyarat yang berlaku sudah ditangani. Ranah bisnis tidak menghalangi Gerbang 0.
-2. Tulis `docs/fondasi.md` dengan format-fondasi.md. Bagian "Keputusan bisnis" ditulis "belum ditanyakan, diisi saat brief".
-3. Tampilkan, lalu minta persetujuan. Setelah disetujui: isi `terkunci` di `jawaban.json`, perbarui `docs/status.md` (Fase 0 selesai, keputusan penting, OQ terbuka).
+2. Periksa alat test di repo (dependensi, konfigurasi test, perintah test) per level yang diminta FND-40. Ini fakta dari repo, bukan pertanyaan, jadi tidak masuk `jawaban.json`. Catat di bagian "Alat test": ada (sebutkan alatnya) atau belum ada. Belum ada, termasuk proyek yang belum punya kode, menjadi OQ dengan usulan dari `level-strategy.md` milik skill `project-sqa`. Jangan memasang apa pun. FND-40 "Tidak ada test otomatis": catat itu, tanpa OQ.
+3. Tulis `docs/fondasi.md` dengan format-fondasi.md. Bagian "Keputusan bisnis" ditulis "belum ditanyakan, diisi saat brief".
+4. Tampilkan, lalu minta persetujuan. Setelah disetujui: isi `terkunci` di `jawaban.json`, perbarui `docs/status.md` (Fase 0 selesai, keputusan penting, OQ terbuka).
 
 ### bisnis
 1. Syarat: Gerbang 0 sudah lulus. Baca `docs/fondasi.md` dan `jawaban.json`; jangan tanyakan ulang yang sudah terjawab.

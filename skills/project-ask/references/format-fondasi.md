@@ -27,7 +27,7 @@ Satu-satunya berkas yang boleh ditulis form. Skill juga menulisnya saat jawaban 
 | `default` | Pengguna menerima default yang ditampilkan. Hanya boleh untuk pertanyaan non-inti |
 | `ditunda` | Belum diputuskan. Jadi OQ di PRD/FSD, bukan ditebak |
 
-Nilai mengikuti tipe pertanyaan: teks (string), pilih dan ya-tidak (satu opsi), multi (daftar opsi), matriks (objek `baris → kolom → opsi`). Status `default` memakai default dari `pertanyaan.json` dan hanya sah untuk pertanyaan non-inti yang punya default.
+Nilai mengikuti tipe pertanyaan: teks (string), pilih dan ya-tidak (satu opsi), multi (daftar opsi), matriks (objek `baris → kolom → opsi`). Status `default` memakai default dari `pertanyaan.json` dan hanya sah untuk pertanyaan non-inti yang punya default. Pertanyaan berkunci `ikut` memakai default `varian` yang cocok.
 
 `terkunci` diisi tanggal saat Gerbang 0 lulus (ranah non-bisnis). `terkunci_bisnis` diisi saat mode `bisnis` selesai dan disetujui. Pertanyaan di ranah yang sudah terkunci hanya berubah lewat `revisi`; ranah bisnis tetap bisa diisi setelah `terkunci` terisi.
 
@@ -55,6 +55,13 @@ Dari FND-14. Checklist default untuk `coder-monolith` (konfigurasi `.env` per li
 | Layanan | Dev | Test | Produksi |
 |---|---|---|---|
 | Basis data | MySQL / MariaDB | SQLite (memori) | MySQL / MariaDB |
+
+## Alat test
+Diperiksa di repo saat `kunci`.
+| Level | Alat | Keterangan |
+|---|---|---|
+| Unit / Feature | belum ada | OQ-nn, usulan: Vitest |
+| System / E2E | belum ada | OQ-nn, usulan: Playwright |
 
 ## Keputusan bisnis
 Sama formatnya dengan di atas, untuk pertanyaan ranah `bisnis` (termasuk semua keputusan soal data: aturan hapus, data kritis, audit, impor-ekspor). Sebelum mode `bisnis` jalan, isinya satu baris: "belum ditanyakan, diisi saat brief".

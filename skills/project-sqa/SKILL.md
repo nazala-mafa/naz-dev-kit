@@ -3,7 +3,7 @@ name: project-sqa
 description: SQA proyek aplikasi: menguji aplikasi dengan RTM (requirement traceability matrix di Google Sheet) sebagai sumber kebenaran. Gunakan saat diminta menyinkronkan RTM dengan test, merencanakan atau menulis test dari test case, menjalankan test per requirement, menganalisis test yang gagal, memperbarui cakupan di RTM, mencatat open question, menyusun dokumen UAT, atau membuat Feature Tracker (daftar fitur dan progres).
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.27.0
+> Skill oleh Naz · naz-dev-kit v0.28.0
 
 # SQA: testing berbasis RTM
 
@@ -54,6 +54,8 @@ skenario, teknik, dan level ditandai `usulan init` sampai pengguna menyetujui.
 3. Tampilkan rencana lalu berhenti. Lanjut ke `write` setelah disetujui.
 
 ### write
+Belum ada alat test untuk level itu: usulkan menurut **level-strategy.md**, pasang hanya dengan persetujuan, dan verifikasi sebelum menulis test pertama.
+
 1. Satu test case, satu test. Beri group `REQ-…` dan `TC-…`.
 2. Assertion harus menutup kolom Test Scenario dan Requirement Description, termasuk konvensi di **conventions-to-verify.md** yang relevan dengan layarnya.
 3. Cek **env-gotchas.md** sebelum menulis test browser.

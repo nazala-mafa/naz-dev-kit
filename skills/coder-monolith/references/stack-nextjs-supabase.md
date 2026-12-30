@@ -117,18 +117,20 @@ export const productSchema = z.object({
 export type FormState = {
   fieldErrors?: Partial<Record<keyof z.input<typeof productSchema>, string[]>>
   message?: string // hanya galat yang tidak milik satu field
+  redirectTo?: string // diisi hanya bila berhasil
 }
 ```
 
 ### Server Action
-- **Setiap** panggilan Supabase (query, `rpc`, Auth, Storage) diperiksa `error`-nya; `supabase-js` mengembalikannya, bukan melempar. Bila gagal, jangan `redirect` dan jangan mengirim pesan berhasil.
+- **Setiap** panggilan Supabase (query, `rpc`, Auth, Storage) diperiksa `error`-nya; `supabase-js` mengembalikannya, bukan melempar. Bila gagal, jangan mengembalikan `redirectTo` atau pesan berhasil.
 - `update`/`delete` yang tersaring RLS tidak menghasilkan error: tambahkan `.select()` dan anggap 0 baris sebagai gagal.
 - Galat milik satu field dipetakan ke field itu: unique violation (`23505`), check violation (`23514`), gagal unggah. Kenali lewat `code` dan nama constraint, bukan seluruh teks pesan.
+- Sukses yang pindah halaman: `revalidatePath` untuk halaman tujuan, lalu kembalikan `redirectTo`; form menampilkan toast lalu `router.push`. `redirect()` di action langsung pindah halaman, sehingga form tidak menerima hasil untuk ditampilkan.
 
 ```ts
 // app/products/actions.ts
 'use server'
-import { redirect } from 'next/navigation'
+import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { productSchema, type FormState } from '@/lib/schemas/product'
 import { createClient } from '@/lib/supabase/server'
@@ -162,19 +164,23 @@ export async function createProduct(formData: FormData): Promise<FormState> {
     }
     return { message: 'Produk gagal disimpan, coba lagi' }
   }
-  redirect('/products')
+  revalidatePath('/products')
+  return { redirectTo: '/products' }
 }
 ```
 
 ### Form
 - Tiap input punya pesannya sendiri, `aria-invalid`, dan `aria-describedby` yang menunjuk pesan itu. Pesan hilang begitu isian field itu diubah.
 - Hanya `message` (galat umum) yang tampil di atas form atau sebagai toast.
+- Toast sukses butuh satu `<Toaster />` di layout akar. Contoh memakai `sonner`; proyek shadcn berbasis Base UI memakai `toast` bawaannya (`toast.add`), lihat stack-nextjs.md milik skill `ui-ux`.
 - React mereset field tak terkontrol setelah `<form action={...}>` selesai, termasuk saat action mengembalikan galat. Kirim lewat `onSubmit` + `startTransition` (atau kembalikan nilai isian sebagai `defaultValue`; input berkas tetap kosong).
 
 ```tsx
 // app/products/product-form.tsx
 'use client'
 import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { z } from 'zod'
 import { productSchema, type FormState } from '@/lib/schemas/product'
 import { createProduct } from './actions'
@@ -188,6 +194,7 @@ const fields = [
 export function ProductForm() {
   const [state, setState] = useState<FormState>({})
   const [pending, startTransition] = useTransition()
+  const router = useRouter()
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -198,7 +205,16 @@ export function ProductForm() {
       return
     }
     setState({})
-    startTransition(async () => setState(await createProduct(formData)))
+    startTransition(async () => {
+      const result = await createProduct(formData)
+      const { redirectTo } = result
+      // setelah await, pembaruan dibungkus lagi; tombol tetap nonaktif sampai halaman tujuan tampil
+      startTransition(() => {
+        if (!redirectTo) return setState(result)
+        toast.success('Produk disimpan')
+        router.push(redirectTo)
+      })
+    })
   }
 
   return (

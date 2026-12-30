@@ -13,6 +13,21 @@ catat sebagai usulan dan tanyakan.
 Tool, lokasi file, dan perintah tiap level dibaca dari proyek (`CLAUDE.md`, konfigurasi test, test yang
 sudah ada). Pakai tool yang sudah dipakai proyek. Tanyakan sebelum memperkenalkan tool baru.
 
+## Usulan alat per stack
+
+Dipakai hanya bila proyek belum punya alat untuk level itu. Ini usulan, bukan izin memasang: pemasangan atas
+persetujuan, dan dilakukan serta diverifikasi sebelum test pertama ditulis.
+
+| Stack (FND-13) | Unit / Feature dan API | System / E2E |
+|---|---|---|
+| Next.js + Supabase | Vitest ke Supabase lokal, termasuk RLS: client `supabase-js` dengan kunci publishable, sebagai tanpa login dan sebagai user (`supabase test db` untuk test di database) | Playwright |
+| Laravel (PHP) | Pest (atau PHPUnit bila sudah dipakai) | Pest browser testing atau Laravel Dusk |
+| Laravel for Rust | `cargo test` | Playwright |
+| Golang | `go test` | Playwright |
+
+Vitest belum mendukung Server Component `async`; layar seperti itu diuji lewat E2E. Cek versi dan cara pasang
+di dokumentasi resmi saat memasang. Stack lain: usulkan runner bawaan bahasanya, dan tanyakan.
+
 ## Memilih tempat
 
 - Aturan yang bisa dibuktikan tanpa browser (validasi, permission, stok minus, tenant) ditulis di Feature walau requirement bertema layar. Pakai E2E hanya bila test case-nya level System / E2E atau yang diuji memang interaksi browser.
