@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.0 · 2026-12-30
+- Otorisasi data untuk basis data yang diakses dari browser (#36): pertanyaan inti FND-48 (pendaftaran akun) dan FND-49 (siapa boleh menulis), butir periksa RLS, Storage, dan signup di `cek-gap.md`, serta test tolak-tulis di `conventions-to-verify.md`.
+- Issue bersusun (#40): FND-50 (susunan issue), induk dan sub-issue di mode `paket`, kolom `Induk` di `docs/paket-kerja.md`, dan kolom `Issue` di Feature Tracker.
+- Baris kredit semua skill dinaikkan ke v0.27.0.
+- Belum diuji di proyek nyata.
+
 ## v0.26.1 · 2026-12-30
 - `project-sqa`: contoh rumus di `feature-tracker.md` dan `tautan-filter.md` memakai pemisah `;`; rumus `Jumlah Fitur` dan `Status` berkoma menghasilkan `#ERROR!` di locale `in_ID`. Satu catatan locale berlaku untuk semua rumus. Locale lain dan rumus lewat impor CSV belum diuji.
 - Baris kredit semua skill dinaikkan ke v0.26.1.

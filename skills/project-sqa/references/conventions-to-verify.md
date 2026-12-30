@@ -37,6 +37,8 @@ diluluskan. Kolom Contoh hanya ilustrasi, bukan nilai bawaan.
 | Periksa | Contoh |
 |---|---|
 | URL atau endpoint langsung tanpa izin ditolak, untuk baca dan tulis | Staf membuka alamat menu admin: 403 atau redirect |
+| Bila basis data bisa diakses dari browser (mis. Supabase): tulis langsung lewat data API oleh yang tidak berhak ditolak, dan data tidak berubah | `insert`, `update`, `delete`, unggah dengan kunci publishable, tanpa login dan sebagai user biasa; cara di `coder-monolith/references/stack-nextjs-supabase.md` ("Test tolak-tulis") |
+| Bila pendaftaran ditutup: daftar langsung lewat API auth ditolak | `signUp` gagal |
 | Nama dan pendaftaran permission mengikuti pola proyek | Permission baru ada di seeder |
 | Bila multi-tenant: tenant A tidak bisa melihat atau mengubah data tenant B | Daftar, detail, ubah, hapus, ekspor |
 | Bila multi-tenant: ID tenant atau relasi milik tenant lain yang dikirim lewat input ditolak; job, cache, dan berkas ikut terpisah | `coder-monolith/references/tenancy.md` |

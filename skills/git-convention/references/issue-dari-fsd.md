@@ -21,7 +21,26 @@ kalimat requirement (supaya tidak berbeda bila FSD direvisi).
 | Baris OQ-nn yang belum diputuskan | Satu issue **keputusan** | Memblokir requirement yang menyebutnya |
 
 Satu ID requirement muncul di tepat satu issue. ID yang muncul di dua issue atau tidak muncul di mana pun
-adalah cacat pemetaan.
+adalah cacat pemetaan. Satu-satunya pengecualian: issue bug (lihat Struktur issue).
+
+## Struktur issue
+
+Susunannya diputuskan saat inisiasi proyek: FND-50 di `docs/fondasi.md`. Belum tercatat (proyek lama) atau
+`Datar`: satu issue per paket tanpa induk, seperti tabel di atas. Proyek lama yang ingin bersusun: tanyakan
+lewat `project-ask`; issue yang sudah ada tidak disusun ulang tanpa diminta.
+
+Bersusun (mis. modul > menu > fitur):
+
+- Maksimal 3 tingkat. Tingkat yang hanya beranak satu dilewati: modul dengan satu menu tidak punya issue modul, menu dengan satu kelompok fitur langsung menjadi issue paket.
+- Hanya issue paling bawah yang berisi ID requirement; itulah paket yang dikerjakan, diberi branch dan PR. Induk hanya berisi tujuan dan ditutup setelah semua sub-issue-nya selesai.
+- Sub-issue dibuat per **kelompok fitur** (fitur yang berbagi kode dan data, mis. CRUD satu entitas), bukan per baris tracker. Dipecah per halaman hanya bila kode halamannya terpisah.
+- Fondasi, WF, dan OQ menjadi sub-issue modul terkait; yang lintas modul tetap tanpa induk.
+- **Bug** menjadi sub-issue di menu terkait, memakai template bug di issue.md, dan menyebut ID yang dilanggar. ID itu boleh ada di issue fiturnya juga. Menu tanpa issue induk (dilewati): jadikan sub-issue issue induk terdekat, atau tautkan ke issue paketnya bila tidak ada induk.
+
+Di GitHub pakai sub-issue: induk dibuat dulu, lalu anaknya dengan `gh issue create --parent <nomor>`;
+issue yang sudah ada dengan `gh issue edit <induk> --add-sub-issue <nomor>`. `gh` yang belum mengenal opsi itu:
+REST `POST /repos/{owner}/{repo}/issues/{nomor induk}/sub_issues` dengan `sub_issue_id` = `id` issue anak
+(bukan nomornya). Bukan GitHub: issue induk berisi checklist anaknya.
 
 ## Langkah
 
@@ -35,18 +54,22 @@ adalah cacat pemetaan.
    5. Alur WF, setelah menu terkait.
    Requirement yang tergantung OQ terbuka ditandai **Blocked** dan paketnya menunggu issue keputusan.
 4. **Tampilkan tabel pemetaan** (di bawah) dan berhenti. Tunggu persetujuan pengguna sebelum menulis atau membuat issue.
-5. **Tulis issue** per paket memakai template issue di bawah. Membuat di GitHub (`gh issue create`) hanya bila diminta; setelah dibuat, isi kolom Issue di tabel.
-6. **Cek pemetaan:** jumlah ID di semua issue = jumlah ID aktif di FSD; tidak ada ID ganda; tiap WF dan OQ punya issue.
+5. **Tulis issue** per paket memakai template issue di bawah, menurut Struktur issue (induk dulu). Membuat di GitHub (`gh issue create`) hanya bila diminta; setelah dibuat, isi kolom Issue di tabel.
+6. **Cek pemetaan:** jumlah ID di semua issue paket = jumlah ID aktif di FSD; tidak ada ID ganda (issue bug tidak dihitung); induk tidak berisi ID; tiap WF dan OQ punya issue.
 
 ## Tabel pemetaan
 
 Disimpan di `docs/paket-kerja.md` (satu berkas, diperbarui, bukan dibuat ulang).
 
-| Paket | Issue | Bagian FSD | ID requirement | Prioritas tertinggi | Bergantung pada | Status |
-|---|---|---|---|---|---|---|
-| Penjualan / Order | #14 | 4.2 | REQ-FUNC-021..030, REQ-BR-012 | Critical | Fondasi, Master produk | Siap |
-| Penjualan / Alur WF-01 | #19 | 3.1 | WF-01 | Critical | #14, #15 | Menunggu |
-| Keputusan OQ-03 | #20 | 9 | OQ-03 | High | - | Terbuka |
+| Paket | Issue | Induk | Bagian FSD | ID requirement | Prioritas tertinggi | Bergantung pada | Status |
+|---|---|---|---|---|---|---|---|
+| Penjualan / Order | #14 | #10 | 4.2 | REQ-FUNC-021..030, REQ-BR-012 | Critical | Fondasi, Master produk | Siap |
+| Penjualan / Alur WF-01 | #19 | #10 | 3.1 | WF-01 | Critical | #14, #15 | Menunggu |
+| Keputusan OQ-03 | #20 | - | 9 | OQ-03 | High | - | Terbuka |
+
+Tabel hanya memuat paket (issue paling bawah). Kolom `Induk` berisi rantai induk dari atas, mis. `#8 > #10`;
+`-` bila tanpa induk. Sebelum issue dibuat atau bukan di GitHub, isi nama induknya (`Penjualan > Order`).
+`docs/paket-kerja.md` lama tanpa kolom ini: tambahkan saat berkas diperbarui.
 
 Status: `Menunggu` (ada dependensi), `Siap`, `Berjalan`, `Blocked` (tergantung OQ, atau gagal setelah batas ulang), `Menunggu penerimaan` (putaran per fitur), `Selesai`.
 
@@ -92,6 +115,20 @@ Milestone: <modul>
 ```
 
 Bila paket menyangkut `[Dihapus]` atau `[Diganti]` di FSD, tulis di bawah Requirement; jangan masuk checklist.
+
+## Template issue induk
+
+```
+Judul: <modul atau menu>
+
+## Tujuan
+<satu-dua kalimat>. FSD bagian <x>.
+
+## Selesai bila
+- [ ] Semua sub-issue ditutup
+```
+
+Bukan GitHub: tulis anaknya sebagai butir checklist di sini.
 
 ## Keterlacakan ke Git
 

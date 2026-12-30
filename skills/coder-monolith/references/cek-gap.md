@@ -13,6 +13,15 @@ Bandingkan dengan konvensi.md dan file stack, per butir: penamaan, data (uang, h
 
 Yang dihitung gap: proyek melakukan hal yang **berbeda**. Bukan gap: proyek belum punya pola (pakai konvensi plugin). Pola proyek yang tidak konsisten dilaporkan sebagai gap, sebut kedua variannya.
 
+### Otorisasi data yang diakses dari browser
+Hanya bila basis data atau penyimpanan bisa diakses langsung dari browser (mis. Supabase). Aturannya di stack-nextjs-supabase.md ("RLS tabel", "Storage", "Pendaftaran akun"). Bandingkan dengan FND-48 dan FND-49 di `docs/fondasi.md`; belum dijawab: tanyakan.
+
+- [ ] Tabel yang akan disentuh: RLS aktif, grant dan policy per operasi sesuai siapa yang boleh menulis. "Sudah login" tidak dianggap berhak bila pendaftaran terbuka.
+- [ ] Bucket Storage yang akan disentuh: publik atau privat, policy per operasi, batas ukuran dan tipe.
+- [ ] Setelan signup, sekali per proyek: pendaftaran email dan anonymous sign-ins sesuai keputusan. `supabase/config.toml` hanya menunjukkan setelan lokal; setelan proyek hosted yang tidak bisa dibaca dilaporkan "belum diperiksa".
+
+Temuan di sini adalah celah keamanan, bukan sekadar beda gaya: laporkan sebelum menulis fitur, walaupun perbaikannya di luar tugas.
+
 ## 4. Ukur dampak migrasi
 Sebelum bertanya, hitung per gap seberapa besar mengubah kode lama ke konvensi plugin. Hitung dari repo (cari pemakaiannya), jangan ditebak.
 
