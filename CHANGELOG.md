@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.24.0 · 2026-12-30
+- `coder-monolith`: `references/tenancy.md`, isolasi data antar tenant (bawaan satu database + kolom tenant, akses admin platform "Tidak", cara membuktikan dengan test lintas tenant), dan bagian "Tenancy" di ketiga file stack. Belum diuji di proyek nyata.
+- `ui-ux`: `references/surface.md` untuk aplikasi dengan lebih dari satu surface.
+- `project-scoping`: template FSD memuat tabel surface (2.1), isi tenancy (2.2), dan baris "Surface:" per menu.
+- `project-sqa`: uji akses per surface dan isolasi tenant, tanpa kolom RTM baru.
+- Proyek satu surface dan satu pemilik data tidak berubah.
+- Baris kredit semua skill dinaikkan ke v0.24.0.
+
 ## v0.23.0 · 2026-12-30
 - `project-sqa`: mode `tracker` dan `references/feature-tracker.md`, template Feature Tracker (daftar fitur dan progres) dengan tab `Progres`, `Rekap`, dan `Akses` opsional.
 - Baris kredit semua skill dinaikkan ke v0.23.0.

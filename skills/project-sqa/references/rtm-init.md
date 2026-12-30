@@ -49,6 +49,10 @@ ditandai di Notes `usulan init`; pengguna yang memutuskan.
 | AUTH | punya hak, tidak punya hak, tidak login, dan lintas tenant bila FSD menyebut tenant | Decision Table | Unit / Feature |
 | FUNC | alur normal; alur alternatif bila FSD menyebutnya | Use Case | Unit / Feature; System / E2E hanya bila yang diuji interaksi layar |
 
+Surface dan tenant (hanya bila FSD memuatnya; tanpa kolom RTM baru, surface dibaca dari baris "Surface:" di menu FSD):
+- AUTH menu yang punya baris Surface: tambah skenario penolakan untuk pengguna surface lain (termasuk pengunjung tanpa login), lewat alamat atau endpoint langsung.
+- Multi-tenant: tiap menu yang memuat data tenant punya test case lintas tenant (baca, tulis, dan ekspor atau berkas bila ada) pada requirement AUTH isolasi. Kasusnya di `coder-monolith/references/tenancy.md`, bagian "Cara membuktikan".
+
 Aturan tambahan:
 - Level diusulkan sesuai **level-strategy.md** (bukti tanpa browser ditulis di Feature). Level adalah usulan, bukan keputusan.
 - Test case Acceptance (UAT) diusulkan dari metrik dan aturan produk di PRD, bukan dari tiap requirement. Nomornya `UAT-<kode>-nnn`.

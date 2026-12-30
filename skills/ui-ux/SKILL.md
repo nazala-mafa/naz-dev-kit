@@ -3,7 +3,7 @@ name: ui-ux
 description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang dipilih proyek. Gunakan saat diminta mendesain layar, alur pengguna, komponen, mockup, design system, atau memperbaiki tampilan aplikasi.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.23.0
+> Skill oleh Naz · naz-dev-kit v0.24.0
 
 # UI/UX
 
@@ -13,6 +13,7 @@ description: Merancang UI/UX aplikasi admin sesuai selera visual dan stack yang 
 - **references/format-desain-sistem.md**: wajib. Konvensi variabel palet, profil gaya per proyek, dan personalisasi tampilan oleh pengguna.
 - **references/selera-visual.md**: warna, tipografi, gaya yang disukai dan dihindari.
 - **references/gali-selera.md**: saat Selaras tidak cukup atau pengguna sulit menjelaskan gaya yang diinginkan.
+- **references/surface.md**: saat aplikasi punya lebih dari satu surface (publik, frontend, panel tenant, panel platform; FND-08). Satu surface: lewati.
 - **references/komponen.md**: saat membuat tombol, form, tabel, card, navigasi.
 - **references/contoh-bagus.md**: saat butuh arah gaya atau pembanding.
 

@@ -39,6 +39,8 @@ diluluskan. Kolom Contoh hanya ilustrasi, bukan nilai bawaan.
 | URL atau endpoint langsung tanpa izin ditolak, untuk baca dan tulis | Staf membuka alamat menu admin: 403 atau redirect |
 | Nama dan pendaftaran permission mengikuti pola proyek | Permission baru ada di seeder |
 | Bila multi-tenant: tenant A tidak bisa melihat atau mengubah data tenant B | Daftar, detail, ubah, hapus, ekspor |
+| Bila multi-tenant: ID tenant atau relasi milik tenant lain yang dikirim lewat input ditolak; job, cache, dan berkas ikut terpisah | `coder-monolith/references/tenancy.md` |
+| Bila lebih dari satu surface (baris "Surface:" di FSD): pengguna surface lain ditolak | Admin tenant membuka alamat panel platform |
 | Jalur khusus admin hanya untuk peran yang berhak | Pengguna biasa ditolak di area admin |
 
 ## Pesan dan galat

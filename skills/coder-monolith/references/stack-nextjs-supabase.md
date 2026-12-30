@@ -248,3 +248,83 @@ Pakai script di `package.json` bila ada.
 5. `npm run build`
 
 Alat yang tidak terpasang dilewati dan disebut saat melapor. Memasang alat test butuh persetujuan.
+
+## Tenancy
+Hanya bila multi-tenant; dibaca bersama tenancy.md. **Belum diuji di proyek nyata.** Diperiksa terhadap dokumentasi Supabase (RLS, Storage) dan Next.js (`use cache`) pada 2026-12-30. SQL tabel di bawah dijalankan pada image Postgres 17 Supabase lokal dengan dua organisasi; Storage, Server Action, dan cache belum dicoba.
+
+Contoh peran berbasis `app_metadata` di "RLS tabel" berlaku untuk seluruh aplikasi. Peran di dalam tenant disimpan di tabel keanggotaan, yang tidak bisa ditulis user:
+
+```sql
+create table public.organizations (
+  id uuid primary key default gen_random_uuid(),
+  name text not null
+);
+create table public.organization_members (
+  organization_id uuid not null references public.organizations (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  role text not null check (role in ('admin', 'member')),
+  primary key (organization_id, user_id)
+);
+create index on public.organization_members (user_id);
+
+alter table public.organizations enable row level security;
+alter table public.organization_members enable row level security;
+revoke all on table public.organizations, public.organization_members from anon, authenticated;
+grant select on table public.organizations, public.organization_members to authenticated;
+
+-- fungsi di schema yang tidak terekspos: membaca keanggotaan tanpa rekursi policy
+create schema if not exists private;
+create function private.my_organization_ids() returns setof uuid
+language sql security definer set search_path = '' stable as $$
+  select organization_id from public.organization_members
+  where user_id = (select auth.uid())
+$$;
+revoke execute on function private.my_organization_ids() from public;
+grant usage on schema private to authenticated;
+grant execute on function private.my_organization_ids() to authenticated;
+
+create policy "organizations_select" on public.organizations
+  for select to authenticated
+  using (id in (select private.my_organization_ids()));
+create policy "members_select_own" on public.organization_members
+  for select to authenticated
+  using (user_id = (select auth.uid()));
+
+-- tabel milik tenant
+create table public.projects (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references public.organizations (id),
+  name text not null,
+  unique (organization_id, name),
+  unique (organization_id, id)
+);
+alter table public.projects enable row level security;
+revoke all on table public.projects from anon, authenticated;
+grant select, delete on table public.projects to authenticated;
+grant insert (organization_id, name) on table public.projects to authenticated;
+grant update (name) on table public.projects to authenticated; -- organization_id tidak bisa dipindah
+
+create policy "projects_select" on public.projects
+  for select to authenticated
+  using (organization_id in (select private.my_organization_ids()));
+create policy "projects_insert" on public.projects
+  for insert to authenticated
+  with check (organization_id in (select private.my_organization_ids()));
+create policy "projects_update" on public.projects
+  for update to authenticated
+  using (organization_id in (select private.my_organization_ids()))
+  with check (organization_id in (select private.my_organization_ids()));
+create policy "projects_delete" on public.projects
+  for delete to authenticated
+  using (organization_id in (select private.my_organization_ids()));
+```
+
+- Aksi khusus admin tenant: fungsi serupa yang menyaring `role = 'admin'`.
+- Tabel anak memuat `organization_id` dan foreign key gabungan, mis. `foreign key (organization_id, project_id) references public.projects (organization_id, id)`. Foreign key biasa menerima baris milik tenant lain.
+- Undangan dan perubahan anggota dilakukan lewat Server Action dengan secret key setelah memastikan pemanggil admin tenant itu.
+- Tenant aktif (cookie atau segmen URL) hanya menyaring tampilan bagi anggota beberapa tenant: query tetap menambah `.eq('organization_id', activeId)`. RLS yang membatasi haknya.
+- Secret key melewati RLS: tiap query-nya menyaring `organization_id` sendiri.
+- Storage: bucket privat, path diawali ID tenant, policy per operasi, mis. `bucket_id = 'documents' and (storage.foldername(name))[1] in (select id::text from private.my_organization_ids() as id)`.
+- View `security_invoker = true`; fungsi `security definer` memeriksa keanggotaan sendiri.
+- `use cache`: ID tenant menjadi argumen fungsi sehingga masuk kunci cache, dan keanggotaan diperiksa sebelum fungsi itu dipanggil.
+- Test: kasus di tenancy.md lewat Data API atau `supabase/tests/`, dengan dua organisasi.

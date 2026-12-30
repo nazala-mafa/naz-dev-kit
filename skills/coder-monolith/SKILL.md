@@ -3,7 +3,7 @@ name: coder-monolith
 description: Mengimplementasikan fitur aplikasi monolit (satu codebase untuk halaman, logika server, dan data) lintas stack, yaitu skema dan migrasi, otorisasi, validasi, logika server, route, penyambungan halaman, dan test. Gunakan saat membuat atau mengubah fitur, database, API, login, atau logika bisnis di proyek Laravel (PHP), Laravel for Rust, atau Next.js + Supabase.
 ---
 
-> Skill oleh Naz · naz-dev-kit v0.23.0
+> Skill oleh Naz · naz-dev-kit v0.24.0
 
 # Implementasi Aplikasi Monolit
 
@@ -16,6 +16,8 @@ Sebelum menulis kode, tentukan stack dari `docs/fondasi.md` (FND-13) atau dari r
 | Next.js + Supabase | references/stack-nextjs-supabase.md |
 
 Stack di luar tabel: pakai konvensi.md, ikuti dokumentasi versi yang terpasang, dan sebelum menulis kode pertama catat di `docs/konvensi-proyek.md` proyek letak validasi, otorisasi, logika, migrasi, serta perintah cek sebelum selesai (konfirmasi dulu).
+
+**Multi-tenant** (FND-09): baca juga **references/tenancy.md** dan bagian "Tenancy" di file stack. Satu pemilik data: lewati.
 
 **Proyek yang sudah punya kode:** jalankan **references/cek-gap.md** dulu. Kode mengikuti `docs/konvensi-proyek.md` hasil keputusan itu; konvensi plugin hanya untuk butir yang tidak tercatat dan tidak bertentangan.
 
